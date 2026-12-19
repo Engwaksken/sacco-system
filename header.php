@@ -1,6 +1,8 @@
 <?php
+ob_start();
 session_start();
 include ('dbconnect.php');
+include_once(__DIR__.'/admin/swift_helpers.php');
 date_default_timezone_set('Africa/Nairobi');
 include("checklogin.php");
 check_login();
@@ -116,7 +118,6 @@ $swiftbank_cresultlc = mysqli_query($swiftbank_con,"SELECT COUNT(*) AS id FROM `
 	//interest today..
 	$inttoday = $dailyinterest*$diff;
 	//current savings interest: earned day by day on the running balance, minus interest withdrawn
-	include_once(__DIR__.'/admin/swift_helpers.php');
 	$swift_int = swift_primary_interest($email, $swiftbank_userrow['id'], (float)$yearlyinte);
 	$savingsinterest = $swift_int['available'];
 	$inttoday = $swift_int['since_last'];

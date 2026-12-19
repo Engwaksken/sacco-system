@@ -64,25 +64,13 @@ if (isset($_POST['swiftbank_submit'])) {
         $accno = intval($row['acc_no']) + 1;
     }
 
-    // Only images / PDF are accepted, so no script can be uploaded.
-    function uploadFile($fieldName, $uploadDir) {
-        if (!isset($_FILES[$fieldName]) || empty($_FILES[$fieldName]['name'])) {
-            return NULL;
-        }
-        $ext = strtolower(pathinfo($_FILES[$fieldName]['name'], PATHINFO_EXTENSION));
-        if (!in_array($ext, array('jpg', 'jpeg', 'png', 'gif', 'webp', 'pdf'))) {
-            return NULL;
-        }
-        $base     = preg_replace('/[^A-Za-z0-9_-]/', '_', pathinfo($_FILES[$fieldName]['name'], PATHINFO_FILENAME));
-        $filename = rand(1000, 99999) . "-" . $base . "." . $ext;
-        if (move_uploaded_file($_FILES[$fieldName]['tmp_name'], $uploadDir . $filename)) {
-            return $filename;
-        }
-        return NULL;
-    }
-
-    $photo_file = uploadFile("file", $uploadDir);
-    $nin_file   = uploadFile("swiftbank_nin_file", $uploadDir);
+    // Photo: images only. National ID: image, PDF or Word. Both optional.
+    // A refused file is skipped (the account is still created) and reported.
+    $upload_notes = array();
+    $photo_file = swift_save_upload("file", $uploadDir, 'image');
+    if ($photo_file === false) { $upload_notes[] = 'Photo not saved: ' . $GLOBALS['swift_upload_error']; $photo_file = null; }
+    $nin_file = swift_save_upload("swiftbank_nin_file", $uploadDir, 'doc');
+    if ($nin_file === false) { $upload_notes[] = 'National ID file not saved: ' . $GLOBALS['swift_upload_error']; $nin_file = null; }
     if (!$photo_file) {
         $photo_file = 'user.jpg';
     }
@@ -103,7 +91,11 @@ if (isset($_POST['swiftbank_submit'])) {
 
     if (mysqli_query($swiftbank_con, $sql)) {
         mysqli_query($swiftbank_con, "INSERT INTO account_numbers(acc_no) VALUES('$accno')");
-        swift_flash("Account created for " . stripslashes("$fname $lname") . " - Account No. $accno");
+        if ($upload_notes) {
+            swift_flash("Account created for " . stripslashes("$fname $lname") . " - Account No. $accno. " . implode(' ', $upload_notes), 'warning');
+        } else {
+            swift_flash("Account created for " . stripslashes("$fname $lname") . " - Account No. $accno");
+        }
         swift_redirect();   // reload: the form is cleared and shows the next account number
     } else {
         $swiftbank_dog_ = true;
@@ -221,7 +213,7 @@ if (isset($_POST['swiftbank_submit'])) {
                                     </div>
                                     <div>
                                     <label for="inputLarge" class="col-form-label">Attach Your National ID</label>
-                                                <input id="inputLarge" type="file" class="form-control form-control-lg" name="swiftbank_nin_file">
+                                                <input id="inputLarge" type="file" class="form-control form-control-lg" name="swiftbank_nin_file" accept=".jpg,.jpeg,.png,.gif,.webp,.pdf,.doc,.docx">
                                                 </div>
 									<br>
 									
@@ -246,7 +238,7 @@ if (isset($_POST['swiftbank_submit'])) {
 			  
                 <div class="card-header py-4 bg-success d-flex flex-row align-items-center justify-content-between">
 				<label class="btn btn-success btn-block"><i class="fas fa-folder-open"></i> Browse Photo
-                  <input id="inputLarge" type="file" onchange="readURL(this);" class="form-control form-control-lg" name="file" hidden>
+                  <input id="inputLarge" type="file" onchange="readURL(this);" class="form-control form-control-lg" name="file" accept=".jpg,.jpeg,.png,.gif,.webp" hidden>
 				  </label>
                 </div>
                 <div>

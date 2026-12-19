@@ -53,6 +53,15 @@
   <script src="js/sb-admin.min.js"></script>
   <script  src='js/loan.js'></script>
 
+  <?php if (!empty($_SESSION['swift_flash'])): $swift_flash = $_SESSION['swift_flash']; unset($_SESSION['swift_flash']); ?>
+  <div style="position:fixed;top:80px;right:20px;z-index:100000;max-width:360px;">
+    <div class="alert alert-<?php echo htmlspecialchars($swift_flash['type']); ?> shadow alert-dismissible fade show" role="alert">
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+      <?php echo htmlspecialchars($swift_flash['msg']); ?>
+    </div>
+  </div>
+  <?php endif; ?>
+
   <!-- Demo scripts for this page-->
   <script src="js/demo/datatables-demo.js"></script>
   <script src="js/demo/chart-area-demo.js"></script>

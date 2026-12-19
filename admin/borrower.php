@@ -217,10 +217,8 @@ if($swiftbank_result>0){
 						$id = filter_var($_POST['id'], FILTER_SANITIZE_STRING);
 						$doc_name=filter_var($_POST['swiftbank_docname'], FILTER_SANITIZE_STRING);
 						$borrower_id = $swiftbank_id;
-						$file = rand(1000,100000)."-".$_FILES['file']['name'];
-						$file_loc = $_FILES['file']['tmp_name'];
-						$folder="../ldocs/";
-						move_uploaded_file($file_loc,$folder.$file);
+						$file = swift_save_upload('file', '../ldocs/', 'doc');
+						if(!$file){ swift_flash($file === null ? 'Please choose a file to upload.' : $GLOBALS['swift_upload_error'], 'danger'); swift_redirect(); }
 						$swiftbank_ld=mysqli_query($swiftbank_con,"INSERT INTO loandoccs (doc_name,borrower_id,file) values ('$doc_name','$borrower_id','$file')");
 					if($swiftbank_ld)
 					{
@@ -580,7 +578,7 @@ if($swiftbank_result>0){
 				<div class='input-group mb-3'>
 				<input type="text" class="form-control" name="swiftbank_docname" placeholder="Document Name" required>
 				<label class="btn btn-light"><i class="fas fa-folder-open"></i> Browse
-				<input type="file" class="form-control" name="file" required hidden>
+				<input type="file" class="form-control" name="file" accept=".jpg,.jpeg,.png,.gif,.webp,.pdf,.doc,.docx" required hidden>
 				</label>
 				</div>
 				<button type="submit" class="btn btn-light btn-block" name="swiftbank_ldoc"><i class="fas fa-upload"></i> Upload</button>

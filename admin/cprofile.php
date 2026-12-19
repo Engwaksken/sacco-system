@@ -103,10 +103,8 @@ if(isset($_POST['swiftbank_updocs']))
 	$docs_name=filter_var($_POST['swiftbank_docsname'], FILTER_SANITIZE_STRING);
 	$usernumb = $swiftbank_id;
 	$useracc = $swiftbank_accno;
-	$file = rand(1000,100000)."-".$_FILES['file']['name'];
-	$file_loc = $_FILES['file']['tmp_name'];
-	$folder="../user/";
-	move_uploaded_file($file_loc,$folder.$file);
+	$file = swift_save_upload('file', '../user/', 'doc');
+	if(!$file){ swift_flash($file === null ? 'Please choose a file to upload.' : $GLOBALS['swift_upload_error'], 'danger'); swift_redirect(); }
 	$a=date('Y-m-d');
 	$swiftbank_ld=mysqli_query($swiftbank_con,"INSERT INTO userdoccs (usern,docs_name,usernumb,useracc,file,posting_date) values ('$usern','$docs_name','$usernumb','$useracc','$file','$a')");
 	if($swiftbank_ld)
@@ -118,10 +116,8 @@ if(isset($_POST['swiftbank_updatefile']))
 {	//updating user photo...
 	$id = filter_var($_POST['id'], FILTER_SANITIZE_STRING);
 	$accno=filter_var($_POST['swiftbank_accno'], FILTER_SANITIZE_STRING);
-	$file = rand(1000,100000)."-".$_FILES['file']['name'];
-    $file_loc = $_FILES['file']['tmp_name'];
-	$folder="../uploads/";
-	move_uploaded_file($file_loc,$folder.$file);
+	$file = swift_save_upload('file', '../uploads/', 'image');
+	if(!$file){ swift_flash($file === null ? 'Please choose a file to upload.' : $GLOBALS['swift_upload_error'], 'danger'); swift_redirect(); }
 	$swiftbank_msg=mysqli_query($swiftbank_con,"UPDATE borrowers SET file='$file' WHERE accno='$accno'");
 	$swiftbank_msg=mysqli_query($swiftbank_con,"UPDATE payment SET file='$file' WHERE email='$accno'");
 	$swiftbank_msg=mysqli_query($swiftbank_con,"UPDATE users SET file='$file' WHERE id='$id'");
@@ -688,7 +684,7 @@ function doPostRequest($url, $arr_params, $headers = array('Content-Type: applic
 				<div class='input-group mb-3'>
 				<input type="text" class="form-control" name="swiftbank_docsname" placeholder="Document Name" required>
 				<label class="btn btn-light ml-2"><i class="fas fa-folder-open"></i> Browse
-				<input type="file" class="form-control" name="file" required hidden>
+				<input type="file" class="form-control" name="file" accept=".jpg,.jpeg,.png,.gif,.webp,.pdf,.doc,.docx" required hidden>
 				</label>
 				</div>
 				<button type="submit" class="btn btn-info btn-block" name="swiftbank_updocs"><i class="fas fa-upload"></i> Upload</button>

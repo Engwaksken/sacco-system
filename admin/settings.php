@@ -34,10 +34,8 @@ if(isset($_POST['swiftbank_sitesettings'])){
 if(isset($_POST['swiftbank_gforms']))
 {	//updating user photo...
 	$id = filter_var($_POST['swiftbank_id'], FILTER_SANITIZE_STRING);
-	$gform = rand(1000,100000)."-".$_FILES['gform']['name'];
-	$file_loc = $_FILES['gform']['tmp_name'];
-	$folder="../uploads/";
-	move_uploaded_file($file_loc,$folder.$gform);
+	$gform = swift_save_upload('gform', '../uploads/', 'doc');
+	if(!$gform){ swift_flash($gform === null ? 'Please choose a file to upload.' : $GLOBALS['swift_upload_error'], 'danger'); swift_redirect(); }
 	$swiftbank_ld=mysqli_query($swiftbank_con,"UPDATE settings SET gform='$gform' WHERE id='$id'");
 	if($swiftbank_ld)
 	{
@@ -48,10 +46,8 @@ if(isset($_POST['swiftbank_gforms']))
 	if(isset($_POST['swiftbank_logo']))
 {	//updating user photo...
 	$id = filter_var($_POST['swiftbank_id'], FILTER_SANITIZE_STRING);
-	$file = rand(1000,100000)."-".$_FILES['file']['name'];
-	$file_loc = $_FILES['file']['tmp_name'];
-	$folder="../uploads/";
-	move_uploaded_file($file_loc,$folder.$file);
+	$file = swift_save_upload('file', '../uploads/', 'image');
+	if(!$file){ swift_flash($file === null ? 'Please choose a file to upload.' : $GLOBALS['swift_upload_error'], 'danger'); swift_redirect(); }
 	$swiftbank_sl=mysqli_query($swiftbank_con,"UPDATE settings SET file='$file' WHERE id='$id'");
 	if($swiftbank_ld)
 	{
@@ -228,7 +224,7 @@ if(isset($_POST['swiftbank_gforms']))
 					<input id="inputLarge" type="text" value="<?php echo $swiftbank_ret['id'];?>" class="form-control form-control-lg" name="swiftbank_id" hidden required>
 					<div class='input-group mb-3'>
 					<label class="btn btn-light btn-block"><i class="fas fa-folder-open"></i> Browse
-					<input type="file" class="form-control" name="gform" required hidden>
+					<input type="file" class="form-control" name="gform" accept=".jpg,.jpeg,.png,.gif,.webp,.pdf,.doc,.docx" required hidden>
 					</label>
 					</div>
 					<button type="submit" class="btn btn-light" name="swiftbank_gforms"><i class="fas fa-upload"></i> Update</button>
@@ -255,7 +251,7 @@ if(isset($_POST['swiftbank_gforms']))
 					<input id="inputLarge" type="text" value="<?php echo $swiftbank_ret['id'];?>" class="form-control form-control-lg" name="swiftbank_id" hidden required>
 					<div class='input-group mb-3'>
 					<label class="btn btn-light btn-block"><i class="fas fa-folder-open"></i> Browse
-					<input type="file" class="form-control" name="file" required hidden>
+					<input type="file" class="form-control" name="file" accept=".jpg,.jpeg,.png,.gif,.webp" required hidden>
 					</label>
 					</div>
 					<button type="submit" class="btn btn-light" name="swiftbank_logo"><i class="fas fa-upload"></i> Update</button>

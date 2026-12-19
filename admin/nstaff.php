@@ -21,10 +21,8 @@ if(isset($_POST['swiftbank_addemp']))
 	$guarantor=filter_var($_POST['swiftbank_guarantor'], FILTER_SANITIZE_STRING);
 	$gaddress=filter_var($_POST['swiftbank_gaddress'], FILTER_SANITIZE_STRING);
 	$gphone=filter_var($_POST['swiftbank_gphone'], FILTER_SANITIZE_STRING);
-	$file = rand(1000,100000)."-".$_FILES['file']['name'];
-    $file_loc = $_FILES['file']['tmp_name'];
-	$folder="../uploads/";
-	move_uploaded_file($file_loc,$folder.$file);
+	$file = swift_save_upload('file', '../uploads/', 'image');
+	if(!$file){ swift_flash($file === null ? 'Please choose a file to upload.' : $GLOBALS['swift_upload_error'], 'danger'); swift_redirect(); }
 	$password=md5($_POST['swiftbank_password']);
 	$a=date('Y-m-d');
 	$branch=filter_var($_POST['swiftbank_branch'], FILTER_SANITIZE_STRING);
@@ -145,7 +143,7 @@ if($swiftbank_msg)
 			  <img id="blah" src="../img/user.jpg" alt="your image" width="100%">
                 <div class="card-header py-4 bg-gradient-info d-flex flex-row align-items-center justify-content-between">
 				<label class="btn btn-info btn-block"><i class="fas fa-folder-open"></i> Browse
-                  <input id="inputLarge" type="file" onchange="readURL(this);" class="form-control form-control-lg" name="file" required hidden>
+                  <input id="inputLarge" type="file" onchange="readURL(this);" class="form-control form-control-lg" name="file" accept=".jpg,.jpeg,.png,.gif,.webp" required hidden>
 				  </label>
                 </div>
 					<div>

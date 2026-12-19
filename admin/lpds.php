@@ -10,10 +10,8 @@ if(isset($_POST['swiftbank_add_lpds'])){//adding loan product...
 	$swiftbank_limit = filter_var($_POST['swiftbank_limit'], FILTER_SANITIZE_STRING);
 	$swiftbank_lpdsint = filter_var($_POST['swiftbank_lpdsint']*12, FILTER_SANITIZE_STRING);
 	$swiftbank_lpdsmethod = filter_var($_POST['swiftbank_lpdsmethod'], FILTER_SANITIZE_STRING);
-	$file = rand(1000,100000)."-".$_FILES['file']['name'];
-    $file_loc = $_FILES['file']['tmp_name'];
-	$folder="../uploads/";
-	move_uploaded_file($file_loc,$folder.$file);
+	$file = swift_save_upload('file', '../uploads/', 'image');
+	if(!$file){ swift_flash($file === null ? 'Please choose a file to upload.' : $GLOBALS['swift_upload_error'], 'danger'); swift_redirect(); }
 	$swiftbank_lpdsresult = mysqli_query($swiftbank_con,"INSERT INTO loanpds(swiftbank_lpdsname,swiftbank_sdescription,swiftbank_limit,swiftbank_lpdsint,swiftbank_lpdsmethod,file) VALUES('$swiftbank_lpdsname','$swiftbank_sdescription','$swiftbank_limit','$swiftbank_lpdsint','$swiftbank_lpdsmethod','$file')");
 	if($swiftbank_lpdsresult){
 		$alert = '';
@@ -26,10 +24,8 @@ if(isset($_POST['swiftbank_add_lpds'])){//adding loan product...
 	$swiftbank_limit = filter_var($_POST['swiftbank_limit'], FILTER_SANITIZE_STRING);
 	$swiftbank_lpdsint = filter_var($_POST['swiftbank_lpdsint']*17.826, FILTER_SANITIZE_STRING);
 	$swiftbank_lpdsmethod = filter_var($_POST['swiftbank_lpdsmethod'], FILTER_SANITIZE_STRING);
-	$file = rand(1000,100000)."-".$_FILES['file']['name'];
-    $file_loc = $_FILES['file']['tmp_name'];
-	$folder="../uploads/";
-	move_uploaded_file($file_loc,$folder.$file);
+	$file = swift_save_upload('file', '../uploads/', 'image');
+	if(!$file){ swift_flash($file === null ? 'Please choose a file to upload.' : $GLOBALS['swift_upload_error'], 'danger'); swift_redirect(); }
 	$swiftbank_lpdsresult = mysqli_query($swiftbank_con,"INSERT INTO loanpds(swiftbank_lpdsname,swiftbank_sdescription,swiftbank_limit,swiftbank_lpdsint,swiftbank_lpdsmethod,file) VALUES('$swiftbank_lpdsname','$swiftbank_sdescription','$swiftbank_limit','$swiftbank_lpdsint','$swiftbank_lpdsmethod','$file')");
 	if($swiftbank_lpdsresult){
 		$swiftbank_dog_ = true;

@@ -112,10 +112,8 @@ if($swiftbank_staffresult>0){//staff info begins...
 	if(isset($_POST['swiftbank_updatefile']))
 {	//updating user photo...
 	$id = $swiftbank_staffid;
-	$file = rand(1000,100000)."-".$_FILES['file']['name'];
-    $file_loc = $_FILES['file']['tmp_name'];
-	$folder="../uploads/";
-	move_uploaded_file($file_loc,$folder.$file);
+	$file = swift_save_upload('file', '../uploads/', 'image');
+	if(!$file){ swift_flash($file === null ? 'Please choose a file to upload.' : $GLOBALS['swift_upload_error'], 'danger'); swift_redirect(); }
 	$swiftbank_msg=mysqli_query($swiftbank_con,"UPDATE employees SET file='$file' WHERE id='$id'");
 if($swiftbank_msg)
 {

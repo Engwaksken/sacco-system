@@ -37,6 +37,74 @@ function swift_redirect($url = null)
     exit;
 }
 
+/**
+ * Save an uploaded file safely.
+ *   $kind = 'image' : jpg, jpeg, png, gif, webp
+ *   $kind = 'doc'   : the image types plus pdf, doc, docx
+ * The extension AND the file's real content must match, the size must be
+ * under $maxMb, and the stored name is cleaned (no path tricks, no .php).
+ * Returns the stored file name, null when no file was chosen, or false when
+ * the file was refused ($GLOBALS['swift_upload_error'] says why).
+ */
+function swift_save_upload($field, $folder, $kind = 'image', $maxMb = 5)
+{
+    $GLOBALS['swift_upload_error'] = '';
+    if (!isset($_FILES[$field]) || $_FILES[$field]['error'] === UPLOAD_ERR_NO_FILE || $_FILES[$field]['name'] === '') {
+        return null;
+    }
+    $f = $_FILES[$field];
+    if ($f['error'] !== UPLOAD_ERR_OK || !is_uploaded_file($f['tmp_name'])) {
+        $GLOBALS['swift_upload_error'] = 'The file did not upload correctly. Please try again.';
+        return false;
+    }
+    if ($f['size'] > $maxMb * 1024 * 1024) {
+        $GLOBALS['swift_upload_error'] = "The file is too large (maximum {$maxMb} MB).";
+        return false;
+    }
+
+    $images = array('jpg', 'jpeg', 'png', 'gif', 'webp');
+    $docs   = array('pdf', 'doc', 'docx');
+    $allowed = ($kind === 'doc') ? array_merge($images, $docs) : $images;
+    $ext = strtolower(pathinfo($f['name'], PATHINFO_EXTENSION));
+    if (!in_array($ext, $allowed, true)) {
+        $GLOBALS['swift_upload_error'] = 'File type not allowed. Allowed: ' . strtoupper(implode(', ', $allowed)) . '.';
+        return false;
+    }
+
+    // Check the content really is what the extension says.
+    $head = (string)file_get_contents($f['tmp_name'], false, null, 0, 8);
+    $ok = false;
+    if (in_array($ext, $images, true)) {
+        $info = @getimagesize($f['tmp_name']);
+        $ok = $info && in_array($info[2], array(IMAGETYPE_JPEG, IMAGETYPE_PNG, IMAGETYPE_GIF, IMAGETYPE_WEBP), true);
+    } elseif ($ext === 'pdf') {
+        $ok = strncmp($head, '%PDF', 4) === 0;
+    } elseif ($ext === 'docx') {
+        $ok = strncmp($head, "PK\x03\x04", 4) === 0;
+    } elseif ($ext === 'doc') {
+        $ok = strncmp($head, "\xD0\xCF\x11\xE0", 4) === 0;
+    }
+    // Refuse anything carrying PHP code, whatever it claims to be.
+    $body = (string)file_get_contents($f['tmp_name'], false, null, 0, 1024 * 1024);
+    if (stripos($body, '<?php') !== false || stripos($body, '<?=') !== false) {
+        $ok = false;
+    }
+    if (!$ok) {
+        $GLOBALS['swift_upload_error'] = 'The file content does not match its type (.' . $ext . ').';
+        return false;
+    }
+
+    $base = preg_replace('/[^A-Za-z0-9_-]+/', '_', pathinfo($f['name'], PATHINFO_FILENAME));
+    $base = substr(trim($base, '_'), 0, 60);
+    $name = rand(1000, 100000) . '-' . ($base !== '' ? $base : 'file') . '.' . $ext;
+    $folder = rtrim($folder, '/') . '/';
+    if (!move_uploaded_file($f['tmp_name'], $folder . $name)) {
+        $GLOBALS['swift_upload_error'] = 'The file could not be saved on the server.';
+        return false;
+    }
+    return $name;
+}
+
 // Savings packages whose name contains "fixed" belong to the Fixed Deposit
 // module and are kept out of Manage Savings.
 function swift_is_fixed_pkg($name)
