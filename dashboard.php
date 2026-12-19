@@ -97,7 +97,7 @@ include ('sidebar.php');
           $swift_lastdep = swift_latest_deposit($email);
           $swift_lastwit = swift_latest_withdrawal($email, $swiftbank_userrow['id']);
           $swift_cards = array(
-            array('New Deposit', $swift_lastdep, 'No deposits yet', 'Total Deposit', $totdeposit, 'bg-success', 'fa-arrow-down'),
+            array('New Deposit', $swift_lastdep, 'No deposits yet', '', 0, 'bg-success', 'fa-arrow-down'),
             array('New Withdrawal', $swift_lastwit, 'No withdrawals yet', 'Total Withdrawal', (float)$withdrawnsum + (float)$transfersent, 'bg-danger', 'fa-arrow-up'),
           );
         ?>
@@ -118,7 +118,9 @@ include ('sidebar.php');
                   <?php endif; ?>
                 </div>
               </div>
+              <?php if ($c[3] !== ''): ?>
               <div class="card-footer text-white small z-1"><?php echo $c[3]; ?>: <strong><?php echo $swiftbank_syscurrency; ?><?php echo number_format((float)$c[4], 2, '.', ','); ?></strong></div>
+              <?php endif; ?>
             </div>
           </div>
           <?php endforeach; ?>
