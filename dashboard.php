@@ -97,16 +97,16 @@ include ('sidebar.php');
           $swift_lastdep = swift_latest_deposit($email);
           $swift_lastwit = swift_latest_withdrawal($email, $swiftbank_userrow['id']);
           $swift_cards = array(
-            array('New Deposit', $swift_lastdep, 'No deposits yet', '', 0, 'bg-success', 'fa-arrow-down'),
-            array('New Withdrawal', $swift_lastwit, 'No withdrawals yet', 'Total Withdrawal', (float)$withdrawnsum + (float)$transfersent, 'bg-danger', 'fa-arrow-up'),
+            array('New Deposit', $swift_lastdep, 'No deposits yet', 'bg-success', 'fa-arrow-down'),
+            array('New Withdrawal', $swift_lastwit, 'No withdrawals yet', 'bg-danger', 'fa-arrow-up'),
           );
         ?>
         <div class="row">
           <?php foreach ($swift_cards as $c): ?>
           <div class="col-xl-6 col-sm-6 mb-3">
-            <div class="card text-white <?php echo $c[5]; ?> o-hidden h-100">
+            <div class="card text-white <?php echo $c[3]; ?> o-hidden h-100">
               <div class="card-body">
-                <div class="card-body-icon"><i class="fas fa-fw <?php echo $c[6]; ?>"></i></div>
+                <div class="card-body-icon"><i class="fas fa-fw <?php echo $c[4]; ?>"></i></div>
                 <div class="mr-10">
                   <div class="small text-uppercase"><?php echo $c[0]; ?></div>
                   <?php if ($c[1]): ?>
@@ -118,9 +118,6 @@ include ('sidebar.php');
                   <?php endif; ?>
                 </div>
               </div>
-              <?php if ($c[3] !== ''): ?>
-              <div class="card-footer text-white small z-1"><?php echo $c[3]; ?>: <strong><?php echo $swiftbank_syscurrency; ?><?php echo number_format((float)$c[4], 2, '.', ','); ?></strong></div>
-              <?php endif; ?>
             </div>
           </div>
           <?php endforeach; ?>
