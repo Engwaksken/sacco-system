@@ -100,8 +100,7 @@ $swiftbank_biopic = htmlspecialchars($swiftbank_biorow['file'] ?? '', ENT_QUOTES
 		$swiftbank_depinterest = max(0, $swiftbank_accbalance)*$swiftbank_yearlyinte/100; //projected yearly interest
 	///////////////// savings interest ends ///////////////
 	// Latest (new) deposit and today's deposits on the primary account...
-		$swiftbank_lastdep = mysqli_fetch_assoc(mysqli_query($swiftbank_con,"SELECT depositeAmount, posting_date, type, transby FROM transactions WHERE email='$swiftbank_bioaccno' AND savingspkgtype<='1' AND depositeAmount>0 AND statuse='Completed' AND pending<>'Reversed' ORDER BY posting_date DESC, id DESC LIMIT 1"));
-		$swiftbank_todaydep = mysqli_fetch_row(mysqli_query($swiftbank_con,"SELECT SUM(depositeAmount), COUNT(*) FROM transactions WHERE email='$swiftbank_bioaccno' AND savingspkgtype<='1' AND depositeAmount>0 AND statuse='Completed' AND pending<>'Reversed' AND posting_date='".date('Y-m-d')."'"));
+		$swiftbank_lastdep = mysqli_fetch_assoc(mysqli_query($swiftbank_con,"SELECT depositeAmount, posting_date FROM transactions WHERE email='$swiftbank_bioaccno' AND savingspkgtype<='1' AND depositeAmount>0 AND statuse='Completed' AND pending<>'Reversed' ORDER BY posting_date DESC, id DESC LIMIT 1"));
 	// Other admin settings ...
 		$swiftbank_admsettings= mysqli_query($swiftbank_con,"SELECT * FROM settings");
 		$swiftbank_admrow = mysqli_fetch_assoc($swiftbank_admsettings);
@@ -491,9 +490,6 @@ $swiftbank_biopic = htmlspecialchars($swiftbank_biorow['file'] ?? '', ENT_QUOTES
                           <h3 class="mb-1"><?php echo $swiftbank_currency; ?><?php echo number_format((float)$swiftbank_lastdep['depositeAmount']); ?></h3>
                           <div class="small text-white-50">
                             <?php echo $swiftbank_lastdep['posting_date'] == date('Y-m-d') ? '<span class="badge badge-light">Today</span>' : htmlspecialchars(date('jS M, Y', strtotime($swiftbank_lastdep['posting_date']))); ?>
-                            &middot; <?php echo htmlspecialchars($swiftbank_lastdep['type']); ?>
-                            <?php if(trim($swiftbank_lastdep['transby']) !== ''): ?>&middot; by <?php echo htmlspecialchars(str_replace("' '", ' ', $swiftbank_lastdep['transby'])); ?><?php endif; ?>
-                            <?php if((int)$swiftbank_todaydep[1] > 1): ?><br>Today: <?php echo $swiftbank_currency; ?><?php echo number_format((float)$swiftbank_todaydep[0]); ?> in <?php echo (int)$swiftbank_todaydep[1]; ?> deposits<?php endif; ?>
                           </div>
                           <?php else: ?>
                           <h3 class="mb-1">-</h3>
