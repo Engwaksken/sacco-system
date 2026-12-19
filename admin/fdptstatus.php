@@ -40,7 +40,7 @@ if(isset($_POST['swift_on'])){
                 <div class="card-body">
                   <div class="row">
 				  <div class="table-responsive p-3">
-                  <table class="table align-items-center table-flush table-hover" id="dataTableHover">
+                  <table class="table align-items-center table-flush table-hover" id="dataTableHover" data-order='[[0,"desc"]]'>
                     <thead class="thead-light">
                       <tr>
 						<th>Date</th>
@@ -63,7 +63,7 @@ if(isset($_POST['swift_on'])){
                     </tfoot>
                     <tbody>
 				  <?php 
-					$swiftbank_fdptquery = "SELECT * FROM fixedd WHERE status='Completed'";
+					$swiftbank_fdptquery = "SELECT * FROM fixedd WHERE status='Completed' ORDER BY posting_date DESC, id DESC";
 					$swiftbank_fdptresults = mysqli_query($swiftbank_con,$swiftbank_fdptquery);
 					while($swiftbank_fdptrow = mysqli_fetch_array($swiftbank_fdptresults)){
 						$swiftbank_fdptid = htmlspecialchars($swiftbank_fdptrow['id'], ENT_QUOTES, 'UTF-8');
@@ -101,7 +101,7 @@ if(isset($_POST['swift_on'])){
 							$swiftbank_keyindicator = 'fa-key';
 						}
 						 echo "<tr>";
-							echo "<td>".$swiftbank_fdDate."</td>";
+							echo "<td data-order='".date('Y-m-d', strtotime($swiftbank_fdptdate)).sprintf('-%09d', $swiftbank_fdptid)."'>".$swiftbank_fdDate."</td>";
 							echo "<td><a href='fdaccount?id=".$swiftbank_fduid."'>".$swiftbank_fdptuser."</a></td>";
 							echo "<td>".number_format($swiftbank_fdc['principal'], 2)."</td>";
 							echo "<td>".number_format($swiftbank_fdc['accrued'], 2)." <small class='text-muted'>of ".number_format($swiftbank_fdc['interest'], 2)."</small></td>";
@@ -155,7 +155,7 @@ if(isset($_POST['swift_on'])){
                 <div class="card-body">
                   <div class="row">
 				  <div class="table-responsive p-3">
-                  <table class="table align-items-center table-flush table-hover" id="dataTableHover">
+                  <table class="table align-items-center table-flush table-hover" id="dataTableHover" data-order='[[0,"desc"]]'>
                     <thead class="thead-light">
                       <tr>
 						<th>Date</th>
@@ -178,7 +178,7 @@ if(isset($_POST['swift_on'])){
                     </tfoot>
                     <tbody>
 				  <?php 
-					$swiftbank_fdptquery = "SELECT * FROM fixedd WHERE status='Withdrawn'";
+					$swiftbank_fdptquery = "SELECT * FROM fixedd WHERE status='Withdrawn' ORDER BY posting_date DESC, id DESC";
 					$swiftbank_fdptresults = mysqli_query($swiftbank_con,$swiftbank_fdptquery);
 					while($swiftbank_fdptrow = mysqli_fetch_array($swiftbank_fdptresults)){
 						$swiftbank_fdptid = htmlspecialchars($swiftbank_fdptrow['id'], ENT_QUOTES, 'UTF-8');
@@ -216,7 +216,7 @@ if(isset($_POST['swift_on'])){
 							$swiftbank_keyindicator = 'fa-key';
 						}
 						 echo "<tr>";
-							echo "<td>".$swiftbank_fdDate."</td>";
+							echo "<td data-order='".date('Y-m-d', strtotime($swiftbank_fdptdate)).sprintf('-%09d', $swiftbank_fdptid)."'>".$swiftbank_fdDate."</td>";
 							echo "<td><a href='fdaccount?id=".$swiftbank_fduid."'>".$swiftbank_fdptuser."</a></td>";
 							echo "<td>".number_format($swiftbank_fdc['principal'], 2)."</td>";
 							echo "<td>".number_format($swiftbank_fdc['accrued'], 2)." <small class='text-muted'>of ".number_format($swiftbank_fdc['interest'], 2)."</small></td>";
