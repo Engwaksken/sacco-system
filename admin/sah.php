@@ -99,13 +99,9 @@ $swiftbank_biopic = htmlspecialchars($swiftbank_biorow['file'] ?? '', ENT_QUOTES
 		$swiftbank_totalwith = $swiftbank_int['withdrawn'];
 		$swiftbank_depinterest = max(0, $swiftbank_accbalance)*$swiftbank_yearlyinte/100; //projected yearly interest
 	///////////////// savings interest ends ///////////////
-	// Latest (new) deposit on the primary account: real money in only.
-	// Transfers from other customers and old FD liquidations still count in Total Deposit and the balance.
-		$swiftbank_lastdep = mysqli_fetch_assoc(mysqli_query($swiftbank_con,"SELECT depositeAmount, posting_date FROM transactions WHERE email='$swiftbank_bioaccno' AND savingspkgtype<='1' AND depositeAmount>0 AND statuse='Completed' AND pending<>'Reversed' AND type NOT LIKE 'Transfer from%' AND type<>'FD Liquidation' ORDER BY posting_date DESC, id DESC LIMIT 1"));
-	// Latest (new) withdrawal: money that actually left the SACCO -
-	// completed cash withdrawals, and bank transfers that staff marked Successful.
-	// Transfers to other customers still count in Total Withdrawal and the balance.
-		$swiftbank_lastwit = mysqli_fetch_assoc(mysqli_query($swiftbank_con,"SELECT posting_date, CASE WHEN sent>0 THEN sent ELSE withdrawalAmount END AS amt FROM transactions WHERE (user_id='$swiftbank_bioid' AND savingspkgtype<='1' AND statuse='Completed' AND withdrawalAmount>0) OR (email='$swiftbank_bioaccno' AND tid<>'' AND sent>0 AND statuse='Successful') ORDER BY posting_date DESC, id DESC LIMIT 1"));
+	// Latest real deposit / withdrawal (rules in swift_helpers.php)...
+		$swiftbank_lastdep = swift_latest_deposit($swiftbank_bioaccno);
+		$swiftbank_lastwit = swift_latest_withdrawal($swiftbank_bioaccno, $swiftbank_bioid);
 	// Other admin settings ...
 		$swiftbank_admsettings= mysqli_query($swiftbank_con,"SELECT * FROM settings");
 		$swiftbank_admrow = mysqli_fetch_assoc($swiftbank_admsettings);
@@ -492,9 +488,9 @@ $swiftbank_biopic = htmlspecialchars($swiftbank_biorow['file'] ?? '', ENT_QUOTES
                         <div class="card-body">
                           New Deposit :
                           <?php if($swiftbank_lastdep): ?>
-                          <h3 class="mb-1"><?php echo $swiftbank_currency; ?><?php echo number_format((float)$swiftbank_lastdep['depositeAmount']); ?></h3>
+                          <h3 class="mb-1"><?php echo $swiftbank_currency; ?><?php echo number_format((float)$swiftbank_lastdep['amt']); ?></h3>
                           <div class="small text-white-50">
-                            <?php echo $swiftbank_lastdep['posting_date'] == date('Y-m-d') ? '<span class="badge badge-light">Today</span>' : htmlspecialchars(date('jS M, Y', strtotime($swiftbank_lastdep['posting_date']))); ?>
+                            <?php echo swift_short_date($swiftbank_lastdep['posting_date']); ?>
                           </div>
                           <?php else: ?>
                           <h3 class="mb-1">-</h3>
@@ -511,7 +507,7 @@ $swiftbank_biopic = htmlspecialchars($swiftbank_biorow['file'] ?? '', ENT_QUOTES
                           <?php if($swiftbank_lastwit): ?>
                           <h3 class="mb-1"><?php echo $swiftbank_currency; ?><?php echo number_format((float)$swiftbank_lastwit['amt']); ?></h3>
                           <div class="small text-white-50">
-                            <?php echo $swiftbank_lastwit['posting_date'] == date('Y-m-d') ? '<span class="badge badge-light">Today</span>' : htmlspecialchars(date('jS M, Y', strtotime($swiftbank_lastwit['posting_date']))); ?>
+                            <?php echo swift_short_date($swiftbank_lastwit['posting_date']); ?>
                           </div>
                           <?php else: ?>
                           <h3 class="mb-1">-</h3>

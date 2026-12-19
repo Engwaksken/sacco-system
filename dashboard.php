@@ -91,6 +91,38 @@ include ('sidebar.php');
             </div>
           </div>
         </div>
+
+        <!-- New deposit / new withdrawal -->
+        <?php
+          $swift_lastdep = swift_latest_deposit($email);
+          $swift_lastwit = swift_latest_withdrawal($email, $swiftbank_userrow['id']);
+          $swift_cards = array(
+            array('New Deposit', $swift_lastdep, 'No deposits yet', 'Total Deposit', $totdeposit, 'bg-success', 'fa-arrow-down'),
+            array('New Withdrawal', $swift_lastwit, 'No withdrawals yet', 'Total Withdrawal', (float)$withdrawnsum + (float)$transfersent, 'bg-danger', 'fa-arrow-up'),
+          );
+        ?>
+        <div class="row">
+          <?php foreach ($swift_cards as $c): ?>
+          <div class="col-xl-6 col-sm-6 mb-3">
+            <div class="card text-white <?php echo $c[5]; ?> o-hidden h-100">
+              <div class="card-body">
+                <div class="card-body-icon"><i class="fas fa-fw <?php echo $c[6]; ?>"></i></div>
+                <div class="mr-10">
+                  <div class="small text-uppercase"><?php echo $c[0]; ?></div>
+                  <?php if ($c[1]): ?>
+                  <h3 class="mb-1"><?php echo $swiftbank_syscurrency; ?><?php echo number_format((float)$c[1]['amt'], 2, '.', ','); ?></h3>
+                  <div class="small"><?php echo swift_short_date($c[1]['posting_date']); ?></div>
+                  <?php else: ?>
+                  <h3 class="mb-1">-</h3>
+                  <div class="small"><?php echo $c[2]; ?></div>
+                  <?php endif; ?>
+                </div>
+              </div>
+              <div class="card-footer text-white small z-1"><?php echo $c[3]; ?>: <strong><?php echo $swiftbank_syscurrency; ?><?php echo number_format((float)$c[4], 2, '.', ','); ?></strong></div>
+            </div>
+          </div>
+          <?php endforeach; ?>
+        </div>
 		
         <!-- DataTables Example -->
         <div class="card mb-3">

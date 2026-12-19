@@ -135,6 +135,50 @@ function swift_pkg_balance($accno, $uid, $pkg)
 }
 
 /**
+ * Latest real deposit on the primary account (desk, card, approved online).
+ * Transfers from other customers and old FD liquidations are skipped;
+ * they still count in the totals and the balance.
+ * Returns array('amt' => ..., 'posting_date' => ...) or null.
+ */
+function swift_latest_deposit($accno)
+{
+    global $swiftbank_con;
+    $a = swift_esc($accno);
+    $r = mysqli_query($swiftbank_con, "SELECT depositeAmount AS amt, posting_date FROM transactions
+        WHERE email='$a' AND savingspkgtype<='1' AND depositeAmount>0 AND statuse='Completed' AND pending<>'Reversed'
+          AND type NOT LIKE 'Transfer from%' AND type<>'FD Liquidation'
+        ORDER BY posting_date DESC, id DESC LIMIT 1");
+    return $r ? mysqli_fetch_assoc($r) : null;
+}
+
+/**
+ * Latest money out of the primary account: completed cash withdrawals and
+ * bank transfers staff marked Successful. Transfers to other customers are
+ * skipped; they still count in the totals and the balance.
+ * Returns array('amt' => ..., 'posting_date' => ...) or null.
+ */
+function swift_latest_withdrawal($accno, $userId)
+{
+    global $swiftbank_con;
+    $a = swift_esc($accno);
+    $u = (int)$userId;
+    $r = mysqli_query($swiftbank_con, "SELECT posting_date, CASE WHEN sent>0 THEN sent ELSE withdrawalAmount END AS amt FROM transactions
+        WHERE (user_id='$u' AND savingspkgtype<='1' AND statuse='Completed' AND withdrawalAmount>0)
+           OR (email='$a' AND tid<>'' AND sent>0 AND statuse='Successful')
+        ORDER BY posting_date DESC, id DESC LIMIT 1");
+    return $r ? mysqli_fetch_assoc($r) : null;
+}
+
+// "Today" badge or a short date, for the New Deposit / New Withdrawal cards.
+function swift_short_date($date)
+{
+    if ($date == date('Y-m-d')) {
+        return '<span class="badge badge-light">Today</span>';
+    }
+    return htmlspecialchars(date('jS M, Y', strtotime($date)), ENT_QUOTES, 'UTF-8');
+}
+
+/**
  * Savings interest on the primary (daily/regular) account.
  *
  * Walks the account history in date order, keeps the running balance and
