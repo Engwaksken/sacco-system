@@ -178,6 +178,7 @@
           <div class="bg-white py-2 collapse-inner rounded">
 			<a class="collapse-item" href="expenses_report">Expense Report</a>
             <a class="collapse-item" href="instatement">Income Statement</a>
+            <a class="collapse-item" href="accounts">Accounts Overview</a>
           </div>
         </div>
       </li>

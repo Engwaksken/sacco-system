@@ -603,7 +603,7 @@ if($_SESSION['swiftbank_genrep']!='Yes'){
         <!-- Container Fluid begins-->
         <div class="container-fluid" id="container-wrapper">
           <div class="d-sm-flex align-items-center justify-content-between mb-4">
-            <h1 class="h3 mb-0 text-gray-800">Income Statement</h1>
+            <h1 class="h3 mb-0 text-gray-800">Accounts Overview</h1>
             <ol class="breadcrumb">
 			<div class="btn-group mb-1">
                     <button class="btn bg-gradient-danger text-white dropdown-toggle" type="button" data-toggle="dropdown"
