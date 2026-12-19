@@ -1382,7 +1382,7 @@ if($_SESSION['swiftbank_genrep']!='Yes'){
 						<td><?php echo number_format($swiftbank_earningsbit7); ?></td>
 	                    <td><?php echo number_format($swiftbank_earningsbit8); ?></td>
 						<td><?php echo number_format($swiftbank_earningsbit9); ?></td>
-						<td><?php echo number_format($swiftbank_earningsbit10'); ?></td>
+						<td><?php echo number_format($swiftbank_earningsbit10); ?></td>
 						<td><?php echo number_format($swiftbank_earningsbit11); ?></td>
 						<td><?php echo number_format($swiftbank_earningsbit12); ?></td>
 					</tr>
