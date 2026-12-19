@@ -101,6 +101,8 @@ $swiftbank_biopic = htmlspecialchars($swiftbank_biorow['file'] ?? '', ENT_QUOTES
 	///////////////// savings interest ends ///////////////
 	// Latest (new) deposit and today's deposits on the primary account...
 		$swiftbank_lastdep = mysqli_fetch_assoc(mysqli_query($swiftbank_con,"SELECT depositeAmount, posting_date FROM transactions WHERE email='$swiftbank_bioaccno' AND savingspkgtype<='1' AND depositeAmount>0 AND statuse='Completed' AND pending<>'Reversed' ORDER BY posting_date DESC, id DESC LIMIT 1"));
+	// Latest (new) withdrawal: completed withdrawals and money sent, same as the Withdrawal total...
+		$swiftbank_lastwit = mysqli_fetch_assoc(mysqli_query($swiftbank_con,"SELECT posting_date, CASE WHEN sent>0 THEN sent ELSE withdrawalAmount END AS amt FROM transactions WHERE ((user_id='$swiftbank_bioid' AND savingspkgtype<='1' AND statuse='Completed' AND withdrawalAmount>0) OR (email='$swiftbank_bioaccno' AND sent>0)) ORDER BY posting_date DESC, id DESC LIMIT 1"));
 	// Other admin settings ...
 		$swiftbank_admsettings= mysqli_query($swiftbank_con,"SELECT * FROM settings");
 		$swiftbank_admrow = mysqli_fetch_assoc($swiftbank_admsettings);
@@ -502,9 +504,17 @@ $swiftbank_biopic = htmlspecialchars($swiftbank_biorow['file'] ?? '', ENT_QUOTES
                     <div class="col-lg-6 mb-4">
                       <div class="card bg-gradient-success text-light">
                         <div class="card-body">
-                          Withdrawal :
-                         <!-- <div class="text-white-50 small"><h2><?php echo $swiftbank_currency; ?><?php echo number_format((int)$swiftbank_withsums+(int)$swiftbank_transfsums-(int)$reversedsum, 2, '.', ','); ?></h2></div>-->
-                           <div class="text-white-50 small"><h2><?php echo $swiftbank_currency; ?><?php echo number_format((int)$swiftbank_withsums+(int)$swiftbank_transfsums-(int)$reversedsum); ?></h2></div>
+                          New Withdrawal :
+                          <?php if($swiftbank_lastwit): ?>
+                          <h3 class="mb-1"><?php echo $swiftbank_currency; ?><?php echo number_format((float)$swiftbank_lastwit['amt']); ?></h3>
+                          <div class="small text-white-50">
+                            <?php echo $swiftbank_lastwit['posting_date'] == date('Y-m-d') ? '<span class="badge badge-light">Today</span>' : htmlspecialchars(date('jS M, Y', strtotime($swiftbank_lastwit['posting_date']))); ?>
+                          </div>
+                          <?php else: ?>
+                          <h3 class="mb-1">-</h3>
+                          <div class="small text-white-50">No withdrawals yet</div>
+                          <?php endif; ?>
+                          <div class="small mt-2 pt-2" style="border-top:1px solid rgba(255,255,255,.3);">Total Withdrawal: <strong><?php echo $swiftbank_currency; ?><?php echo number_format((int)$swiftbank_withsums+(int)$swiftbank_transfsums-(int)$reversedsum); ?></strong></div>
                         </div>
                       </div>
                     </div>
