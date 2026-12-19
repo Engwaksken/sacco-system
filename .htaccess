@@ -1,0 +1,19 @@
+RewriteEngine on
+RewriteOptions inherit
+Options -MultiViews
+
+# ---- Clean URLs: hide the .php extension ----
+# 1) Browser asks for /page.php (GET) -> send it to /page
+RewriteCond %{REQUEST_METHOD} =GET
+RewriteCond %{THE_REQUEST} \s/+(.*?/)?(index)\.php[\s?] [NC]
+RewriteRule ^ /%1 [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} =GET
+RewriteCond %{THE_REQUEST} \s/+(.+?)\.php[\s?] [NC]
+RewriteCond %{REQUEST_URI} !^/(vendor|uploads|user|ldocs|cgi-bin)/ [NC]
+RewriteRule ^ /%1 [R=301,L,NE]
+
+# 2) /page -> serve page.php
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^(.+?)/?$ $1.php [L]

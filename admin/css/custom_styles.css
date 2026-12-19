@@ -1,0 +1,35 @@
+/*table form rows -- new loan */
+#table-row{
+	background-color:skyblue; 
+	color:white; 
+	text-align:left;
+	font-weight:bold;
+}
+#loan-img{
+	height:120px; 
+	width:115px; 
+	padding:7px; 
+	border-radius:20px;
+}
+#table-img{
+	height:45px; 
+	width:40px; 
+	border-radius:7px;
+}
+#cphoto{
+	animation:text-transform;
+	animation-duration:.5s ease in out;
+}
+#cphoto:hover{
+	opacity:0.5;
+}
+#dic{
+	width: 100%;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.bg-success {
+    background-color: #3f51b5 !important;
+}

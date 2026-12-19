@@ -1,0 +1,40 @@
+# --- Secrets: real credentials live only on the server ---
+dbconnect.php
+admin/dbconnect.php
+.env*
+
+# --- Database dumps (customer data) ---
+*.sql
+*.sql.gz
+
+# --- Customer files: keep only the folder guards ---
+uploads/*
+!uploads/.htaccess
+!uploads/index.php
+user/*
+!user/.htaccess
+!user/index.php
+ldocs/*
+!ldocs/.htaccess
+!ldocs/index.php
+
+# --- Logs ---
+error_log
+*.log
+
+# --- Third-party libraries (install separately) ---
+vendor/
+admin/vendor/
+
+# --- Old duplicate copy of the admin folder ---
+admin/admin/
+
+# --- Hosting folders ---
+cgi-bin/
+.well-known/
+
+# --- Editor / OS files ---
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
