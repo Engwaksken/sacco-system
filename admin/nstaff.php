@@ -1,5 +1,6 @@
 <?php
 include ('header.php');
+swift_require_perm($_SESSION['swiftbank_staffid'] == '1');
 // defaults for values that are only set after an action (avoids PHP 8 warnings)
 $swiftbank_lupdateddate ??= null;
 date_default_timezone_set('Africa/Lagos');

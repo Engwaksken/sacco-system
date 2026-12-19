@@ -1,5 +1,6 @@
 <?php
 include ('header.php');
+swift_require_perm($_SESSION['swiftbank_staffid'] == '1' || ($_SESSION['swiftbank_mgexp'] ?? '') == 'Yes');
 date_default_timezone_set('Africa/Lagos');
 if(isset($_GET['ee'])){
 $swift_expenses= (int)$_GET['ee'];

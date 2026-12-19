@@ -3,7 +3,7 @@ include ('header.php');
 date_default_timezone_set('Africa/Nairobi');
 
 if($_SESSION['swiftbank_addloan']!='Yes'){
-    echo '<script>window.location="dashboard";</script>';
+	swift_require_perm(false);
 }
 
 // Initialize variables to avoid notices

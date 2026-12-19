@@ -8,7 +8,7 @@
 include ('header.php');
 date_default_timezone_set('Africa/Lagos');
 if($_SESSION['swiftbank_genrep']!='Yes'){
-	echo '<script>window.location="dashboard";</script>';
+	swift_require_perm(false);
 }
 $swiftbank_thisday = false;
 	$swiftbank_currentDate = date('Y-m-d');

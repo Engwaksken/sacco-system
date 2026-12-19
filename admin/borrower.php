@@ -251,27 +251,28 @@ if($swiftbank_result){
 						$swiftbank_alert_ = "Payment canceled!";
 						}
 			}///////////////////////////////////////////////////////////////////////
-						if(isset($_GET['reference'])){//confirming payment..
-						$swiftbank_ref = swift_esc($_GET['reference']);
-						$unverified = '';
-						$status = 'Verified!';
-						$swiftbank_plquery = mysqli_query($swiftbank_con,"SELECT * FROM payment WHERE payment_id='$swiftbank_ref' AND unverified='Aborted' AND status=''");
-						$swiftbank_querynum=mysqli_fetch_array($swiftbank_plquery);
-						if($swiftbank_querynum>0){
-						$swiftbank_conf_plrequest=$swiftbank_querynum['paymentRequest'];
-						$swiftbank_conf_loanid=$swiftbank_querynum['loan_id'];
-						$swiftbank_conf_applid=$swiftbank_querynum['application_id'];
-						/////////////////////////////////////////////////////////////
-						$swiftbank_msgpl=mysqli_query($swiftbank_con,"UPDATE borrowers SET amountPaid = amountPaid+$swiftbank_conf_plrequest, paymentRequest=$swiftbank_conf_plrequest, paytimes=paytimes+1 WHERE application_id = '".$swiftbank_conf_applid."'");
-						$swiftbank_upayment = mysqli_query($swiftbank_con,"UPDATE payment SET status='$status', unverified='$unverified' WHERE payment_id='$swiftbank_ref'");
-						if($swiftbank_msgpl){
-						echo '<script>window.location="borrower?b='.$swiftbank_conf_loanid.'";</script>';
-						}
-						}else{
-							echo '<script>window.location="error";</script>';
-						}
-						
+						if(isset($_GET['reference'])){//card loan payment: credit only after Paystack confirms it
+		$swift_ref = (string)$_GET['reference'];
+		$swift_code = swift_esc(swift_paystack_code($swift_ref));
+		$swift_q = $swift_code !== '' ? mysqli_query($swiftbank_con,"SELECT * FROM payment WHERE payment_id='$swift_code' AND status='' AND unverified='Aborted' LIMIT 1") : false;
+		$swift_t = $swift_q ? mysqli_fetch_assoc($swift_q) : null;
+		if(!$swift_t){
+			swift_flash('This card payment was not found, or it has already been confirmed.', 'warning');
+		}else{
+			$swift_v = swift_paystack_verify($swift_ref, $swift_t['paymentRequest']);
+			if($swift_v['ok']){
+				mysqli_query($swiftbank_con,"UPDATE payment SET status='Verified!', unverified='' WHERE id='".(int)$swift_t['id']."' AND status='' AND unverified='Aborted'");
+				if(mysqli_affected_rows($swiftbank_con) == 1){ // credit the loan once, even if the link is opened twice
+					$swift_amt = (float)$swift_t['paymentRequest'];
+					mysqli_query($swiftbank_con,"UPDATE borrowers SET amountPaid = amountPaid+$swift_amt, paymentRequest=$swift_amt, paytimes=paytimes+1 WHERE application_id='".swift_esc($swift_t['application_id'])."'");
 				}
+				swift_flash('Card payment confirmed by Paystack. The loan payment has been recorded.');
+			}else{
+				swift_flash(swift_paystack_message($swift_v['why']), 'warning');
+			}
+		}
+		swift_redirect('borrower?b='.(int)$swiftbank_id);
+}
 				if(isset($_POST['swiftbank_default_fine'])){
 						$id = $swiftbank_id;
 						$fine = swift_clean($_POST['swiftbank_fine']);
@@ -702,8 +703,8 @@ if($swiftbank_result){
       key: '<?php echo $swiftbank_gateskey; ?>',
       email: '<?php echo $swiftbank_gatesemail; ?>',
       amount: <?php echo $paymentRequest*100; ?>,
-      currency: "UGX",
-      ref: ''+Math.floor((Math.random() * 1000000000) + 1), // generates a pseudo-unique reference.
+      currency: "<?php echo SWIFT_PAYSTACK_CURRENCY; ?>",
+      ref: '<?php echo swift_paystack_ref($payment_id ?? ''); ?>', // our record code + random part; the server checks it with Paystack
       firstname: "<?php echo $_SESSION['swiftbank_fname']; ?>",
       lastname: "<?php echo $_SESSION['swiftbank_lname']; ?>",
       // label: "Optional string that replaces customer email"
@@ -717,7 +718,7 @@ if($swiftbank_result){
          ]
       },
       callback: function(response){
-  window.location = "borrower?reference=<?php echo $payment_id; ?>";
+  window.location = "borrower?b=<?php echo (int)$swiftbank_id; ?>&reference=" + encodeURIComponent(response.reference);
 },
       onClose: function(){
           alert('window closed');

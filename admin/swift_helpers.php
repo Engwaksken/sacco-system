@@ -60,6 +60,85 @@ function swift_clean($value)
     return $out;
 }
 
+// ---------------------------------------------------------------------------
+// Paystack card payments. A payment is credited only after the server asks
+// Paystack whether it really succeeded, for the right amount and currency.
+// The secret key goes in dbconnect.php: define('PAYSTACK_SECRET_KEY', 'sk_live_...');
+// ---------------------------------------------------------------------------
+define('SWIFT_PAYSTACK_CURRENCY', 'UGX');
+
+// Reference sent to Paystack: our record code plus a random part (Paystack wants unique references).
+function swift_paystack_ref($code)
+{
+    return $code . '-' . bin2hex(random_bytes(4));
+}
+
+// Our record code back from a Paystack reference ("CDP123-ab12cd34" -> "CDP123").
+function swift_paystack_code($reference)
+{
+    $reference = (string)$reference;
+    $p = strrpos($reference, '-');
+    return $p === false ? '' : substr($reference, 0, $p);
+}
+
+// Asks Paystack about a payment. Returns array('ok' => bool, 'why' => reason when not ok).
+function swift_paystack_verify($reference, $expectedAmount)
+{
+    $key = defined('PAYSTACK_SECRET_KEY') ? trim((string)PAYSTACK_SECRET_KEY) : '';
+    if ($key === '') return array('ok' => false, 'why' => 'not_configured');
+    if (!function_exists('curl_init')) return array('ok' => false, 'why' => 'unreachable');
+    $ch = curl_init((defined('SWIFT_PAYSTACK_API') ? SWIFT_PAYSTACK_API : 'https://api.paystack.co') . '/transaction/verify/' . rawurlencode((string)$reference)); // override only for testing
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_HTTPHEADER, array('Authorization: Bearer ' . $key, 'Accept: application/json'));
+    curl_setopt($ch, CURLOPT_TIMEOUT, 30);
+    $body = curl_exec($ch);
+    $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+    if ($body === false || $code === 0 || $code >= 500) return array('ok' => false, 'why' => 'unreachable');
+    $j = json_decode((string)$body, true);
+    $d = (is_array($j) && !empty($j['status']) && isset($j['data']) && is_array($j['data'])) ? $j['data'] : null;
+    if (!$d || ($d['status'] ?? '') !== 'success' || ($d['reference'] ?? '') !== (string)$reference) return array('ok' => false, 'why' => 'not_paid');
+    if (strtoupper((string)($d['currency'] ?? '')) !== SWIFT_PAYSTACK_CURRENCY) return array('ok' => false, 'why' => 'currency');
+    if ((int)($d['amount'] ?? 0) < (int)round((float)$expectedAmount * 100)) return array('ok' => false, 'why' => 'amount');
+    return array('ok' => true, 'why' => '');
+}
+
+// Message for a payment that could not be confirmed.
+function swift_paystack_message($why)
+{
+    switch ($why) {
+        case 'not_configured': return 'The card payment could not be confirmed automatically because Paystack is not fully set up (secret key missing). Nothing was credited yet; please contact the office.';
+        case 'unreachable':    return 'Paystack could not be reached to confirm the card payment. Nothing was credited yet; please try the link again later.';
+        case 'amount':         return 'Paystack reports a different amount for this card payment, so nothing was credited.';
+        case 'currency':       return 'Paystack reports a different currency for this card payment, so nothing was credited.';
+        default:               return 'Paystack has not confirmed this card payment, so nothing was credited.';
+    }
+}
+
+// A customer's primary account balance, worked out the same way as on the customer dashboard:
+// deposits - completed withdrawals - money sent - transaction fees.
+function swift_account_balance($accno, $userId)
+{
+    global $swiftbank_con;
+    $a = swift_esc($accno); $u = swift_esc($userId);
+    $one = function ($sql) use ($swiftbank_con) {
+        $r = mysqli_query($swiftbank_con, $sql); $x = $r ? mysqli_fetch_row($r) : null; return (float)($x[0] ?? 0);
+    };
+    return $one("SELECT SUM(depositeAmount) FROM transactions WHERE email='$a' AND savingspkgtype<='1'")
+         - $one("SELECT SUM(withdrawalAmount) FROM transactions WHERE email='$a' AND savingspkgtype<='1' AND statuse='Completed'")
+         - $one("SELECT SUM(sent) FROM transactions WHERE sender='$u'")
+         - $one("SELECT SUM(swift_amt) FROM otification WHERE accno='$a' AND savingspkgtype<='1'");
+}
+
+// Stops a staff page the signed-in staff member may not open (the menu hiding a link is not enough).
+function swift_require_perm($allowed)
+{
+    if (!$allowed) {
+        swift_flash('You do not have permission to open that page.', 'warning');
+        swift_redirect('dashboard');
+    }
+}
+
 // Shows a "not found" message where a page's record is missing (wrong or old link), then stops.
 function swift_not_found($what)
 {

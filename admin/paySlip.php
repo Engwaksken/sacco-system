@@ -7,7 +7,6 @@
 
 include ('header.php');
 // defaults for values that are only set after an action (avoids PHP 8 warnings)
-$swiftbank_accruedreturn ??= null;
 $swiftbank_guard ??= null;
 date_default_timezone_set('Africa/Lagos');
 if(isset($_POST['swiftbank_ps'])){
@@ -97,9 +96,9 @@ if(isset($_POST['swiftbank_ps'])){
 					<div class="col-lg-6 mb-4">
                       <div class="card bg-transparent text-gray-0">
                         <div class="card-body">
-                          <!--<div class="text-light-50 small"><h2><?php echo $swiftbank_syscurrency; ?><?php echo number_format((float)$swiftbank_accruedreturn, 2, '.', ','); ?></h2></div>-->
-                            <div class="text-light-50 small"><h2><?php echo $swiftbank_syscurrency; ?><?php echo number_format((float)$swiftbank_accruedreturn, 2, '.', ','); ?></h2></div>
-						<?php echo $swiftbank_staffpay; ?>: PS/283736635421 
+                            <div class="text-dark-50 small"><h6><?php echo $swiftbank_syscurrency; ?><?php echo number_format((float)$swiftbank_basic); ?></h6></div>
+						___________________________<br>
+						Basic salary : <small class="text-muted"><?php echo $swiftbank_staffpay; ?>: PS/283736635421</small> 
 						</div>
                       </div>
                     </div>
@@ -178,9 +177,9 @@ if(isset($_POST['swiftbank_ps'])){
 					<div class="col-lg-6 mb-4">
                       <div class="card bg-transparent text-gray-0">
                         <div class="card-body">
-                          <!--<div class="text-light-50 small"><h2><?php echo $swiftbank_syscurrency; ?><?php echo number_format((float)$swiftbank_accruedreturn, 2, '.', ','); ?></h2></div>-->
-                           <div class="text-light-50 small"><h2><?php echo $swiftbank_syscurrency; ?><?php echo number_format((float)$swiftbank_accruedreturn); ?></h2></div>
-						REF: PS/283736635421 
+                           <div class="text-dark-50 small"><h6><?php echo $swiftbank_syscurrency; ?><?php echo number_format((float)$swiftbank_basic); ?></h6></div>
+						___________________________<br>
+						Basic salary : <small class="text-muted">REF: PS/283736635421</small> 
 						</div>
                       </div>
                     </div>

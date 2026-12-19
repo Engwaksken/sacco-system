@@ -20,32 +20,28 @@ if(isset($_POST['swiftbank_ldoc']))
 		}
 	}
 ///////////////////////////////////////////////////////
-if(isset($_GET['reference'])){//validating payment...
-		$swiftbank_payref = swift_esc($_GET['reference']);
-		$swiftbank_payreference = "CL$swiftbank_payref";
-		$email = swift_esc($_SESSION['login']);
-		$swiftbank_conf_status = $swiftbank_conf_unverified = null;
-		$transby = ''; // was never set here, so it has always been saved blank
-		$unverified = '';
-		$status = 'Verified!';
-		$swiftbank_lpayquery = mysqli_query($swiftbank_con,"SELECT * FROM payment WHERE email='$email' AND payment_id='$swiftbank_payreference'");
-		$swiftbank_queryref=mysqli_fetch_array($swiftbank_lpayquery);
-		if($swiftbank_queryref){
-		$swiftbank_conf_ref=$swiftbank_queryref['paymentRequest'];
-		$swiftbank_conf_status=$swiftbank_queryref['status'];
-		$swiftbank_conf_unverified=$swiftbank_queryref['unverified'];
-		$swiftbank_application_id = $swiftbank_queryref['application_id'];
-		}///////////////////////////////////////////////////////////
-		if($swiftbank_conf_status == '' AND $swiftbank_conf_unverified == 'Aborted'){
-		$swiftbank_finalpayresult = mysqli_query($swiftbank_con,"UPDATE payment SET status='$status', unverified='$unverified', transby='$transby' WHERE payment_id='$swiftbank_payreference' AND email='$email'");
-		$swiftbank_ms=mysqli_query($swiftbank_con,"UPDATE borrowers SET amountPaid = amountPaid+".(float)$swiftbank_conf_ref.", paymentRequest=".(float)$swiftbank_conf_ref." WHERE application_id = '$swiftbank_application_id'");
-		if($swiftbank_finalpayresult){
-		$swiftbank_dog_ = true;
-		$swiftbank_alert_ = 'Payment successful';
-		}}else{
-			//failure alert...
+if(isset($_GET['reference'])){//card loan payment: credit only after Paystack confirms it
+		$swift_ref = (string)$_GET['reference'];
+		$swift_code = swift_esc(swift_paystack_code($swift_ref));
+		$swift_q = $swift_code !== '' ? mysqli_query($swiftbank_con,"SELECT * FROM payment WHERE payment_id='$swift_code' AND status='' AND unverified='Aborted' AND email='".swift_esc($_SESSION['login'])."' LIMIT 1") : false;
+		$swift_t = $swift_q ? mysqli_fetch_assoc($swift_q) : null;
+		if(!$swift_t){
+			swift_flash('This card payment was not found, or it has already been confirmed.', 'warning');
+		}else{
+			$swift_v = swift_paystack_verify($swift_ref, $swift_t['paymentRequest']);
+			if($swift_v['ok']){
+				mysqli_query($swiftbank_con,"UPDATE payment SET status='Verified!', unverified='' WHERE id='".(int)$swift_t['id']."' AND status='' AND unverified='Aborted'");
+				if(mysqli_affected_rows($swiftbank_con) == 1){ // credit the loan once, even if the link is opened twice
+					$swift_amt = (float)$swift_t['paymentRequest'];
+					mysqli_query($swiftbank_con,"UPDATE borrowers SET amountPaid = amountPaid+$swift_amt, paymentRequest=$swift_amt WHERE application_id='".swift_esc($swift_t['application_id'])."'");
+				}
+				swift_flash('Card payment confirmed by Paystack. The loan payment has been recorded.');
+			}else{
+				swift_flash(swift_paystack_message($swift_v['why']), 'warning');
+			}
 		}
-	} 
+		swift_redirect('loanHistory');
+} 
 ?>
 
     <div id="content-wrapper">

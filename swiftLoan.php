@@ -214,8 +214,8 @@ if(isset($_GET['pay_'])){//track payment history...
       key: '<?php echo $swiftbank_gateskey; ?>',
       email: '<?php echo $swiftbank_gatesemail; ?>',
       amount: <?php echo $paymentRequest*100; ?>,
-      currency: "UGX",
-      ref: ''+Math.floor((Math.random() * 1000000000) + 1), // generates a pseudo-unique reference.
+      currency: "<?php echo SWIFT_PAYSTACK_CURRENCY; ?>",
+      ref: '<?php echo swift_paystack_ref($payment_id ?? ''); ?>', // our record code + random part; the server checks it with Paystack
       firstname: "<?php echo $_SESSION['name']; ?>",
       lastname: "<?php echo $_SESSION['name2']; ?>",
       // label: "Optional string that replaces customer email"
@@ -229,7 +229,7 @@ if(isset($_GET['pay_'])){//track payment history...
          ]
       },
       callback: function(response){
-  window.location = "loanHistory?reference=<?php echo $payment_id; ?>";
+  window.location = "loanHistory?reference=" + encodeURIComponent(response.reference);
 },
       onClose: function(){
           alert('window closed');

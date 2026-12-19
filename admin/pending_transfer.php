@@ -6,8 +6,6 @@
 */
 
 include ('header.php');
-// defaults for values that are only set after an action (avoids PHP 8 warnings)
-$swiftbank_accbalance ??= null;
 date_default_timezone_set('Africa/Lagos');
 if(isset($_POST['swiftbank_uptrans'])){//succeeded?...
 	$id = swift_clean($_POST['swiftbank_id']);
@@ -104,6 +102,8 @@ if(isset($_POST['swiftbank_failedtrans'])){//failed!...
 						$swiftbank_bankno = htmlspecialchars($swiftbank_row['bankno'], ENT_QUOTES, 'UTF-8');
 						$swiftbank_swiftcode = htmlspecialchars($swiftbank_row['swiftcode'], ENT_QUOTES, 'UTF-8');
 						$swiftbank_tid = htmlspecialchars($swiftbank_row['tid'], ENT_QUOTES, 'UTF-8');
+						$swiftbank_balraw = swift_account_balance($swiftbank_row['email'], $swiftbank_row['user_id']);
+						$swiftbank_accbalance = "<small class='text-muted'>Balance: ".$swiftbank_syscurrency.number_format($swiftbank_balraw)."</small>";
 						$swifbank_banned = '';
 						if($swiftbank_depositeAmount==$swiftbank_depositRequest){
 							$swifbank_banned = 'disabled';
@@ -145,7 +145,7 @@ if(isset($_POST['swiftbank_failedtrans'])){//failed!...
 									<input type='text' name='swiftbank_id' value='".$swiftbank_id."' class='form-control' hidden>
 									<input type='text' name='swiftbank_pending' value='' class='form-control' hidden>
 									<input type='text' name='swiftbank_statuse' value='Successful' class='form-control' hidden><br>
-									<input type='text' name='swiftbank_ab' value='".$swiftbank_accbalance."' class='form-control' hidden>
+									<input type='text' name='swiftbank_ab' value='".$swiftbank_balraw."' class='form-control' hidden>
 									<div class='modal-footer'>
 									<button class='btn btn-dark btn-sm' name='swiftbank_uptrans' type='submit' ".$swifbank_banned."><i class='fas fa-check'></i> Yes, Continue</button>
 									<button type='button' class='btn btn-sm btn-danger' data-dismiss='modal'>Close</button>

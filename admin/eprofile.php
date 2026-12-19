@@ -6,6 +6,7 @@
 */
 
 include ('header.php');
+swift_require_perm($_SESSION['swiftbank_staffid'] == '1');
 date_default_timezone_set('Africa/Lagos');
 if(isset($_GET['vs'])){
 $employee_swiftid= (int)$_GET['vs'];
@@ -92,7 +93,7 @@ if($swiftbank_staffresult){//staff info begins...
 	}
 }
 		//Managing staff roles...
-		if(isset($_POST['swiftbank_update_roles']))
+		if(isset($_POST['swiftbank_update_roles']) && $_SESSION['swiftbank_staffid'] == '1')
 	{
 		$id=swift_clean($_POST['swiftbank_id']);
 		$addcus=swift_clean($_POST['swiftbank_addcus']);

@@ -11,6 +11,7 @@ if(empty($swiftbank_staffresult)) swift_not_found('This staff profile');
 if($swiftbank_staffresult){
 		$swiftbank_staffrow = $swiftbank_staffresult->fetch_array();	
 		if(!$swiftbank_staffrow) swift_not_found('This staff profile');
+		swift_require_perm($_SESSION['swiftbank_staffid'] == '1' || (int)$swiftbank_staffrow['id'] === (int)($_SESSION['swiftbank_id'] ?? 0)); // staff: own profile only
 		$swiftbank_staffid = htmlspecialchars($swiftbank_staffrow['id'], ENT_QUOTES, 'UTF-8');
 		$swiftbank_stafffname = htmlspecialchars($swiftbank_staffrow['fname'], ENT_QUOTES, 'UTF-8');
 		$swiftbank_stafflname = htmlspecialchars($swiftbank_staffrow['lname'], ENT_QUOTES, 'UTF-8');
@@ -92,7 +93,7 @@ if($swiftbank_staffresult){
 	}
 }
 		//Managing staff roles...
-		if(isset($_POST['swiftbank_update_roles']))
+		if(isset($_POST['swiftbank_update_roles']) && $_SESSION['swiftbank_staffid'] == '1')
 	{
 		$id=$swiftbank_staffid;
 		$addcus=swift_clean($_POST['swiftbank_addcus']);
@@ -119,7 +120,8 @@ if($swiftbank_staffresult){
 	$swiftbank_msg=mysqli_query($swiftbank_con,"UPDATE employees SET file='$file' WHERE id='$id'");
 if($swiftbank_msg)
 {
-	echo '<script>window.location="eprofile?vs='.$swiftbank_staffid.'";</script>';
+	swift_flash('Photo updated.');
+	swift_redirect('myprofile?mp='.(int)$swiftbank_staffid);
 }
 }
 ////////////////////////////////////////////////////////////////////
@@ -452,6 +454,7 @@ if($swiftbank_msg)
             </div>
           </div>
 		  
+		  <?php if($_SESSION['swiftbank_staffid']=='1'): ?>
 		  <!-- Roles -->
           <div class="modal fade" id="manageRoles" tabindex="-1" role="dialog"
             aria-labelledby="exampleModalLongTitle" aria-hidden="true">
@@ -597,6 +600,7 @@ if($swiftbank_msg)
               </div>
             </div>
           </div>
+		  <?php endif; ?>
 		  
         <!---Container Fluid-->
 		</div>

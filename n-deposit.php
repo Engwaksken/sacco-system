@@ -98,22 +98,23 @@ if(isset($_POST['swiftbank_paynow'])){
 }
 }
 ///////////////////////////////////////////////////////
-if(isset($_GET['reference'])){//confirming payment..
-		$swiftbank_ref = swift_esc($_GET['reference']);
-		$swiftbank_reference = "CDP$swiftbank_ref";
-		$email = swift_esc($_SESSION['login']);
-		$pending = '';
-		$statuse = 'Completed';
-		$swiftbank_payquery = mysqli_query($swiftbank_con,"SELECT * FROM transactions WHERE email='$email' AND transcode='$swiftbank_reference'");
-		$swiftbank_querynum=mysqli_fetch_array($swiftbank_payquery);
-		$swiftbank_finalresult = false;
-		if($swiftbank_querynum){
-		$swiftbank_conf_payrequest=$swiftbank_querynum['depositRequest'];
-		$swiftbank_finalresult = mysqli_query($swiftbank_con,"UPDATE transactions SET depositeAmount='$swiftbank_conf_payrequest', pending='$pending', statuse='$statuse' WHERE transcode='$swiftbank_reference' AND email='$email'");
+if(isset($_GET['reference'])){//card payment: credit only after Paystack confirms it
+		$swift_ref = (string)$_GET['reference'];
+		$swift_code = swift_esc(swift_paystack_code($swift_ref));
+		$swift_q = $swift_code !== '' ? mysqli_query($swiftbank_con,"SELECT * FROM transactions WHERE transcode='$swift_code' AND type='Deposit (Card)' AND pending='Failed' AND email='".swift_esc($_SESSION['login'])."' LIMIT 1") : false;
+		$swift_t = $swift_q ? mysqli_fetch_assoc($swift_q) : null;
+		if(!$swift_t){
+			swift_flash('This card payment was not found, or it has already been confirmed.', 'warning');
+		}else{
+			$swift_v = swift_paystack_verify($swift_ref, $swift_t['depositRequest']);
+			if($swift_v['ok']){
+				mysqli_query($swiftbank_con,"UPDATE transactions SET depositeAmount=depositRequest, pending='', statuse='Completed' WHERE id='".(int)$swift_t['id']."' AND pending='Failed'");
+				swift_flash('Card payment confirmed by Paystack. Your deposit has been credited.');
+			}else{
+				swift_flash(swift_paystack_message($swift_v['why']), 'warning');
+			}
 		}
-		if($swiftbank_finalresult){
-		echo '<script>window.location="dashboard";</script>';
-		}
+		swift_redirect('dashboard');
 }
 ?>
 
@@ -208,8 +209,8 @@ if(isset($_GET['reference'])){//confirming payment..
       key: '<?php echo $swiftbank_gateskey; ?>',
       email: '<?php echo $swiftbank_gatesemail; ?>',
       amount: <?php echo $depositRequest*100; ?>,
-      currency: "UGX",
-      ref: ''+Math.floor((Math.random() * 1000000000) + 1), // generates a pseudo-unique reference.
+      currency: "<?php echo SWIFT_PAYSTACK_CURRENCY; ?>",
+      ref: '<?php echo swift_paystack_ref($transcode ?? ''); ?>', // our record code + random part; the server checks it with Paystack
       firstname: "<?php echo $_SESSION['name']; ?>",
       lastname: "<?php echo $_SESSION['name2']; ?>",
       // label: "Optional string that replaces customer email"
@@ -223,7 +224,7 @@ if(isset($_GET['reference'])){//confirming payment..
          ]
       },
       callback: function(response){
-  window.location = "n-deposit?reference=<?php echo $transcode; ?>";
+  window.location = "n-deposit?reference=" + encodeURIComponent(response.reference);
 },
       onClose: function(){
           alert('window closed');

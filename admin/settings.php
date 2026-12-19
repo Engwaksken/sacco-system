@@ -8,7 +8,7 @@
 include ('header.php');
 date_default_timezone_set('Africa/Lagos');
 if($_SESSION['swiftbank_staffid']!='1'){
-	echo '<script>window.location="dashboard";</script>';
+	swift_require_perm(false);
 }
 if(isset($_POST['swiftbank_sitesettings'])){
 	$id = swift_clean($_POST['swiftbank_id']);

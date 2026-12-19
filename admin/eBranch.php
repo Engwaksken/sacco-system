@@ -1,5 +1,6 @@
 <?php
 include ('header.php');
+swift_require_perm($_SESSION['swiftbank_staffid'] == '1');
 date_default_timezone_set('Africa/Lagos');
 if(isset($_GET['eb'])){
 $swift_branches= (int)$_GET['eb'];

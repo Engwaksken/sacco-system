@@ -1,5 +1,6 @@
 <?php
 include ('header.php');
+swift_require_perm($_SESSION['swiftbank_staffid'] == '1' || ($_SESSION['swiftbank_accmsg'] ?? '') == 'Yes');
 date_default_timezone_set('Africa/Nairobi');
 if(isset($_POST['swiftbank_savesett'])){
 	$id = swift_clean($_POST['swiftbank_id']);

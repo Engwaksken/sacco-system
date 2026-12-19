@@ -4,7 +4,7 @@ include ('header.php');
 $swiftbank_thisday ??= null;
 date_default_timezone_set('Africa/Lagos');
 if($_SESSION['swiftbank_genrep']!='Yes'){
-	echo '<script>window.location="dashboard";</script>';
+	swift_require_perm(false);
 }
 ?>
         <!-- Container Fluid begins-->

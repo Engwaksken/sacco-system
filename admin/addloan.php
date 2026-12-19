@@ -7,7 +7,7 @@ $swiftbank_alert_ = "";
 
 // Permission check
 if($_SESSION['swiftbank_addloan']!='Yes'){
-    echo '<script>window.location="dashboard";</script>';
+	swift_require_perm(false);
 }
 
 // Adding new loan...

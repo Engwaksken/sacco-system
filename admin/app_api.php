@@ -6,8 +6,8 @@
       key: '<?php echo $swiftbank_gateskey; ?>',
       email: '<?php echo $swiftbank_gatesemail; ?>',
       amount: <?php echo $depositeAmounts*100; ?>,
-      currency: "UGX",
-      ref: ''+Math.floor((Math.random() * 1000000000) + 1), // generates a pseudo-unique reference. Please replace with a reference you generated. Or remove the line entirely so our API will generate one for you
+      currency: "<?php echo SWIFT_PAYSTACK_CURRENCY; ?>",
+      ref: '<?php echo swift_paystack_ref('CDP'.$swiftbank_transcode); ?>', // our record code + random part; the server checks it with Paystack
       firstname: '',
       lastname: '',
       // label: "Optional string that replaces customer email"
@@ -21,7 +21,7 @@
          ]
       },
       callback: function(response){
-  window.location = "sah?reference=<?php echo $swiftbank_transcode; ?>";
+  window.location = "sah?sah=<?php echo (int)$swiftbank_bioid; ?>&reference=" + encodeURIComponent(response.reference);
 },
       onClose: function(){
           alert('window closed');

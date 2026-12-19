@@ -136,7 +136,7 @@ $swiftbank_biopic = htmlspecialchars($swiftbank_biorow['file'] ?? '', ENT_QUOTES
 		$sfname = $_SESSION['swiftbank_fname'];
 		$slname = $_SESSION['swiftbank_lname'];
 		$transby = "$sfname ' '$slname";
-		$transcode = "$swiftbank_transcode";
+		$transcode = "CDP$swiftbank_transcode";
 		$tbranch = $_SESSION['swiftbank_branch'];
 		$swiftbank_cardmsg=mysqli_query($swiftbank_con,"INSERT INTO transactions(user,depositRequest,method,type,pending,file,user_id,email,comment,posting_date,cum_int,accofficer,transby,transcode,tbranch,savingspkgtype) VALUES('$user','$depositRequest','$method','$type','$pending','$file','$user_id','$email','$comment','$posting_date','$cum_int','$accofficer','$transby','$transcode','$tbranch','$savingspkgtype')");
 		$swiftbank_cardconf = true;
@@ -177,25 +177,24 @@ $swiftbank_biopic = htmlspecialchars($swiftbank_biorow['file'] ?? '', ENT_QUOTES
 			swift_redirect('sah?sah='.$swiftbank_transactions);
 		}
 		}
-		if(isset($_GET['reference'])){//confirming payment..
-		$swiftbank_ref = swift_esc($_GET['reference']);
-		$swiftbank_reference = "CDP$swiftbank_ref";
-		$pending = '';
-		$statuse = 'Completed';
-		$swiftbank_payquery = mysqli_query($swiftbank_con,"SELECT * FROM transactions WHERE transcode='$swiftbank_reference'");
-		$swiftbank_querynum=mysqli_fetch_array($swiftbank_payquery);
-		if(!$swiftbank_querynum){
-			swift_flash('That card payment reference was not found, so nothing was changed.', 'warning');
-			swift_redirect('savings');
-		}
-		$swiftbank_conf_payrequest=$swiftbank_querynum['depositRequest'];
-		$swiftbank_conf_userid=$swiftbank_querynum['user_id'];
-		$swiftbank_finalresult = mysqli_query($swiftbank_con,"UPDATE transactions SET depositeAmount='$swiftbank_conf_payrequest', pending='$pending', statuse='$statuse' WHERE transcode='$swiftbank_reference'");
-		if($swiftbank_finalresult){
-		swift_flash("Card deposit confirmed");
-		swift_redirect('sah?sah='.(int)$swiftbank_conf_userid);
+		if(isset($_GET['reference'])){//card payment: credit only after Paystack confirms it
+		$swift_ref = (string)$_GET['reference'];
+		$swift_code = swift_esc(swift_paystack_code($swift_ref));
+		$swift_q = $swift_code !== '' ? mysqli_query($swiftbank_con,"SELECT * FROM transactions WHERE transcode='$swift_code' AND type='Deposit (Card)' AND pending='Failed' LIMIT 1") : false;
+		$swift_t = $swift_q ? mysqli_fetch_assoc($swift_q) : null;
+		if(!$swift_t){
+			swift_flash('This card payment was not found, or it has already been confirmed.', 'warning');
+		}else{
+			$swift_v = swift_paystack_verify($swift_ref, $swift_t['depositRequest']);
+			if($swift_v['ok']){
+				mysqli_query($swiftbank_con,"UPDATE transactions SET depositeAmount=depositRequest, pending='', statuse='Completed' WHERE id='".(int)$swift_t['id']."' AND pending='Failed'");
+				swift_flash('Card payment confirmed by Paystack. The deposit has been credited.');
+			}else{
+				swift_flash(swift_paystack_message($swift_v['why']), 'warning');
 			}
 		}
+		swift_redirect('sah?sah='.(int)($swift_t['user_id'] ?? $swiftbank_bioid));
+}
 	// Confirm withdrawal...
 		if(isset($_POST['swiftbank_withdraw']))
 		{
