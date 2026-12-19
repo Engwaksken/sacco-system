@@ -29,7 +29,7 @@ if($swiftbank_msg){
                 <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
                 </div>
                 <div class="table-responsive p-3">
-                  <table class="table align-items-center table-flush table-hover" id="dataTableHover">
+                  <table class="table align-items-center table-flush table-hover" id="dataTableHover" data-order='[[5,"desc"]]'>
                     <thead class="thead-light">
                       <tr>
 						<th hidden>Sn</th>
@@ -56,7 +56,7 @@ if($swiftbank_msg){
                     </tfoot>
                     <tbody>
 					<?php 
-					$swiftbank_query = "SELECT * FROM transactions WHERE pending!='Pending' AND pending!='Processing' ORDER BY id DESC";
+					$swiftbank_query = "SELECT * FROM transactions WHERE pending!='Pending' AND pending!='Processing' ORDER BY posting_date DESC, id DESC";
 					$swiftbank_result = mysqli_query($swiftbank_con,$swiftbank_query);
 					while($swiftbank_row = mysqli_fetch_array($swiftbank_result)){
 						$swiftbank_id = htmlspecialchars($swiftbank_row['id'], ENT_QUOTES, 'UTF-8');
@@ -98,7 +98,7 @@ if($swiftbank_msg){
 							echo "<td>".$swiftbank_depositRequest." ".$swiftbank_withdrawalRequest."</td>";
 							echo "<td>".$swiftbank_type." ".$swiftbank_euser."</td>";
 							echo "<td>".$swiftbank_method."</td>";
-							echo "<td>".$swiftbank_posting_date."</td>";
+							echo "<td data-order='".$swiftbank_posting_date.sprintf('-%09d', $swiftbank_id)."'>".$swiftbank_posting_date."</td>";
 							echo "<td><span class='badge badge-success'>".$swiftbank_statuse."</span><span class='badge badge-danger'>".$swiftbank_pending."</span></td>
 							<td>
 							<a href='#' class='btn btn-info btn-sm' data-toggle='modal' data-target='#Det".$swiftbank_id."' id='#modalLong'><i class='fas fa-eye'></i></a>

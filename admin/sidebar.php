@@ -159,7 +159,7 @@
         <div id="collapseTablemsg" class="collapse" aria-labelledby="headingTable" data-parent="#accordionSidebar">
           <div class="bg-white py-2 collapse-inner rounded">
             <a class="collapse-item" href="messages">Help & Support</a>
-			<a class="collapse-item" href="sendSMS">Send Bulk SMS</a>
+			<a class="collapse-item" href="sendSMS">Send Bulk SMS / Email</a>
 			<a class="collapse-item" href="sms_settings">SMS Settings</a>
           </div>
         </div>

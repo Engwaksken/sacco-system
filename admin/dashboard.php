@@ -8,140 +8,53 @@
 include ('header.php');
 date_default_timezone_set('Africa/Nairobi');
 include ('onfcod.php');
-//customers var..
-	$swiftbank_incrementor = 'text-danger';
-	$swiftbank_arrow = 'fa-arrow-down';
-//savers var..
-	$swiftbank_sincrementor = 'text-danger';
-	$swiftbank_sarrow = 'fa-arrow-down';
-//borrower var...
-	$swiftbank_bincrementor = 'text-danger';
-	$swiftbank_barrow = 'fa-arrow-down';
-//loan var...
-	$swiftbank_lincrementor = 'text-danger';
-	$swiftbank_larrow = 'fa-arrow-down';
-	//customers...
+	//////// statistics cards: totals + new this month vs the same days last month ////////
 	$swiftbank_uauth = $_SESSION['swiftbank_staffid'];
 	$usfname = $_SESSION['swiftbank_fname'];
 	$uslname = $_SESSION['swiftbank_lname'];
 	$swiftbank_uaccuser = "$usfname ' '$uslname";
 	$swiftbank_uaccuser2 = swift_esc(trim("$usfname $uslname"));
-	if($swiftbank_uauth == '1'){
-	$swiftbank_cresult = mysqli_query($swiftbank_con,"SELECT COUNT(*) AS id FROM `users` WHERE id>'0'");
-	}else{
-	$swiftbank_cresult = mysqli_query($swiftbank_con,"SELECT COUNT(*) AS id FROM `users` WHERE id>'0' AND accofficer IN('".swift_esc($swiftbank_uaccuser)."','$swiftbank_uaccuser2')");
-	}
-	$swiftbank_users = $swiftbank_cresult->fetch_row();
-	$swiftbank_cusers = $swiftbank_users[0];
-	//savers...
-	if($swiftbank_uauth == '1'){
-	$swiftbank_sresult = mysqli_query($swiftbank_con,"SELECT COUNT(DISTINCT(user)) AS user FROM `transactions` WHERE depositeAmount>'0'");
-	}else{
-	$swiftbank_sresult = mysqli_query($swiftbank_con,"SELECT COUNT(DISTINCT(user)) AS user FROM `transactions` WHERE depositeAmount>'0' AND accofficer='$swiftbank_uaccuser'");
-	}
-	$srow = $swiftbank_sresult->fetch_row();
-	$swiftbank_srow = $srow[0];
-	//borrowers...
-	if($swiftbank_uauth == '1'){
-	$swiftbank_bresult = mysqli_query($swiftbank_con,"SELECT COUNT(DISTINCT(borrower)) AS borrower FROM `borrowers` WHERE status='Approved!'");
-	}else{
-	$swiftbank_bresult = mysqli_query($swiftbank_con,"SELECT COUNT(DISTINCT(borrower)) AS borrower FROM `borrowers` WHERE status='Approved!' AND accofficer='$swiftbank_uaccuser'");  
-	}
-	$brow = $swiftbank_bresult->fetch_row();
-	$swiftbank_brow = $brow[0];
-	//loans...
-	if($swiftbank_uauth == '1'){
-	$swiftbank_lresult = mysqli_query($swiftbank_con,"SELECT COUNT(*) AS borrower FROM `borrowers` WHERE status='Approved!'");
-	}else{
-	$swiftbank_lresult = mysqli_query($swiftbank_con,"SELECT COUNT(*) AS borrower FROM `borrowers` WHERE status='Approved!' AND accofficer='$swiftbank_uaccuser'");  
-	}
-	$lborrowers = $swiftbank_lresult->fetch_row();
-	$swiftbank_lborrowers = $lborrowers[0];
-	/////////////////////////////////////////
-	//statistics monthly...
-	$swiftbank_average = '3';//monthly customer target...
-	if($swiftbank_cusers <= 0){
-	$swiftbank_cusers = 1;}
-	$swiftbank_targetpecent = $swiftbank_average*100/$swiftbank_cusers;
-	//savers...
-	$swiftbank_saversaverage = '3';
-	if($swiftbank_srow <= 0){
-	$swiftbank_srow = 1;}
-	$swiftbank_percentsavers = $swiftbank_saversaverage*100/$swiftbank_srow;
-	//borrowers...
-	$swiftbank_borroweraverage = '2';
-	if($swiftbank_brow <= 0){
-	$swiftbank_brow = 1;}
-	$swiftbank_percentborrower = $swiftbank_borroweraverage*100/$swiftbank_brow;
-	//loans...
-	$swiftbank_loanaverage = '3';
-	if($swiftbank_lborrowers <= 0){
-	$swiftbank_lborrowers = 1;}
-	$swiftbank_percentloan = $swiftbank_loanaverage*100/$swiftbank_lborrowers;
-	//customers percent query actual converted...
-	$swiftbank_statisresult = mysqli_query($swiftbank_con,"SELECT COUNT(*) AS id FROM `users` WHERE id>'0' AND posting_date >= '$swiftbank_fdate' AND posting_date <= '$swiftbank_ldate'");
-	$swiftbank_statisusers = $swiftbank_statisresult->fetch_row();
-	$swiftbank_statiscusers = $swiftbank_statisusers[0];
-	$swiftbank_pcentnew = $swiftbank_statiscusers*100/$swiftbank_cusers;//actual new customers %age...
-	
-	$swiftbank_increase = $swiftbank_targetpecent-$swiftbank_pcentnew; //%age increase or decrease based on average target...
-	if($swiftbank_increase < '0'){
-		$swiftbank_increase = $swiftbank_pcentnew-$swiftbank_targetpecent;//negative return means increase and therefored converted to positive integer for viewer understanding...
-		$swiftbank_incrementor = 'text-success';
-		$swiftbank_arrow = 'fa-arrow-up';
-	}
-	if($swiftbank_increase == '0'){
-		$swiftbank_incrementor = 'text-warning';
-		$swiftbank_arrow = 'fa-arrow-right';
-	}
-	//savers percent query actual converted...
-	$swiftbank_saverpercent = mysqli_query($swiftbank_con,"SELECT COUNT(DISTINCT(user)) AS user FROM `transactions` WHERE depositeAmount>'0' AND posting_date >= '$swiftbank_fdate' AND posting_date <= '$swiftbank_ldate'");
-	$swiftbank_saverstatis = $swiftbank_saverpercent->fetch_row();
-	$swiftbank_saverrealpercent = $swiftbank_saverstatis[0];
-	$swiftbank_savernew = $swiftbank_saverrealpercent*100/$swiftbank_srow;//actual new savers %age...
-	
-	$swiftbank_saversincrease = $swiftbank_percentsavers-$swiftbank_savernew; //%age increase or decrease based on average target...
-	if($swiftbank_saversincrease < '0'){
-		$swiftbank_saversincrease = $swiftbank_savernew-$swiftbank_percentsavers;//negative return means increase and therefored converted to positive integer for viewer understanding...
-		$swiftbank_sincrementor = 'text-success';
-		$swiftbank_sarrow = 'fa-arrow-up';
-	}
-	if($swiftbank_saversincrease == '0'){
-		$swiftbank_sincrementor = 'text-warning';
-		$swiftbank_sarrow = 'fa-arrow-right';
-	}
-	//borrowers percent query actual converted...
-	$swiftbank_bpercent = mysqli_query($swiftbank_con,"SELECT COUNT(DISTINCT(borrower)) AS borrower FROM `borrowers` WHERE status='Approved!' AND startdate >= '$swiftbank_fdate' AND startdate <= '$swiftbank_ldate'");
-	$swiftbank_bstatis = $swiftbank_bpercent->fetch_row();
-	$swiftbank_borrowerrealpercent = $swiftbank_bstatis[0];
-	$swiftbank_borrowernew = $swiftbank_borrowerrealpercent*100/$swiftbank_brow;//actual new borrowers %age...
-	
-	$swiftbank_borrowerincrease = $swiftbank_percentborrower-$swiftbank_borrowernew; //%age increase or decrease based on average target...
-	if($swiftbank_borrowerincrease < '0'){
-		$swiftbank_borrowerincrease = $swiftbank_borrowernew-$swiftbank_percentborrower;//negative return means increase and therefored converted to positive integer for viewer understanding...
-		$swiftbank_sincrementor = 'text-success';
-		$swiftbank_sarrow = 'fa-arrow-up';
-	}
-	if($swiftbank_borrowerincrease == '0'){
-		$swiftbank_bincrementor = 'text-warning';
-		$swiftbank_barrow = 'fa-arrow-right';
-	}
-		//loans percent query actual converted...
-	$swiftbank_loanpercent = mysqli_query($swiftbank_con,"SELECT COUNT(*) AS borrower FROM `borrowers` WHERE status='Approved!' AND startdate >= '$swiftbank_fdate' AND startdate <= '$swiftbank_ldate'");
-	$swiftbank_lstatis = $swiftbank_loanpercent->fetch_row();
-	$swiftbank_loanrealpercent = $swiftbank_lstatis[0];
-	$swiftbank_loannew = $swiftbank_loanrealpercent*100/$swiftbank_lborrowers;//actual new loan %age...
-	
-	$swiftbank_loanincrease = $swiftbank_percentloan-$swiftbank_loannew; //%age increase or decrease based on average target...
-	if($swiftbank_loanincrease < '0'){
-		$swiftbank_loanincrease = $swiftbank_loannew-$swiftbank_percentloan;//negative return means increase and therefored converted to positive integer for viewer understanding...
-		$swiftbank_lincrementor = 'text-success';
-		$swiftbank_larrow = 'fa-arrow-up';
-	}
-	if($swiftbank_loanincrease == '0'){
-		$swiftbank_lincrementor = 'text-warning';
-		$swiftbank_larrow = 'fa-arrow-right';
-	}
+	// admins see everything; other staff see the customers they look after
+	$swift_off = ($swiftbank_uauth == '1') ? '' : " AND accofficer IN('".swift_esc($swiftbank_uaccuser)."','$swiftbank_uaccuser2')";
+	$swift_count = function($sql) use ($swiftbank_con){ $r = mysqli_query($swiftbank_con,$sql); $x = $r ? mysqli_fetch_row($r) : array(0); return (int)$x[0]; };
+
+	$swiftbank_cusers      = $swift_count("SELECT COUNT(*) FROM users WHERE id>'0' $swift_off");
+	$swiftbank_srow        = $swift_count("SELECT COUNT(DISTINCT(user)) FROM transactions WHERE depositeAmount>'0' $swift_off");
+	$swiftbank_brow        = $swift_count("SELECT COUNT(DISTINCT(borrower)) FROM borrowers WHERE status='Approved!' $swift_off");
+	$swiftbank_lborrowers  = $swift_count("SELECT COUNT(*) FROM borrowers WHERE status='Approved!' $swift_off");
+
+	// periods: 1st of this month..today, and 1st of last month..same day of last month
+	$swift_m0s = date('Y-m-01');
+	$swift_m0e = date('Y-m-d');
+	$swift_lm  = strtotime('first day of last month');
+	$swift_m1s = date('Y-m-01', $swift_lm);
+	$swift_m1e = date('Y-m-', $swift_lm).str_pad(min((int)date('j'), (int)date('t', $swift_lm)), 2, '0', STR_PAD_LEFT);
+	$swift_stat = function($thisN, $lastN){
+		if ($lastN > 0) {
+			$pct = ($thisN - $lastN) * 100 / $lastN;
+			$txt = number_format(abs($pct), 0).'%';
+		} else {
+			$pct = $thisN > 0 ? 1 : 0;
+			$txt = $thisN > 0 ? 'New' : '0%';
+		}
+		if ($pct > 0)      { $cls = 'text-success'; $arrow = 'fa-arrow-up'; }
+		elseif ($pct < 0)  { $cls = 'text-danger';  $arrow = 'fa-arrow-down'; }
+		else               { $cls = 'text-warning'; $arrow = 'fa-arrow-right'; }
+		return array('this' => $thisN, 'last' => $lastN, 'txt' => $txt, 'cls' => $cls, 'arrow' => $arrow);
+	};
+	$swift_between = function($col, $from, $to){ return " AND $col >= '$from' AND $col <= '$to'"; };
+	$swiftbank_st_customers = $swift_stat(
+		$swift_count("SELECT COUNT(*) FROM users WHERE id>'0' $swift_off".$swift_between('posting_date',$swift_m0s,$swift_m0e)),
+		$swift_count("SELECT COUNT(*) FROM users WHERE id>'0' $swift_off".$swift_between('posting_date',$swift_m1s,$swift_m1e)));
+	$swiftbank_st_savers = $swift_stat(
+		$swift_count("SELECT COUNT(DISTINCT(user)) FROM transactions WHERE depositeAmount>'0' $swift_off".$swift_between('posting_date',$swift_m0s,$swift_m0e)),
+		$swift_count("SELECT COUNT(DISTINCT(user)) FROM transactions WHERE depositeAmount>'0' $swift_off".$swift_between('posting_date',$swift_m1s,$swift_m1e)));
+	$swiftbank_st_borrowers = $swift_stat(
+		$swift_count("SELECT COUNT(DISTINCT(borrower)) FROM borrowers WHERE status='Approved!' $swift_off".$swift_between('startdate',$swift_m0s,$swift_m0e)),
+		$swift_count("SELECT COUNT(DISTINCT(borrower)) FROM borrowers WHERE status='Approved!' $swift_off".$swift_between('startdate',$swift_m1s,$swift_m1e)));
+	$swiftbank_st_loans = $swift_stat(
+		$swift_count("SELECT COUNT(*) FROM borrowers WHERE status='Approved!' $swift_off".$swift_between('startdate',$swift_m0s,$swift_m0e)),
+		$swift_count("SELECT COUNT(*) FROM borrowers WHERE status='Approved!' $swift_off".$swift_between('startdate',$swift_m1s,$swift_m1e)));
 	//////// today's figures (refreshed live by footer.php) ////////
 	$swiftbank_today = date('Y-m-d');
 	$swiftbank_fdtag = SWIFT_FD_PKG;
@@ -177,10 +90,8 @@ include ('onfcod.php');
 					  <?php echo $swiftbank_cusers; ?>
 					  </div>
                       <div class="mt-2 mb-0 text-muted text-xs">
-                        <!-- <span class="<?php echo $swiftbank_incrementor; ?> mr-2"><i class="fa <?php echo $swiftbank_arrow; ?>"></i> <?php echo number_format($swiftbank_increase, 2, '.', ','); ?>%</span>-->
-                            <span class="<?php echo $swiftbank_incrementor; ?> mr-2"><i class="fa <?php echo $swiftbank_arrow; ?>"></i> <?php echo number_format($swiftbank_increase, 2, '.', ','); ?>%</span>
-                    
-                        <span>This month</span>
+                        <span class="<?php echo $swiftbank_st_customers['cls']; ?> mr-1"><i class="fa <?php echo $swiftbank_st_customers['arrow']; ?>"></i> <?php echo $swiftbank_st_customers['txt']; ?></span>
+                        <span title="New this month so far, compared with the same days of last month"><?php echo $swiftbank_st_customers['this']; ?> this month &middot; <?php echo $swiftbank_st_customers['last']; ?> last month</span>
                       </div>
                     </div>
                     <div class="col-auto">
@@ -201,10 +112,8 @@ include ('onfcod.php');
 					  <?php echo $swiftbank_srow; ?>
 					  </div>
                       <div class="mt-2 mb-0 text-muted text-xs">
-                       <!--<span class="<?php echo $swiftbank_sincrementor; ?> mr-2"><i class="fa <?php echo $swiftbank_sarrow; ?>"></i> <?php echo number_format($swiftbank_saversincrease, 2, '.', ','); ?>%</span>-->
-                            <span class="<?php echo $swiftbank_sincrementor; ?> mr-2"><i class="fa <?php echo $swiftbank_sarrow; ?>"></i> <?php echo number_format($swiftbank_saversincrease); ?>%</span>
-                    
-                        <span>This month</span>
+                        <span class="<?php echo $swiftbank_st_savers['cls']; ?> mr-1"><i class="fa <?php echo $swiftbank_st_savers['arrow']; ?>"></i> <?php echo $swiftbank_st_savers['txt']; ?></span>
+                        <span title="New this month so far, compared with the same days of last month"><?php echo $swiftbank_st_savers['this']; ?> this month &middot; <?php echo $swiftbank_st_savers['last']; ?> last month</span>
                       </div>
                     </div>
                     <div class="col-auto">
@@ -225,10 +134,8 @@ include ('onfcod.php');
 					  <?php echo $swiftbank_brow; ?>
 					  </div>
                       <div class="mt-2 mb-0 text-muted text-xs">
-                             <!--<span class="<?php echo $swiftbank_bincrementor; ?> mr-2"><i class="fa <?php echo $swiftbank_barrow; ?>"></i> <?php echo number_format($swiftbank_borrowerincrease, 2, '.', ','); ?>%</span>-->
-                      
-                        <span class="<?php echo $swiftbank_bincrementor; ?> mr-2"><i class="fa <?php echo $swiftbank_barrow; ?>"></i> <?php echo number_format($swiftbank_borrowerincrease); ?>%</span>
-                        <span>This month</span>
+                        <span class="<?php echo $swiftbank_st_borrowers['cls']; ?> mr-1"><i class="fa <?php echo $swiftbank_st_borrowers['arrow']; ?>"></i> <?php echo $swiftbank_st_borrowers['txt']; ?></span>
+                        <span title="New this month so far, compared with the same days of last month"><?php echo $swiftbank_st_borrowers['this']; ?> this month &middot; <?php echo $swiftbank_st_borrowers['last']; ?> last month</span>
                       </div>
                     </div>
                     <div class="col-auto">
@@ -249,10 +156,8 @@ include ('onfcod.php');
 					  <?php echo $swiftbank_lborrowers; ?>
 					  </div>
                       <div class="mt-2 mb-0 text-muted text-xs">
-                      <!-- <span class="<?php echo $swiftbank_lincrementor; ?> mr-2"><i class="fa <?php echo $swiftbank_larrow; ?>"></i> <?php echo number_format($swiftbank_loanincrease, 2, '.', ','); ?>%</span>-->
-                       
-                        <span class="<?php echo $swiftbank_lincrementor; ?> mr-2"><i class="fa <?php echo $swiftbank_larrow; ?>"></i> <?php echo number_format($swiftbank_loanincrease); ?>%</span>
-                        <span>This month</span>
+                        <span class="<?php echo $swiftbank_st_loans['cls']; ?> mr-1"><i class="fa <?php echo $swiftbank_st_loans['arrow']; ?>"></i> <?php echo $swiftbank_st_loans['txt']; ?></span>
+                        <span title="New this month so far, compared with the same days of last month"><?php echo $swiftbank_st_loans['this']; ?> this month &middot; <?php echo $swiftbank_st_loans['last']; ?> last month</span>
                       </div>
                     </div>
                     <div class="col-auto">
