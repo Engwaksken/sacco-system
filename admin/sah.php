@@ -513,7 +513,6 @@ $swiftbank_biopic = htmlspecialchars($swiftbank_biorow['file'] ?? '', ENT_QUOTES
                           <h3 class="mb-1">-</h3>
                           <div class="small text-white-50">No withdrawals yet</div>
                           <?php endif; ?>
-                          <div class="small mt-2 pt-2" style="border-top:1px solid rgba(255,255,255,.3);">Total Withdrawal: <strong><?php echo $swiftbank_currency; ?><?php echo number_format((int)$swiftbank_withsums+(int)$swiftbank_transfsums-(int)$reversedsum); ?></strong></div>
                         </div>
                       </div>
                     </div>
