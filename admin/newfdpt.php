@@ -40,7 +40,7 @@ if($swiftbank_biodata>0){
 		$swiftbanmsg=mysqli_query($swiftbank_con,"INSERT INTO  fixedd(user,userid,accno,depositeAmount,period,preturn,interest,comment,posting_date,status,file) VALUES('$user','$userid','$accno','$depositeAmount','$period','$preturn','$interest','$comment','$posting_date','$status','$file')");
 		if($swiftbanmsg)
 		{
-			swift_flash('Fixed deposit of '.$swiftbank_syscurrency.number_format($depositeAmount, 2).' created for '.stripslashes($user));
+			swift_flash('Fixed deposit of '.$swiftbank_syscurrency.number_format((float)$depositeAmount, 2).' created for '.stripslashes($user));
 			swift_redirect('fdaccount?id='.$userid);
 		}
 		else

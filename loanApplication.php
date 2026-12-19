@@ -217,8 +217,8 @@ else{
 					<div class="input-group-append"><span class="input-group-text"></span></div>
 				</div>
 				
-			<!--	<p class='text-center text-danger'>Application fee of <?php echo $swiftbank_syscurrency; ?><?php echo number_format($swiftbank_sysloanfee, 2, '.', ','); ?> applies.</p>-->
-					<p class='text-center text-danger'>Application fee of <?php echo $swiftbank_syscurrency; ?><?php echo number_format($swiftbank_sysloanfee); ?> applies.</p>
+			<!--	<p class='text-center text-danger'>Application fee of <?php echo $swiftbank_syscurrency; ?><?php echo number_format((float)$swiftbank_sysloanfee, 2, '.', ','); ?> applies.</p>-->
+					<p class='text-center text-danger'>Application fee of <?php echo $swiftbank_syscurrency; ?><?php echo number_format((float)$swiftbank_sysloanfee); ?> applies.</p>
 			
                 <div class="modal-footer bg-dark">
                 <button type="submit" name="swiftbank_apply" id="Calculate" onclick="getValues();" class="btn btn-dark btn-block">Continue>></button>

@@ -49,11 +49,11 @@
 	////getting money withdrawn so far...
 	$swiftbank_withs= mysqli_query($swiftbank_con,"SELECT SUM(withdrawalAmount) AS totalsum FROM transactions WHERE posting_date >= '$swiftbank_fdate'");
 	$swiftbank_withsrows = mysqli_fetch_assoc($swiftbank_withs); 
-	$swiftbank_withssums = htmlspecialchars($swiftbank_withsrows['totalsum'], ENT_QUOTES, 'UTF-8');
+	$swiftbank_withssums = (float)$swiftbank_withsrows['totalsum'];
 	////getting money transfered so far...
 	$swiftbank_transfs= mysqli_query($swiftbank_con,"SELECT SUM(sent) AS totalsum FROM transactions WHERE posting_date >= '$swiftbank_fdate' AND statuse='Successful'");
 	$swiftbank_transfsrows = mysqli_fetch_assoc($swiftbank_transfs); 
-	$swiftbank_transfssums = htmlspecialchars($swiftbank_transfsrows['totalsum'], ENT_QUOTES, 'UTF-8');
+	$swiftbank_transfssums = (float)$swiftbank_transfsrows['totalsum'];
 	//////actual withdrawn from ledger...
 	$swiftbank_actualwithdrawal = (int)$swiftbank_withssums + (int)$swiftbank_transfssums;
 	/////ledger balance...
@@ -107,12 +107,12 @@
 	////getting money withdrawn so far...
 	$swiftbank_withs1= mysqli_query($swiftbank_con,"SELECT SUM(withdrawalAmount) AS totalsum FROM transactions WHERE posting_date >= '$swiftbank_from' AND posting_date <= '$swiftbank_to'");
 	$swiftbank_withsrows1 = mysqli_fetch_assoc($swiftbank_withs1); 
-	$swiftbank_withssums1 = htmlspecialchars($swiftbank_withsrows1['totalsum'], ENT_QUOTES, 'UTF-8');
+	$swiftbank_withssums1 = (float)$swiftbank_withsrows1['totalsum'];
 	if($swiftbank_withs1){
 	////getting money transfered so far...
 	$swiftbank_transfs1= mysqli_query($swiftbank_con,"SELECT SUM(sent) AS totalsum FROM transactions WHERE posting_date >= '$swiftbank_from' AND posting_date <= '$swiftbank_to' AND statuse='Successful'");
 	$swiftbank_transfsrows1 = mysqli_fetch_assoc($swiftbank_transfs1); 
-	$swiftbank_transfssums1 = htmlspecialchars($swiftbank_transfsrows1['totalsum'], ENT_QUOTES, 'UTF-8');
+	$swiftbank_transfssums1 = (float)$swiftbank_transfsrows1['totalsum'];
 	if($swiftbank_transfs1){
 	//////actual withdrawn from ledger...
 	$swiftbank_actualwithdrawal1 = (int)$swiftbank_withssums1+(int)$swiftbank_transfssums1;

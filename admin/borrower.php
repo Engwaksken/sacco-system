@@ -44,9 +44,9 @@ if($swiftbank_result>0){
 					$swiftbank_fine = htmlspecialchars($swiftbank_row['fine'], ENT_QUOTES, 'UTF-8');
 					$swiftbank_accofficer = htmlspecialchars($swiftbank_row['accofficer'], ENT_QUOTES, 'UTF-8');
 					$swiftbank_duedate = htmlspecialchars($swiftbank_row['duedate'], ENT_QUOTES, 'UTF-8');
-					$swiftbank_totalInterest = $swiftbank_row['totalPay']-$swiftbank_row['loanRequest'];
+					$swiftbank_totalInterest = (float)$swiftbank_row['totalPay']-(float)$swiftbank_row['loanRequest'];
 					$swiftbank_fine0 = (int)$swiftbank_row['monthlyPay']-(int)$swiftbank_row['paymentRequest'];
-					$swiftbank_fine2 = $swiftbank_row['loanInterest']/100;
+					$swiftbank_fine2 = (float)$swiftbank_row['loanInterest']/100;
 					$swiftbank_fine3 = 12;
 					$swiftbank_balance = (int)$swiftbank_row['totalPay']+(int)$swiftbank_row['fine']-(int)$swiftbank_row['amountPaid'];
 					$swiftbank_penalty = number_format((float)$fine0 * $swiftbank_fine2 /$swiftbank_fine3, 2, '.', '');
@@ -74,16 +74,17 @@ if($swiftbank_result>0){
 						}
 				}
 				////the rules begin...
-						$swiftbank_currentDate = new DateTime();
+						$swiftbank_currentDate = date('Y-m-d');
 						$swiftbank_dt = $swiftbank_currentDate;
+						$swiftbank_nextdt = new DateTime($swiftbank_currentDate); // used only to work out next month's date
 						$swiftbank_fdate = date("Y-m-d", strtotime($swiftbank_dt));
 						$swiftbank_indicator = '';
 						$swiftbank_buzz = 'text-danger';
 						$swiftbank_pena = '';
 						////////m-1..
 					//	$swiftbank_nextDate = date("Y-m-d", mktime(0, 0, 0, date("m")+1, +(int)$swiftbank_duedate));//next month's due..
-						$swiftbank_dt->modify('+1 month');
-					$swiftbank_nextDate = $swiftbank_dt->format('Y-m-d');
+						$swiftbank_nextdt->modify('+1 month');
+					$swiftbank_nextDate = $swiftbank_nextdt->format('Y-m-d');
 						$swiftbank_thisDate = date("Y-m-$swiftbank_duedate", strtotime($swiftbank_dt));//this month's due..
 						$swiftbank_nextpayDate = date('jS F, Y', strtotime("$swiftbank_nextDate"));//next pay date eg 5th May..
 						$swiftbank_thisDate2 = date('jS F', strtotime("$swiftbank_thisDate"));//next pay date eg 5th May..
@@ -359,18 +360,18 @@ if($swiftbank_result>0){
                 </div>
 					<table class="table table-bordered">
 							<tr class="border-0">
-						<!--	<td>Principal</td><td><?php echo number_format($swiftbank_loanRequest, 2, '.', ','); ?></td>-->
-								<td>Principal</td><td><?php echo number_format($swiftbank_loanRequest); ?></td>
+						<!--	<td>Principal</td><td><?php echo number_format((float)$swiftbank_loanRequest, 2, '.', ','); ?></td>-->
+								<td>Principal</td><td><?php echo number_format((float)$swiftbank_loanRequest); ?></td>
 							</tr>
 							
 							<tr class="border-0">
-							    <!--	<td>Total Interest</td><td><?php echo number_format($swiftbank_totalInterest, 2, '.', ','); ?> (<?php echo $swiftbank_loantype; ?>)</td>-->
-							<td>Total Interest</td><td><?php echo number_format($swiftbank_totalInterest); ?> (<?php echo $swiftbank_loantype; ?>)</td>
+							    <!--	<td>Total Interest</td><td><?php echo number_format((float)$swiftbank_totalInterest, 2, '.', ','); ?> (<?php echo $swiftbank_loantype; ?>)</td>-->
+							<td>Total Interest</td><td><?php echo number_format((float)$swiftbank_totalInterest); ?> (<?php echo $swiftbank_loantype; ?>)</td>
 							</tr>
 							
 							<tr class="border-0">
-						<!--	<td>Grand Total</td><td><?php echo number_format($swiftbank_totalPay, 2, '.', ','); ?></td>-->
-							<td>Grand Total</td><td><?php echo number_format($swiftbank_totalPay); ?></td>
+						<!--	<td>Grand Total</td><td><?php echo number_format((float)$swiftbank_totalPay, 2, '.', ','); ?></td>-->
+							<td>Grand Total</td><td><?php echo number_format((float)$swiftbank_totalPay); ?></td>
 							</tr>
 							
 							<tr class="border-0">
@@ -378,8 +379,8 @@ if($swiftbank_result>0){
 							</tr>
 							
 							<tr class="border-0">
-							<!--<td>Monthly Pay</td><td><?php echo number_format($swiftbank_monthlyPay, 2, '.', ','); ?></td>-->
-								<td>Monthly Pay</td><td><?php echo number_format($swiftbank_monthlyPay); ?></td>
+							<!--<td>Monthly Pay</td><td><?php echo number_format((float)$swiftbank_monthlyPay, 2, '.', ','); ?></td>-->
+								<td>Monthly Pay</td><td><?php echo number_format((float)$swiftbank_monthlyPay); ?></td>
 							</tr>
 							<tr class="border-0">
 							<td>Next Payment</td><td><span class="<?php echo $swiftbank_buzz; ?>"><?php echo $swiftbank_indicator; ?></span></td>
@@ -396,8 +397,8 @@ if($swiftbank_result>0){
 							<tr class="border-0">
 							<td>Balance</td>
 							<td>
-						<!--	<a href="#" class="btn btn-sm btn-primary"><?php echo number_format($swiftbank_balance, 2, '.', ','); ?></a> -->
-							<a href="#" class="btn btn-sm btn-primary"><?php echo number_format($swiftbank_balance); ?></a> 
+						<!--	<a href="#" class="btn btn-sm btn-primary"><?php echo number_format((float)$swiftbank_balance, 2, '.', ','); ?></a> -->
+							<a href="#" class="btn btn-sm btn-primary"><?php echo number_format((float)$swiftbank_balance); ?></a> 
 							<?php if($_SESSION['swiftbank_recrep']=='Yes'): ?>
 							<a <?php echo $swiftbank_pena; ?> href="#" class="btn btn-sm bg-gradient-success text-white" data-toggle="modal" data-target="#payLoan" id="#modalLong">Pay Now</a></td>
 							<?php else: ?>
@@ -553,9 +554,9 @@ if($swiftbank_result>0){
 					{
 					foreach($swiftbank_lhistory as $swiftbank_lhistory)
 					{	?>
-					<!--	<a class="btn btn-info btn-block btn-sm" href="borrower?b=<?php echo $swiftbank_lhistory['id']; ?>"><?php echo $swiftbank_syscurrency; ?><?php echo number_format($swiftbank_lhistory['loanRequest'], 2, '.', ','); ?> | <?php echo $swiftbank_lhistory['posting_date']; ?> </a>-->
+					<!--	<a class="btn btn-info btn-block btn-sm" href="borrower?b=<?php echo $swiftbank_lhistory['id']; ?>"><?php echo $swiftbank_syscurrency; ?><?php echo number_format((float)$swiftbank_lhistory['loanRequest'], 2, '.', ','); ?> | <?php echo $swiftbank_lhistory['posting_date']; ?> </a>-->
 			
-				<a class="btn btn-info btn-block btn-sm" href="borrower?b=<?php echo $swiftbank_lhistory['id']; ?>"><?php echo $swiftbank_syscurrency; ?><?php echo number_format($swiftbank_lhistory['loanRequest']); ?> | <?php echo $swiftbank_lhistory['posting_date']; ?> </a>
+				<a class="btn btn-info btn-block btn-sm" href="borrower?b=<?php echo $swiftbank_lhistory['id']; ?>"><?php echo $swiftbank_syscurrency; ?><?php echo number_format((float)$swiftbank_lhistory['loanRequest']); ?> | <?php echo $swiftbank_lhistory['posting_date']; ?> </a>
 				<?php $cnt=$cnt+1; }} ?>
 				</div>
               </div>

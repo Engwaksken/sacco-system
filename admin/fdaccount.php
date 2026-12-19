@@ -34,7 +34,7 @@ if (isset($_POST['fd_withdraw'])) {
     $amount  = round((float)$_POST['fd_amount'], 2);
     $charges = round(max(0, (float)($_POST['fd_charges'] ?? 0)), 2);
     if ($amount <= 0 || $amount + $charges > $c['available'] + 0.001) {
-        swift_flash('Withdrawal refused: available on this deposit is ' . $swiftbank_syscurrency . number_format($c['available'], 2) . ' (amount + charges)', 'danger');
+        swift_flash('Withdrawal refused: available on this deposit is ' . $swiftbank_syscurrency . number_format((float)$c['available'], 2) . ' (amount + charges)', 'danger');
         swift_redirect($fd_self);
     }
     $comment = swift_esc(strip_tags($_POST['fd_comment'] ?? ''));
@@ -42,7 +42,7 @@ if (isset($_POST['fd_withdraw'])) {
         $comment = swift_esc('Premature withdrawal (' . $c['days'] . '/' . $c['period'] . ' days). ') . $comment;
     }
     if ($charges > 0) {
-        $comment .= swift_esc(' Charges: ' . number_format($charges, 2));
+        $comment .= swift_esc(' Charges: ' . number_format((float)$charges, 2));
     }
     $code = "FDW-$swiftbank_transcode";
     $ok = mysqli_query($swiftbank_con, "INSERT INTO transactions(user,email,comment,withdrawalAmount,withdrawalRequest,type,method,statuse,posting_date,file,user_id,transby,transcode,tbranch,savingspkgtype,cum_int,interest)
@@ -53,7 +53,7 @@ if (isset($_POST['fd_withdraw'])) {
         $status       = ($left <= 0.009) ? 'Withdrawn' : 'Completed';
         mysqli_query($swiftbank_con, "UPDATE fixedd SET withdrawalAmount='$newWithdrawn', withdrawalRequest='$amount', status='$status' WHERE id='$fid'");
         mysqli_query($swiftbank_con, "INSERT INTO otification(swift_note,status,user,accno,type,posting_date) VALUES('FD Withdrawal','2','$e_name','$e_accno','Fxd','$today')");
-        swift_flash('Paid out ' . $swiftbank_syscurrency . number_format($amount, 2) . ' from fixed deposit' . ($status === 'Withdrawn' ? ' - deposit fully withdrawn' : ''));
+        swift_flash('Paid out ' . $swiftbank_syscurrency . number_format((float)$amount, 2) . ' from fixed deposit' . ($status === 'Withdrawn' ? ' - deposit fully withdrawn' : ''));
     } else {
         swift_flash('Withdrawal failed: ' . mysqli_error($swiftbank_con), 'danger');
     }
@@ -81,17 +81,17 @@ if (isset($_POST['fdpkg_deposit']) || isset($_POST['fdpkg_withdraw'])) {
         $code = "DR-$swiftbank_transcode";
         $ok = mysqli_query($swiftbank_con, "INSERT INTO transactions(user,email,comment,depositeAmount,depositRequest,type,method,statuse,posting_date,cum_int,file,user_id,transby,transcode,tbranch,savingspkgtype)
             VALUES('$e_name','$e_accno','$comment','$amount','$amount','Deposit (Desk)','Cash','Completed','$today','0','$e_pic','$fd_uid','$staff','$code','$tbranch','$epkg')");
-        $msg = 'Deposited ' . $swiftbank_syscurrency . number_format($amount, 2) . ' to ' . $pkg;
+        $msg = 'Deposited ' . $swiftbank_syscurrency . number_format((float)$amount, 2) . ' to ' . $pkg;
     } else {
         $bal = swift_pkg_balance($fd_accno, $fd_uid, $pkg);
         if ($amount > $bal) {
-            swift_flash('Withdrawal refused: ' . $pkg . ' balance is ' . $swiftbank_syscurrency . number_format($bal, 2), 'danger');
+            swift_flash('Withdrawal refused: ' . $pkg . ' balance is ' . $swiftbank_syscurrency . number_format((float)$bal, 2), 'danger');
             swift_redirect($fd_self);
         }
         $code = "WTR-$swiftbank_transcode";
         $ok = mysqli_query($swiftbank_con, "INSERT INTO transactions(user,email,comment,withdrawalAmount,withdrawalRequest,type,method,statuse,posting_date,cum_int,file,user_id,transby,transcode,tbranch,savingspkgtype)
             VALUES('$e_name','$e_accno','$comment','$amount','$amount','Withdrawal (Desk)','Cash','Completed','$today','0','$e_pic','$fd_uid','$staff','$code','$tbranch','$epkg')");
-        $msg = 'Paid out ' . $swiftbank_syscurrency . number_format($amount, 2) . ' from ' . $pkg;
+        $msg = 'Paid out ' . $swiftbank_syscurrency . number_format((float)$amount, 2) . ' from ' . $pkg;
     }
     swift_flash($ok ? $msg : 'Transaction failed: ' . mysqli_error($swiftbank_con), $ok ? 'success' : 'danger');
     swift_redirect($fd_self);
@@ -199,7 +199,7 @@ $money = function ($v) use ($swiftbank_syscurrency) { return $swiftbank_syscurre
                                 <form method="post" action="">
                                   <input type="hidden" name="fd_id" value="<?php echo (int)$fd['id']; ?>">
                                   <label>Amount to pay out</label>
-                                  <input type="number" step="0.01" min="0.01" max="<?php echo number_format($c['available'], 2, '.', ''); ?>" value="<?php echo number_format($c['available'], 2, '.', ''); ?>" class="form-control" name="fd_amount" required>
+                                  <input type="number" step="0.01" min="0.01" max="<?php echo number_format((float)$c['available'], 2, '.', ''); ?>" value="<?php echo number_format((float)$c['available'], 2, '.', ''); ?>" class="form-control" name="fd_amount" required>
                                   <br>
                                   <label>Charges / deductions (optional)</label>
                                   <input type="number" step="0.01" min="0" class="form-control" name="fd_charges" value="0">

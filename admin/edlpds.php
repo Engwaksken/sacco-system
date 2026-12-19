@@ -11,7 +11,7 @@ if($swiftbank_lpdsresult>0){
 		$swiftbank_lpds_name = htmlspecialchars($swiftbank_lpdsrows['swiftbank_lpdsname'], ENT_QUOTES, 'UTF-8');
 		$swiftbank_lpds_description = htmlspecialchars($swiftbank_lpdsrows['swiftbank_sdescription'], ENT_QUOTES, 'UTF-8');
 		$swiftbank_lpds_limit = htmlspecialchars($swiftbank_lpdsrows['swiftbank_limit'], ENT_QUOTES, 'UTF-8');
-		$swiftbank_lpds_int = htmlspecialchars($swiftbank_lpdsrows['swiftbank_lpdsint'], ENT_QUOTES, 'UTF-8');
+		$swiftbank_lpds_int = (float)$swiftbank_lpdsrows['swiftbank_lpdsint'];
 		$swiftbank_lpds_method = htmlspecialchars($swiftbank_lpdsrows['swiftbank_lpdsmethod'], ENT_QUOTES, 'UTF-8');
 		$swiftbank_lpds_file= htmlspecialchars($swiftbank_lpdsrows['file'], ENT_QUOTES, 'UTF-8');
 		if($swiftbank_lpds_method == 'Declining'){

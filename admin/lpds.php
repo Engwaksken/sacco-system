@@ -118,7 +118,7 @@ if(isset($_GET['del'])){
 						$swiftbank_lpdsname = htmlspecialchars($swiftbank_lpdsrow['swiftbank_lpdsname'], ENT_QUOTES, 'UTF-8');
 						$swiftbank_lpdsdescription = htmlspecialchars($swiftbank_lpdsrow['swiftbank_sdescription'], ENT_QUOTES, 'UTF-8');
 						$swiftbank_lpdslimit = htmlspecialchars($swiftbank_lpdsrow['swiftbank_limit'], ENT_QUOTES, 'UTF-8');
-						$swiftbank_lpdsint = htmlspecialchars($swiftbank_lpdsrow['swiftbank_lpdsint'], ENT_QUOTES, 'UTF-8');
+						$swiftbank_lpdsint = (float)$swiftbank_lpdsrow['swiftbank_lpdsint'];
 						$swiftbank_lpdsmethod = htmlspecialchars($swiftbank_lpdsrow['swiftbank_lpdsmethod'], ENT_QUOTES, 'UTF-8');
 						if($swiftbank_lpdsmethod == 'Declining'){
 							$swiftbank_lpdsint = $swiftbank_lpdsint/12;

@@ -24,7 +24,7 @@ include ('sidebar.php');
                 </div>
                 <div class="mr-10">
 				<?php if($accountbalance==0): ?>
-				<h2><?php echo $swiftbank_syscurrency; ?><?php echo number_format($accountbalance, 2, '.', ','); ?> </h2></div>
+				<h2><?php echo $swiftbank_syscurrency; ?><?php echo number_format((float)$accountbalance, 2, '.', ','); ?> </h2></div>
 				<?php else: ?>
 				<h2><?php echo $swiftbank_syscurrency; ?><?php echo number_format($accountbalance-$ledgersum, 2, '.', ','); ?> </h2></div>
 				<?php endif; ?>
@@ -44,7 +44,7 @@ include ('sidebar.php');
                   <i class="fas fa-fw fa-calculator"></i>
                 </div>
                 <div class="mr-10">
-				<h2><?php echo $swiftbank_syscurrency; ?><?php echo number_format($accountbalance, 2, '.', ','); ?> </h2></div>
+				<h2><?php echo $swiftbank_syscurrency; ?><?php echo number_format((float)$accountbalance, 2, '.', ','); ?> </h2></div>
               </div>
               <a class="card-footer text-white clearfix small z-1" href="">
                 <span class="float-left">Ledger Balance</span>
@@ -61,7 +61,7 @@ include ('sidebar.php');
                   <i class="fas fa-fw fa-hammer"></i>
                 </div>
                 <div class="mr-10">
-				<h2><?php echo $swiftbank_syscurrency; ?><?php echo number_format($fixedsum, 2, '.', ','); ?> </h2>
+				<h2><?php echo $swiftbank_syscurrency; ?><?php echo number_format((float)$fixedsum, 2, '.', ','); ?> </h2>
 				</div>
               </div>
               <a class="card-footer text-white clearfix small z-1" href="">
@@ -79,7 +79,7 @@ include ('sidebar.php');
                   <i class="fas fa-fw fa-coins"></i>
                 </div>
                 <div class="mr-10">
-				<h2><?php echo $swiftbank_syscurrency; ?><?php echo number_format($savingsinterest, 2, '.', ','); ?> </h2>
+				<h2><?php echo $swiftbank_syscurrency; ?><?php echo number_format((float)$savingsinterest, 2, '.', ','); ?> </h2>
 				</div>
               </div>
               <a class="card-footer text-white clearfix small z-1" href="">

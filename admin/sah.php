@@ -75,11 +75,11 @@ $swiftbank_biopic = htmlspecialchars($swiftbank_biorow['file'] ?? '', ENT_QUOTES
 	//getting money withdrawn so far...
 		$swiftbank_with= mysqli_query($swiftbank_con,"SELECT SUM(withdrawalAmount) AS totalsum FROM transactions WHERE user_id='$swiftbank_bioid' AND savingspkgtype<='1' AND statuse='Completed'");
 		$swiftbank_withrows = mysqli_fetch_assoc($swiftbank_with); 
-		$swiftbank_withsums = htmlspecialchars($swiftbank_withrows['totalsum'], ENT_QUOTES, 'UTF-8');
+		$swiftbank_withsums = (float)$swiftbank_withrows['totalsum'];
 	//getting money transfered so far...
 		$swiftbank_transf= mysqli_query($swiftbank_con,"SELECT SUM(sent) AS totalsum FROM transactions WHERE email='$swiftbank_bioaccno'");
 		$swiftbank_transfrows = mysqli_fetch_assoc($swiftbank_transf); 
-		$swiftbank_transfsums = htmlspecialchars($swiftbank_transfrows['totalsum'], ENT_QUOTES, 'UTF-8');
+		$swiftbank_transfsums = (float)$swiftbank_transfrows['totalsum'];
 	//getting other transaction fees...
 		$transactresult= mysqli_query($swiftbank_con,"SELECT SUM(swift_amt) AS totalsum FROM otification WHERE accno='$swiftbank_bioaccno' AND savingspkgtype<='1'");
 		$transactrow = mysqli_fetch_assoc($transactresult); 
@@ -240,7 +240,7 @@ $swiftbank_biopic = htmlspecialchars($swiftbank_biorow['file'] ?? '', ENT_QUOTES
 		$swiftbank_msg_=mysqli_query($swiftbank_con,"INSERT INTO  transactions(email,comment,withdrawalAmount,withdrawalRequest,type,method,posting_date,savingspkgtype,cum_int,statuse,user,file,user_id,transby,transcode,tbranch) VALUES('$email','$comment','$withdrawalAmount','$withdrawalRequest','$type','$method','$posting_date','$savingspkgtype','$cum_int','$statuse','$user','$file','$user_id','$transby','$transcode','$tbranch')");
 		if($swiftbank_msg_)
 		{
-			swift_flash("Withdrawal of ".$swiftbank_syscurrency.number_format($swiftbank_wamt, 2)." completed");
+			swift_flash("Withdrawal of ".$swiftbank_syscurrency.number_format((float)$swiftbank_wamt, 2)." completed");
 			swift_redirect('sah?sah='.$swiftbank_transactions);
 		}}	
 	// Withdrawing savings interest...
@@ -267,14 +267,14 @@ $swiftbank_biopic = htmlspecialchars($swiftbank_biorow['file'] ?? '', ENT_QUOTES
 		$withdrawalRequest = $withdrawalAmount;
 		$with_int = $withdrawalAmount;
 		if($withdrawalAmount <= 0 || $withdrawalAmount > $swiftbank_alltimeint){
-			swift_flash("Interest withdrawal refused: available interest is ".$swiftbank_syscurrency.number_format($swiftbank_alltimeint, 2), 'danger');
+			swift_flash("Interest withdrawal refused: available interest is ".$swiftbank_syscurrency.number_format((float)$swiftbank_alltimeint, 2), 'danger');
 			swift_redirect('sah?sah='.$swiftbank_transactions);
 		}
 		$user = swift_esc($user); $comment = swift_esc($comment);
 		$swiftbankmsg=mysqli_query($swiftbank_con,"INSERT INTO  transactions(email,comment,withdrawalAmount,with_int,withdrawalRequest,type,method,posting_date,statuse,user,file,user_id,transby,transcode,tbranch) VALUES('$email','$comment','$withdrawalAmount','$with_int','$withdrawalRequest','$type','$method','$posting_date','$statuse','$user','$file','$user_id','$transby','$transcode','$tbranch')");
 		if($swiftbankmsg)
 		{
-			swift_flash("Interest withdrawal of ".$swiftbank_syscurrency.number_format($withdrawalAmount, 2)." completed");
+			swift_flash("Interest withdrawal of ".$swiftbank_syscurrency.number_format((float)$withdrawalAmount, 2)." completed");
 			swift_redirect('sah?sah='.$swiftbank_transactions);
 		}}
 	//Transfering fund...
@@ -520,8 +520,8 @@ $swiftbank_biopic = htmlspecialchars($swiftbank_biorow['file'] ?? '', ENT_QUOTES
                       <div class="card bg-gradient-primary text-light">
                         <div class="card-body">
                           Account Balance :
-                         <!-- <div class="text-white-50 small"><h2><?php echo $swiftbank_currency; ?><?php echo number_format($swiftbank_accbalance, 2, '.', ','); ?></h2></div>-->
-                           <div class="text-white-50 small"><h2><?php echo $swiftbank_currency; ?><?php echo number_format($swiftbank_accbalance); ?></h2></div>
+                         <!-- <div class="text-white-50 small"><h2><?php echo $swiftbank_currency; ?><?php echo number_format((float)$swiftbank_accbalance, 2, '.', ','); ?></h2></div>-->
+                           <div class="text-white-50 small"><h2><?php echo $swiftbank_currency; ?><?php echo number_format((float)$swiftbank_accbalance); ?></h2></div>
 						  <?php if($_SESSION['swiftbank_addwit']=='Yes'): ?>
 						  <a href="#" class="btn bg-gradient-primary text-white" data-toggle="modal" data-target="#cashWithdrawal" id="#modalLong">Withdraw Now</a>
                         <?php else: ?>
@@ -533,9 +533,9 @@ $swiftbank_biopic = htmlspecialchars($swiftbank_biorow['file'] ?? '', ENT_QUOTES
                       <div class="card bg-gradient-success text-white">
                         <div class="card-body">
                           Savings Interest :
-                          <div class="text-white-50 small"><h2><?php echo $swiftbank_currency; ?><?php echo number_format($swiftbank_alltimeint, 2); ?></h2>
-                          <div class="text-white-50 small">Rate <?php echo $swiftbank_yearlyinte; ?>% p.a. &middot; earned <?php echo number_format($swiftbank_int['earned'], 2); ?> &middot; withdrawn <?php echo number_format($swiftbank_totalwith, 2); ?></div></div>
-                           <!--<div class="text-white-50 small"><h2><?php echo $swiftbank_currency; ?><?php echo number_format($swiftbank_alltimeint, 2, '.', ','); ?></h2></div>-->
+                          <div class="text-white-50 small"><h2><?php echo $swiftbank_currency; ?><?php echo number_format((float)$swiftbank_alltimeint, 2); ?></h2>
+                          <div class="text-white-50 small">Rate <?php echo $swiftbank_yearlyinte; ?>% p.a. &middot; earned <?php echo number_format((float)$swiftbank_int['earned'], 2); ?> &middot; withdrawn <?php echo number_format((float)$swiftbank_totalwith, 2); ?></div></div>
+                           <!--<div class="text-white-50 small"><h2><?php echo $swiftbank_currency; ?><?php echo number_format((float)$swiftbank_alltimeint, 2, '.', ','); ?></h2></div>-->
 						  <?php if($_SESSION['swiftbank_addwit']=='Yes'): ?>
 						  <a href="#" class="btn bg-gradient-success text-white" data-toggle="modal" data-target="#interestWit" id="#modalLong">Withdraw Now</a>
                         <?php else: ?>
@@ -585,11 +585,11 @@ $swiftbank_biopic = htmlspecialchars($swiftbank_biorow['file'] ?? '', ENT_QUOTES
 						//getting money withdrawn so far...
 						$sawiftbank_with= mysqli_query($swiftbank_con,"SELECT SUM(withdrawalAmount) AS totalsum FROM transactions WHERE user_id='$sawiftbank_userno' AND savingspkgtype='$sawiftbank_pkg' AND statuse='Completed'");
 						$sawiftbank_withrows = mysqli_fetch_assoc($sawiftbank_with); 
-						$sawiftbank_withsums = htmlspecialchars($sawiftbank_withrows['totalsum'], ENT_QUOTES, 'UTF-8');
+						$sawiftbank_withsums = (float)$sawiftbank_withrows['totalsum'];
 						//getting money transfered so far...
 						$sawiftbank_transf= mysqli_query($swiftbank_con,"SELECT SUM(sent) AS totalsum FROM transactions WHERE email='$sawiftbank_useraccount' AND savingspkgtype='$sawiftbank_pkg'");
 						$sawiftbank_transfrows = mysqli_fetch_assoc($sawiftbank_transf); 
-						$sawiftbank_transfsums = htmlspecialchars($sawiftbank_transfrows['totalsum'], ENT_QUOTES, 'UTF-8');
+						$sawiftbank_transfsums = (float)$sawiftbank_transfrows['totalsum'];
 						//getting other transaction fees...
 						$transactresult= mysqli_query($swiftbank_con,"SELECT SUM(swift_amt) AS totalsum FROM otification WHERE accno='$sawiftbank_useraccount' AND savingspkgtype='$sawiftbank_pkg'");
 						$transactrow = mysqli_fetch_assoc($transactresult); 
@@ -607,12 +607,12 @@ $swiftbank_biopic = htmlspecialchars($swiftbank_biorow['file'] ?? '', ENT_QUOTES
 						//Getting total interest withdrawn so far...
 							$sawiftbanks_wit_int= mysqli_query($swiftbank_con,"SELECT SUM(with_int) AS totalsum FROM transactions WHERE email='$sawiftbank_useraccount' AND savingspkgtype='$sawiftbank_pkg'");
 							$sawiftbanks_wit_introws = mysqli_fetch_assoc($sawiftbanks_wit_int); 
-							$sawiftbanks_totalwith = htmlspecialchars($sawiftbanks_wit_introws['totalsum'], ENT_QUOTES, 'UTF-8');
+							$sawiftbanks_totalwith = (float)$sawiftbanks_wit_introws['totalsum'];
 						//bringing interest rate from admin settings...
 						//calculating interest yearly for acc balance
 							$sawiftbanks_yrlyint= mysqli_query($swiftbank_con,"SELECT SUM(pinterest) AS totalsum FROM savingspro WHERE packagen='$sawiftbank_pkg'");
 							$sawiftbanks_yrlyintrow = mysqli_fetch_assoc($sawiftbanks_yrlyint); 
-							$sawiftbanks_yearlyinte = htmlspecialchars($sawiftbanks_yrlyintrow['totalsum'], ENT_QUOTES, 'UTF-8');
+							$sawiftbanks_yearlyinte = (float)$sawiftbanks_yrlyintrow['totalsum'];
 						//GET TODAY'S DATE AND FETCH USER LAST TRANSACTION DATE IN ORDER TO GENERATE INTEREST TODAY
 							$sawiftbanks_currentDate = date('Y-m-d');
 							$sawiftbanks_dt = $sawiftbanks_currentDate;
@@ -633,15 +633,15 @@ $swiftbank_biopic = htmlspecialchars($swiftbank_biorow['file'] ?? '', ENT_QUOTES
 						// getting total cumulative interest so far...
 						//	$sawiftbanks_totint= mysqli_query($swiftbank_con,"SELECT SUM(cum_int) AS totalsum FROM transactions WHERE email='$sawiftbank_useraccount' AND savingspkgtype='$sawiftbank_pkg' AND statuse='Completed'");
 						//	$sawiftbanks_totintrow = mysqli_fetch_assoc($sawiftbanks_totint); 
-						//	$sawiftbanks_totalcumint = htmlspecialchars($sawiftbanks_totintrow['totalsum'], ENT_QUOTES, 'UTF-8');
+						//	$sawiftbanks_totalcumint = (float)$sawiftbanks_totintrow['totalsum'];
 						//therefore account balance is this:
 						//	$sawiftbanks_inttoday = $sawiftbanks_dailyinterest*$sawiftbanks_diff;
 						//	$sawiftbanks_alltimeints = (int)$sawiftbanks_totalcumint+(int)$sawiftbanks_inttoday-(int)$sawiftbanks_totalwith;
 						///////////////// savings interest ends ///////////////
 						  echo "<tr>";
 							echo "<td class='bg-gradient-light'>".$sawiftbank_pkg."</td>";
-							echo "<td>".$sawiftbank_syscurrency."".number_format($sawiftbanks_accbalance, 2, '.', ',')."</td>";
-							echo "<td>".number_format($sawiftbanks_depinterest, 2, '.', ',')." </td>";
+							echo "<td>".$sawiftbank_syscurrency."".number_format((float)$sawiftbanks_accbalance, 2, '.', ',')."</td>";
+							echo "<td>".number_format((float)$sawiftbanks_depinterest, 2, '.', ',')." </td>";
 							echo "<td><a href='' class='btn btn-info btn-sm' data-toggle='modal' data-target='#cashWithdrawal".$sawiftbank_id."' id='#modalLong'><i class='fas fa-minus'></i></a>
 							<a href='' class='btn btn-info btn-sm' data-toggle='modal' data-target='#view".$sawiftbank_id."' id='#modalLong'><i class='fas fa-eye'></i></a>
 							<!---- cash withdrawal ---->
@@ -755,14 +755,14 @@ $swiftbank_biopic = htmlspecialchars($swiftbank_biorow['file'] ?? '', ENT_QUOTES
 						if($swiftbank_depositerequest<='0'){
 							$swiftbank_depositerequest = '';
 						}else{
-							$swiftbank_depositerequest = number_format($swiftbank_depositerequest);
-							//	$swiftbank_depositerequest = number_format($swiftbank_depositerequest, 2, '.', ',');
+							$swiftbank_depositerequest = number_format((float)$swiftbank_depositerequest);
+							//	$swiftbank_depositerequest = number_format((float)$swiftbank_depositerequest, 2, '.', ',');
 						}
 						if($swiftbank_wthdrawalrequest<='0'){
 							$swiftbank_wthdrawalrequest = '';
 						}else{
-						//	$swiftbank_wthdrawalrequest = number_format($swiftbank_wthdrawalrequest, 2, '.', ',');
-								$swiftbank_wthdrawalrequest = number_format($swiftbank_wthdrawalrequest);
+						//	$swiftbank_wthdrawalrequest = number_format((float)$swiftbank_wthdrawalrequest, 2, '.', ',');
+								$swiftbank_wthdrawalrequest = number_format((float)$swiftbank_wthdrawalrequest);
 						}
 						$savingstype = $swiftbank_ret['savingspkgtype'];
 						if($savingstype<='1'){
@@ -900,7 +900,7 @@ $swiftbank_biopic = htmlspecialchars($swiftbank_biorow['file'] ?? '', ENT_QUOTES
 				</label>
 				<!--- this inserts cumulative interest --->
 				<input hidden type="number" step="any" class="form-control" name="swiftbank_cum_int" value="<?php 
-				echo number_format($swiftbank_inttoday, 2, '.', '');
+				echo number_format((float)$swiftbank_inttoday, 2, '.', '');
 				?>" placeholder="Cumulative Saving Interest" required>
 				<button class="btn btn-primary  btn-space btn-block" name="swiftbank_etransferconf" type="submit"><i class="fas fa-check-circle"></i> Yes, Transfer</button>
 				<button class="btn btn-danger btn-space btn-block" type="submit"><i class="fas fa-times"></i> Cancel</button>
@@ -1038,9 +1038,9 @@ $swiftbank_biopic = htmlspecialchars($swiftbank_biorow['file'] ?? '', ENT_QUOTES
                 </div>
                 <div class="modal-body">
 				<form action="" method="post">
-				<!--<input type="number" step="any" class="form-control" name="swiftbank_withdrawalAmount" value="<?php echo number_format($swiftbank_alltimeint, 2, '.', ','); ?>" max="<?php echo number_format($swiftbank_alltimeint, 2, '.', ','); ?>" placeholder="Amount" required>-->
+				<!--<input type="number" step="any" class="form-control" name="swiftbank_withdrawalAmount" value="<?php echo number_format((float)$swiftbank_alltimeint, 2, '.', ','); ?>" max="<?php echo number_format((float)$swiftbank_alltimeint, 2, '.', ','); ?>" placeholder="Amount" required>-->
 			
-				<input type="number" step="0.01" min="0.01" class="form-control" name="swiftbank_withdrawalAmount" value="<?php echo number_format($swiftbank_alltimeint, 2, '.', ''); ?>" max="<?php echo number_format($swiftbank_alltimeint, 2, '.', ''); ?>" placeholder="Amount" required>
+				<input type="number" step="0.01" min="0.01" class="form-control" name="swiftbank_withdrawalAmount" value="<?php echo number_format((float)$swiftbank_alltimeint, 2, '.', ''); ?>" max="<?php echo number_format((float)$swiftbank_alltimeint, 2, '.', ''); ?>" placeholder="Amount" required>
 				<input hidden type="number" step="any" class="form-control" name="swiftbank_with_int" value="<?php echo $swiftbank_alltimeint; ?>" placeholder="Amount" required>
 				<br>
 				<input type="date" class="form-control" value="<?php echo date('Y-m-d'); ?>" name="swiftbank_posting_date" >

@@ -20,11 +20,11 @@ if(isset($_POST['swiftbank_approve'])){
 	//getting money withdrawn so far...
 	$swiftbank_with= mysqli_query($swiftbank_con,"SELECT SUM(withdrawalAmount) AS totalsum FROM transactions WHERE user_id='$swiftbank_id' AND statuse='Completed'");
 	$swiftbank_withrows = mysqli_fetch_assoc($swiftbank_with); 
-	$swiftbank_withsums = htmlspecialchars($swiftbank_withrows['totalsum'], ENT_QUOTES, 'UTF-8');
+	$swiftbank_withsums = (float)$swiftbank_withrows['totalsum'];
 	//getting money transfered so far...
 	$swiftbank_transf= mysqli_query($swiftbank_con,"SELECT SUM(sent) AS totalsum FROM transactions WHERE email='$swiftbank_email'");
 	$swiftbank_transfrows = mysqli_fetch_assoc($swiftbank_transf); 
-	$swiftbank_transfsums = htmlspecialchars($swiftbank_transfrows['totalsum'], ENT_QUOTES, 'UTF-8');
+	$swiftbank_transfsums = (float)$swiftbank_transfrows['totalsum'];
 	//getting other transaction fees...
 	$transactresult= mysqli_query($swiftbank_con,"SELECT SUM(swift_amt) AS totalsum FROM otification WHERE accno='$swiftbank_email'");
 	$transactrow = mysqli_fetch_assoc($transactresult); 

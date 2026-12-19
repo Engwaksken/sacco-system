@@ -142,7 +142,7 @@ $swiftbank_thisday = false;
                         <th>TOTAL</th>
                         <th></th>
                         <th></th>
-                        <th><span class="float-right"><?php echo number_format($swiftbank_grandsum, 2, '.', ','); ?></span></th>
+                        <th><span class="float-right"><?php echo number_format((float)$swiftbank_grandsum, 2, '.', ','); ?></span></th>
                       </tr>
                     </tfoot>
                     <tbody>
@@ -164,7 +164,7 @@ $swiftbank_thisday = false;
 							echo "<td>".$swiftbank_expcategory."</td>";
 							echo "<td>".$swiftbank_expdescription."</td>";
 							echo "<td>".$swiftbank_expdate."</td>";
-							echo "<td><span class='float-right'>".number_format($swiftbank_expamt, 2, '.', ',')."</span></td>";
+							echo "<td><span class='float-right'>".number_format((float)$swiftbank_expamt, 2, '.', ',')."</span></td>";
 						  echo "</tr>";
 						}
 					?>
@@ -189,7 +189,7 @@ $swiftbank_thisday = false;
                       <tr>
                         <th>Subtotal</th>
                         <th></th>
-                        <th><span class="float-right"><?php echo number_format($swiftbank_utsum, 2, '.', ','); ?></span></th>
+                        <th><span class="float-right"><?php echo number_format((float)$swiftbank_utsum, 2, '.', ','); ?></span></th>
                       </tr>
                     </tfoot>
                     <tbody>
@@ -208,7 +208,7 @@ $swiftbank_thisday = false;
 						 echo "<tr>";
 							echo "<td>".$swiftbank_expdescription."</td>";
 							echo "<td>".$swiftbank_expdate."</td>";
-							echo "<td><span class='float-right'>".number_format($swiftbank_expamt, 2, '.', ',')."</span></td>";
+							echo "<td><span class='float-right'>".number_format((float)$swiftbank_expamt, 2, '.', ',')."</span></td>";
 						  echo "</tr>";
 						}
 				  }
@@ -235,7 +235,7 @@ $swiftbank_thisday = false;
                       <tr>
                         <th>Subtotal</th>
                         <th></th>
-                        <th><span class="float-right"><?php echo number_format($swiftbank_offsum, 2, '.', ','); ?></span></th>
+                        <th><span class="float-right"><?php echo number_format((float)$swiftbank_offsum, 2, '.', ','); ?></span></th>
                       </tr>
                     </tfoot>
                     <tbody>
@@ -254,7 +254,7 @@ $swiftbank_thisday = false;
 						 echo "<tr>";
 							echo "<td>".$swiftbank_expdescription."</td>";
 							echo "<td>".$swiftbank_expdate."</td>";
-							echo "<td><span class='float-right'>".number_format($swiftbank_expamt, 2, '.', ',')."</span></td>";
+							echo "<td><span class='float-right'>".number_format((float)$swiftbank_expamt, 2, '.', ',')."</span></td>";
 						  echo "</tr>";
 						}
 				  }
@@ -281,7 +281,7 @@ $swiftbank_thisday = false;
                       <tr>
                         <th>Subtotal</th>
                         <th></th>
-                        <th><span class="float-right"><?php echo number_format($swiftbank_mainsum, 2, '.', ','); ?></span></th>
+                        <th><span class="float-right"><?php echo number_format((float)$swiftbank_mainsum, 2, '.', ','); ?></span></th>
                       </tr>
                     </tfoot>
                     <tbody>
@@ -300,7 +300,7 @@ $swiftbank_thisday = false;
 						 echo "<tr>";
 							echo "<td>".$swiftbank_expdescription."</td>";
 							echo "<td>".$swiftbank_expdate."</td>";
-							echo "<td><span class='float-right'>".number_format($swiftbank_expamt, 2, '.', ',')."</span></td>";
+							echo "<td><span class='float-right'>".number_format((float)$swiftbank_expamt, 2, '.', ',')."</span></td>";
 						  echo "</tr>";
 						}
 				  }
@@ -327,7 +327,7 @@ $swiftbank_thisday = false;
                       <tr>
                         <th>Subtotal</th>
                         <th></th>
-                        <th><span class="float-right"><?php echo number_format($swiftbank_inssum, 2, '.', ','); ?></span></th>
+                        <th><span class="float-right"><?php echo number_format((float)$swiftbank_inssum, 2, '.', ','); ?></span></th>
                       </tr>
                     </tfoot>
                     <tbody>
@@ -346,7 +346,7 @@ $swiftbank_thisday = false;
 						 echo "<tr>";
 							echo "<td>".$swiftbank_expdescription."</td>";
 							echo "<td>".$swiftbank_expdate."</td>";
-							echo "<td><span class='float-right'>".number_format($swiftbank_expamt, 2, '.', ',')."</span></td>";
+							echo "<td><span class='float-right'>".number_format((float)$swiftbank_expamt, 2, '.', ',')."</span></td>";
 						  echo "</tr>";
 						}
 				  }
@@ -373,7 +373,7 @@ $swiftbank_thisday = false;
                       <tr>
                         <th>Subtotal</th>
                         <th></th>
-                        <th><span class="float-right"><?php echo number_format($swiftbank_depsum, 2, '.', ','); ?></span></th>
+                        <th><span class="float-right"><?php echo number_format((float)$swiftbank_depsum, 2, '.', ','); ?></span></th>
                       </tr>
                     </tfoot>
                     <tbody>
@@ -392,7 +392,7 @@ $swiftbank_thisday = false;
 						 echo "<tr>";
 							echo "<td>".$swiftbank_expdescription."</td>";
 							echo "<td>".$swiftbank_expdate."</td>";
-							echo "<td><span class='float-right'>".number_format($swiftbank_expamt, 2, '.', ',')."</span></td>";
+							echo "<td><span class='float-right'>".number_format((float)$swiftbank_expamt, 2, '.', ',')."</span></td>";
 						  echo "</tr>";
 						}
 				  }
@@ -419,7 +419,7 @@ $swiftbank_thisday = false;
                       <tr>
                         <th>Subtotal</th>
                         <th></th>
-                        <th><span class="float-right"><?php echo number_format($swiftbank_adsum, 2, '.', ','); ?></span></th>
+                        <th><span class="float-right"><?php echo number_format((float)$swiftbank_adsum, 2, '.', ','); ?></span></th>
                       </tr>
                     </tfoot>
                     <tbody>
@@ -438,7 +438,7 @@ $swiftbank_thisday = false;
 						 echo "<tr>";
 							echo "<td>".$swiftbank_expdescription."</td>";
 							echo "<td>".$swiftbank_expdate."</td>";
-							echo "<td><span class='float-right'>".number_format($swiftbank_expamt, 2, '.', ',')."</span></td>";
+							echo "<td><span class='float-right'>".number_format((float)$swiftbank_expamt, 2, '.', ',')."</span></td>";
 						  echo "</tr>";
 						}
 				  }
@@ -465,7 +465,7 @@ $swiftbank_thisday = false;
                       <tr>
                         <th>Subtotal</th>
                         <th></th>
-                        <th><span class="float-right"><?php echo number_format($swiftbank_rentsum, 2, '.', ','); ?></span></th>
+                        <th><span class="float-right"><?php echo number_format((float)$swiftbank_rentsum, 2, '.', ','); ?></span></th>
                       </tr>
                     </tfoot>
                     <tbody>
@@ -484,7 +484,7 @@ $swiftbank_thisday = false;
 						 echo "<tr>";
 							echo "<td>".$swiftbank_expdescription."</td>";
 							echo "<td>".$swiftbank_expdate."</td>";
-							echo "<td><span class='float-right'>".number_format($swiftbank_expamt, 2, '.', ',')."</span></td>";
+							echo "<td><span class='float-right'>".number_format((float)$swiftbank_expamt, 2, '.', ',')."</span></td>";
 						  echo "</tr>";
 						}
 				  }
@@ -511,7 +511,7 @@ $swiftbank_thisday = false;
                       <tr>
                         <th>Subtotal</th>
                         <th></th>
-                        <th><span class="float-right"><?php echo number_format($swiftbank_salsum, 2, '.', ','); ?></span></th>
+                        <th><span class="float-right"><?php echo number_format((float)$swiftbank_salsum, 2, '.', ','); ?></span></th>
                       </tr>
                     </tfoot>
                     <tbody>
@@ -530,7 +530,7 @@ $swiftbank_thisday = false;
 						 echo "<tr>";
 							echo "<td>".$swiftbank_expdescription."</td>";
 							echo "<td>".$swiftbank_expdate."</td>";
-							echo "<td><span class='float-right'>".number_format($swiftbank_expamt, 2, '.', ',')."</span></td>";
+							echo "<td><span class='float-right'>".number_format((float)$swiftbank_expamt, 2, '.', ',')."</span></td>";
 						  echo "</tr>";
 						}
 				  }
@@ -557,7 +557,7 @@ $swiftbank_thisday = false;
                       <tr>
                         <th>Subtotal</th>
                         <th></th>
-                        <th><span class="float-right"><?php echo number_format($swiftbank_trasum, 2, '.', ','); ?></span></th>
+                        <th><span class="float-right"><?php echo number_format((float)$swiftbank_trasum, 2, '.', ','); ?></span></th>
                       </tr>
                     </tfoot>
 					
@@ -577,7 +577,7 @@ $swiftbank_thisday = false;
 						 echo "<tr>";
 							echo "<td>".$swiftbank_expdescription."</td>";
 							echo "<td>".$swiftbank_expdate."</td>";
-							echo "<td><span class='float-right'>".number_format($swiftbank_expamt, 2, '.', ',')."</span></td>";
+							echo "<td><span class='float-right'>".number_format((float)$swiftbank_expamt, 2, '.', ',')."</span></td>";
 						  echo "</tr>";
 						}
 				  }
@@ -594,7 +594,7 @@ $swiftbank_thisday = false;
                         <th>GRAND TOTAL</th>
                         <th>-</th>
                         <th>-</th>
-                        <th><span class="float-right"><?php echo number_format($swiftbank_totalsum, 2, '.', ','); ?></span></th>
+                        <th><span class="float-right"><?php echo number_format((float)$swiftbank_totalsum, 2, '.', ','); ?></span></th>
                       </tr>
                     </tfoot>
 					</table>

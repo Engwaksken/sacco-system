@@ -89,22 +89,22 @@ if(isset($_POST['swift_on'])){
 						$swiftbank_spinner = 'fa-spin';
 						$swiftbank_cindicator = 'danger';
 						$swiftbank_spindicator = '';
-						$swiftbank_comments = "<i class='fas fa-exclamation-triangle'></i> <span class='text-danger'>Premature withdrawal?</span><br><small>Available now: ".number_format($swiftbank_fdc['available'], 2)."</small>";
+						$swiftbank_comments = "<i class='fas fa-exclamation-triangle'></i> <span class='text-danger'>Premature withdrawal?</span><br><small>Available now: ".number_format((float)$swiftbank_fdc['available'], 2)."</small>";
 						$swiftbank_btname = 'Continue >>';
 						$swiftbank_keyindicator = 'fa-lock';
 						if($swiftbank_diff >= $swiftbank_fdptperiod){
 							$swiftbank_spinner = '';
 							$swiftbank_spindicator = 'success';
 							$swiftbank_cindicator = 'success';
-							$swiftbank_comments = "<span class='text-success'>Matured!</span><br><small>Available: ".number_format($swiftbank_fdc['available'], 2)."</small>";
+							$swiftbank_comments = "<span class='text-success'>Matured!</span><br><small>Available: ".number_format((float)$swiftbank_fdc['available'], 2)."</small>";
 							$swiftbank_btname = "Withdraw <i class='fas fa-lock-open'></i>";
 							$swiftbank_keyindicator = 'fa-key';
 						}
 						 echo "<tr>";
 							echo "<td data-order='".date('Y-m-d', strtotime($swiftbank_fdptdate)).sprintf('-%09d', $swiftbank_fdptid)."'>".$swiftbank_fdDate."</td>";
 							echo "<td><a href='fdaccount?id=".$swiftbank_fduid."'>".$swiftbank_fdptuser."</a></td>";
-							echo "<td>".number_format($swiftbank_fdc['principal'], 2)."</td>";
-							echo "<td>".number_format($swiftbank_fdc['accrued'], 2)." <small class='text-muted'>of ".number_format($swiftbank_fdc['interest'], 2)."</small></td>";
+							echo "<td>".number_format((float)$swiftbank_fdc['principal'], 2)."</td>";
+							echo "<td>".number_format((float)$swiftbank_fdc['accrued'], 2)." <small class='text-muted'>of ".number_format((float)$swiftbank_fdc['interest'], 2)."</small></td>";
 							echo "<td><span class='text-".$swiftbank_spindicator."'><i class='fas fa-circle-notch ".$swiftbank_spinner."'></i> ".min($swiftbank_fdc['days'],$swiftbank_fdc['period'])."/".$swiftbank_fdptperiod." days</span></td>";
 							echo "<td>
 								  <a class='btn bg-gradient-secondary text-white btn-sm' href='editfdpt?edfdpt=".$swiftbank_fdptid."'>Edit</a>
@@ -211,15 +211,15 @@ if(isset($_POST['swift_on'])){
 							$swiftbank_spinner = '';
 							$swiftbank_spindicator = 'success';
 							$swiftbank_cindicator = 'success';
-							$swiftbank_comments = "<span class='text-success'>Matured!</span><br><small>Available: ".number_format($swiftbank_fdc['available'], 2)."</small>";
+							$swiftbank_comments = "<span class='text-success'>Matured!</span><br><small>Available: ".number_format((float)$swiftbank_fdc['available'], 2)."</small>";
 							$swiftbank_btname = "Withdraw <i class='fas fa-lock-open'></i>";
 							$swiftbank_keyindicator = 'fa-key';
 						}
 						 echo "<tr>";
 							echo "<td data-order='".date('Y-m-d', strtotime($swiftbank_fdptdate)).sprintf('-%09d', $swiftbank_fdptid)."'>".$swiftbank_fdDate."</td>";
 							echo "<td><a href='fdaccount?id=".$swiftbank_fduid."'>".$swiftbank_fdptuser."</a></td>";
-							echo "<td>".number_format($swiftbank_fdc['principal'], 2)."</td>";
-							echo "<td>".number_format($swiftbank_fdc['accrued'], 2)." <small class='text-muted'>of ".number_format($swiftbank_fdc['interest'], 2)."</small></td>";
+							echo "<td>".number_format((float)$swiftbank_fdc['principal'], 2)."</td>";
+							echo "<td>".number_format((float)$swiftbank_fdc['accrued'], 2)." <small class='text-muted'>of ".number_format((float)$swiftbank_fdc['interest'], 2)."</small></td>";
 							echo "<td><span class='text-".$swiftbank_spindicator."'><i class='fas fa-circle-notch ".$swiftbank_spinner."'></i> ".min($swiftbank_fdc['days'],$swiftbank_fdc['period'])."/".$swiftbank_fdptperiod." days</span></td>";
 							echo "<td>
 								  <button disabled class='btn bg-gradient-primary text-white btn-sm'>Edit</button>

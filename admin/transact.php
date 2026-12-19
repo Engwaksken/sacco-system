@@ -95,11 +95,11 @@ if(isset($_POST['swiftbank_otp'])){
 						//getting money withdrawn so far...
 						$swiftbank_with= mysqli_query($swiftbank_con,"SELECT SUM(withdrawalAmount) AS totalsum FROM transactions WHERE user_id='$swiftbank_id' AND savingspkgtype<='1' AND statuse='Completed'");
 						$swiftbank_withrows = mysqli_fetch_assoc($swiftbank_with); 
-						$swiftbank_withsums = htmlspecialchars($swiftbank_withrows['totalsum'], ENT_QUOTES, 'UTF-8');
+						$swiftbank_withsums = (float)$swiftbank_withrows['totalsum'];
 						//getting money transfered so far...
 						$swiftbank_transf= mysqli_query($swiftbank_con,"SELECT SUM(sent) AS totalsum FROM transactions WHERE email='$swiftbank_accno' AND savingspkgtype<='1'");
 						$swiftbank_transfrows = mysqli_fetch_assoc($swiftbank_transf); 
-						$swiftbank_transfsums = htmlspecialchars($swiftbank_transfrows['totalsum'], ENT_QUOTES, 'UTF-8');
+						$swiftbank_transfsums = (float)$swiftbank_transfrows['totalsum'];
 						//getting other transaction fees...
 						$transactresult= mysqli_query($swiftbank_con,"SELECT SUM(swift_amt) AS totalsum FROM otification WHERE accno='$swiftbank_accno' AND savingspkgtype<='1'");
 						$transactrow = mysqli_fetch_assoc($transactresult); 
@@ -116,8 +116,8 @@ if(isset($_POST['swiftbank_otp'])){
 							echo "<td>".$swiftbank_fname." ".$swiftbank_lname."</td>";
 							echo "<td>".$swiftbank_accno."</td>";
 							echo "<td>".$swiftbank_contact."</td>";
-						//	echo "<td class='bg-success text-white'>".$swiftbank_syscurrency."".number_format($swiftbank_accbalance, 2, '.', ',')."</td>";
-						echo "<td class='bg-success text-white'>".$swiftbank_syscurrency."".number_format($swiftbank_accbalance)."</td>";
+						//	echo "<td class='bg-success text-white'>".$swiftbank_syscurrency."".number_format((float)$swiftbank_accbalance, 2, '.', ',')."</td>";
+						echo "<td class='bg-success text-white'>".$swiftbank_syscurrency."".number_format((float)$swiftbank_accbalance)."</td>";
 							echo "<td class='text-center'>
 							<form action='' method='post'>
 								  <input type='text' name='swiftbank_id' value='".$swiftbank_id."' required hidden>

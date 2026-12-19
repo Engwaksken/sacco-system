@@ -60,11 +60,11 @@ if($swiftbank_result>0){//Getting savings info...
 	//getting money withdrawn so far...
 		$swiftbank_with= mysqli_query($swiftbank_con,"SELECT SUM(withdrawalAmount) AS totalsum FROM transactions WHERE user_id='$swiftbank_user_id' AND statuse='Completed'");
 		$swiftbank_withrows = mysqli_fetch_assoc($swiftbank_with); 
-		$swiftbank_withsums = htmlspecialchars($swiftbank_withrows['totalsum'], ENT_QUOTES, 'UTF-8');
+		$swiftbank_withsums = (float)$swiftbank_withrows['totalsum'];
 	//getting money transfered so far...
 		$swiftbank_transf= mysqli_query($swiftbank_con,"SELECT SUM(sent) AS totalsum FROM transactions WHERE email='$swiftbank_bioaccno'");
 		$swiftbank_transfrows = mysqli_fetch_assoc($swiftbank_transf); 
-		$swiftbank_transfsums = htmlspecialchars($swiftbank_transfrows['totalsum'], ENT_QUOTES, 'UTF-8');
+		$swiftbank_transfsums = (float)$swiftbank_transfrows['totalsum'];
 	//getting other transaction fees...
 		$transactresult= mysqli_query($swiftbank_con,"SELECT SUM(swift_amt) AS totalsum FROM otification WHERE accno='$swiftbank_bioaccno'");
 		$transactrow = mysqli_fetch_assoc($transactresult); 
@@ -76,12 +76,12 @@ if($swiftbank_result>0){//Getting savings info...
 	//Getting total interest withdrawn so far...
 		$swiftbank_wit_int= mysqli_query($swiftbank_con,"SELECT SUM(with_int) AS totalsum FROM transactions WHERE email='$swiftbank_bioaccno'");
 		$swiftbank_wit_introws = mysqli_fetch_assoc($swiftbank_wit_int); 
-		$swiftbank_totalwith = htmlspecialchars($swiftbank_wit_introws['totalsum'], ENT_QUOTES, 'UTF-8');
+		$swiftbank_totalwith = (float)$swiftbank_wit_introws['totalsum'];
 	//bringing interest rate from admin settings...
 	//calculating interest yearly for acc balance
 		$swiftbank_yrlyint= mysqli_query($swiftbank_con,"SELECT SUM(savingsInterest) AS totalsum FROM settings");
 		$swiftbank_yrlyintrow = mysqli_fetch_assoc($swiftbank_yrlyint); 
-		$swiftbank_yearlyinte = htmlspecialchars($swiftbank_yrlyintrow['totalsum'], ENT_QUOTES, 'UTF-8');
+		$swiftbank_yearlyinte = (float)$swiftbank_yrlyintrow['totalsum'];
 	//GET TODAY'S DATE AND FETCH USER LAST TRANSACTION DATE IN ORDER TO GENERATE INTEREST TODAY
 		$swiftbank_currentDate = date('Y-m-d');
 		$swiftbank_dt = $swiftbank_currentDate;
@@ -101,7 +101,7 @@ if($swiftbank_result>0){//Getting savings info...
 	// getting total cumulative interest so far...
 		$swiftbank_totint= mysqli_query($swiftbank_con,"SELECT SUM(cum_int) AS totalsum FROM transactions WHERE email='$swiftbank_bioaccno' AND statuse='Completed'");
 		$swiftbank_totintrow = mysqli_fetch_assoc($swiftbank_totint); 
-		$swiftbank_totalcumint = htmlspecialchars($swiftbank_totintrow['totalsum'], ENT_QUOTES, 'UTF-8');
+		$swiftbank_totalcumint = (float)$swiftbank_totintrow['totalsum'];
 	//therefore account balance is this:
 		$swiftbank_inttoday = $swiftbank_dailyinterest*$swiftbank_diff;
 		$swiftbank_alltimeint = $swiftbank_totalcumint+$swiftbank_inttoday-$swiftbank_totalwith;
@@ -422,8 +422,8 @@ if($swiftbank_result>0){//Getting savings info...
                       <div class="card bg-gradient-danger text-light">
                         <div class="card-body">
                           Deposit : 
-                         <!-- <div class="text-white-50 small"><h2><?php echo $swiftbank_currency; ?><?php echo number_format($totdeposit, 2, '.', ','); ?></h2></div>-->
-                          <div class="text-white-50 small"><h2><?php echo $swiftbank_currency; ?><?php echo number_format($totdeposit); ?></h2></div>
+                         <!-- <div class="text-white-50 small"><h2><?php echo $swiftbank_currency; ?><?php echo number_format((float)$totdeposit, 2, '.', ','); ?></h2></div>-->
+                          <div class="text-white-50 small"><h2><?php echo $swiftbank_currency; ?><?php echo number_format((float)$totdeposit); ?></h2></div>
                         </div>
                       </div>
                     </div>
@@ -441,8 +441,8 @@ if($swiftbank_result>0){//Getting savings info...
                       <div class="card bg-gradient-primary text-light">
                         <div class="card-body">
                           Account Balance :
-                          <!--<div class="text-white-50 small"><h2><?php echo $swiftbank_currency; ?><?php echo number_format($swiftbank_accbalance, 2, '.', ','); ?></h2></div>-->
-                           <div class="text-white-50 small"><h2><?php echo $swiftbank_currency; ?><?php echo number_format($swiftbank_accbalance); ?></h2></div>
+                          <!--<div class="text-white-50 small"><h2><?php echo $swiftbank_currency; ?><?php echo number_format((float)$swiftbank_accbalance, 2, '.', ','); ?></h2></div>-->
+                           <div class="text-white-50 small"><h2><?php echo $swiftbank_currency; ?><?php echo number_format((float)$swiftbank_accbalance); ?></h2></div>
 						  <?php if($_SESSION['swiftbank_addwit']=='Yes'): ?>
 						  <a href="#" class="btn bg-gradient-primary text-white" data-toggle="modal" data-target="#cashWithdrawal" id="#modalLong">Withdraw Now</a>
                         <?php else: ?>
@@ -454,8 +454,8 @@ if($swiftbank_result>0){//Getting savings info...
                       <div class="card bg-gradient-success text-white">
                         <div class="card-body">
                           Savings Interest :
-                         <!-- <div class="text-white-50 small"><h2><?php echo $swiftbank_currency; ?><?php echo number_format($swiftbank_alltimeint, 2, '.', ','); ?></h2></div>-->
-                           <div class="text-white-50 small"><h2><?php echo $swiftbank_currency; ?><?php echo number_format($swiftbank_alltimeint); ?></h2></div>
+                         <!-- <div class="text-white-50 small"><h2><?php echo $swiftbank_currency; ?><?php echo number_format((float)$swiftbank_alltimeint, 2, '.', ','); ?></h2></div>-->
+                           <div class="text-white-50 small"><h2><?php echo $swiftbank_currency; ?><?php echo number_format((float)$swiftbank_alltimeint); ?></h2></div>
 						  <?php if($_SESSION['swiftbank_addwit']=='Yes'): ?>
 						  <a href="#" class="btn bg-gradient-success text-white" data-toggle="modal" data-target="#interestWit" id="#modalLong">Withdraw Now</a>
                         <?php else: ?>
@@ -496,14 +496,14 @@ if($swiftbank_result>0){//Getting savings info...
 						if($swiftbank_depositerequest<='0'){
 							$swiftbank_depositerequest = '';
 						}else{
-						//	$swiftbank_depositerequest = number_format($swiftbank_depositerequest, 2, '.', ',');
-							$swiftbank_depositerequest = number_format($swiftbank_depositerequest);
+						//	$swiftbank_depositerequest = number_format((float)$swiftbank_depositerequest, 2, '.', ',');
+							$swiftbank_depositerequest = number_format((float)$swiftbank_depositerequest);
 						}
 						if($swiftbank_wthdrawalrequest<='0'){
 							$swiftbank_wthdrawalrequest = '';
 						}else{
-						//	$swiftbank_wthdrawalrequest = number_format($swiftbank_wthdrawalrequest, 2, '.', ',');
-								$swiftbank_wthdrawalrequest = number_format($swiftbank_wthdrawalrequest);
+						//	$swiftbank_wthdrawalrequest = number_format((float)$swiftbank_wthdrawalrequest, 2, '.', ',');
+								$swiftbank_wthdrawalrequest = number_format((float)$swiftbank_wthdrawalrequest);
 						}
 						?>
                       <tr>
@@ -630,7 +630,7 @@ if($swiftbank_result>0){//Getting savings info...
 				</label>
 				<!--- this inserts cumulative interest --->
 				<input hidden type="number" step="any" class="form-control" name="swiftbank_cum_int" value="<?php 
-				echo number_format($swiftbank_inttoday, 2, '.', ',');
+				echo number_format((float)$swiftbank_inttoday, 2, '.', ',');
 				?>" placeholder="Cumulative Saving Interest" required>
 				<button class="btn btn-primary  btn-space btn-block" name="swiftbank_etransferconf" type="submit"><i class="fas fa-check-circle"></i> Yes, Transfer</button>
 				<button class="btn btn-danger btn-space btn-block" type="submit"><i class="fas fa-times"></i> Cancel</button>
@@ -746,8 +746,8 @@ if($swiftbank_result>0){//Getting savings info...
                 </div>
                 <div class="modal-body">
 				<form action="" method="post">
-			<!--	<input type="number" step="any" class="form-control" name="swiftbank_withdrawalAmount" value="<?php echo number_format($swiftbank_alltimeint, 2, '.', ','); ?>" max="<?php echo number_format($swiftbank_alltimeint, 2, '.', ','); ?>" placeholder="Amount" required>-->
-					<input type="number" step="any" class="form-control" name="swiftbank_withdrawalAmount" value="<?php echo number_format($swiftbank_alltimeint); ?>" max="<?php echo number_format($swiftbank_alltimeint, 2, '.', ','); ?>" placeholder="Amount" required>
+			<!--	<input type="number" step="any" class="form-control" name="swiftbank_withdrawalAmount" value="<?php echo number_format((float)$swiftbank_alltimeint, 2, '.', ','); ?>" max="<?php echo number_format((float)$swiftbank_alltimeint, 2, '.', ','); ?>" placeholder="Amount" required>-->
+					<input type="number" step="any" class="form-control" name="swiftbank_withdrawalAmount" value="<?php echo number_format((float)$swiftbank_alltimeint); ?>" max="<?php echo number_format((float)$swiftbank_alltimeint, 2, '.', ','); ?>" placeholder="Amount" required>
 				<input hidden type="number" step="any" class="form-control" name="swiftbank_with_int" value="<?php echo $swiftbank_alltimeint; ?>" placeholder="Amount" required>
 				<br>
 				<input type="date" class="form-control" value="<?php echo date('Y-m-d'); ?>" name="swiftbank_posting_date" >

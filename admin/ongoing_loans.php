@@ -83,9 +83,9 @@ date_default_timezone_set('Africa/Nairobi');
 						$swiftbank_fine = htmlspecialchars($swiftbank_row['fine'], ENT_QUOTES, 'UTF-8');
 						$swiftbank_accofficer = htmlspecialchars($swiftbank_row['accofficer'], ENT_QUOTES, 'UTF-8');
 					$swiftbank_duedate = htmlspecialchars($swiftbank_row['duedate'], ENT_QUOTES, 'UTF-8');
-						$swiftbank_totalInterest = $swiftbank_row['totalPay']-$swiftbank_row['loanRequest'];
+						$swiftbank_totalInterest = (float)$swiftbank_row['totalPay']-(float)$swiftbank_row['loanRequest'];
 						$swiftbank_fine0 = (int)$swiftbank_row['monthlyPay']-(int)$swiftbank_row['paymentRequest'];
-						$swiftbank_fine2 = $swiftbank_row['loanInterest']/100;
+						$swiftbank_fine2 = (float)$swiftbank_row['loanInterest']/100;
 						$swiftbank_fine3 = 12;
 						$swiftbank_balance = (int)$swiftbank_row['totalPay']+(int)$swiftbank_row['fine']-(int)$swiftbank_row['amountPaid'];
 						$swiftbank_penalty = number_format((float)$swiftbank_fine0 * $swiftbank_fine2 /$swiftbank_fine3, 2, '.', '');
@@ -93,15 +93,16 @@ date_default_timezone_set('Africa/Nairobi');
 						$swiftbank_grandcomplete = (int)$swiftbank_row['totalPay']+(int)$swiftbank_row['fine'];
 						////the rules begin...
 						//$swiftbank_currentDate = date('Y-m-d');
-						$swiftbank_currentDate = new DateTime();
+						$swiftbank_currentDate = date('Y-m-d');
 						$swiftbank_dt = $swiftbank_currentDate;
+						$swiftbank_nextdt = new DateTime($swiftbank_currentDate); // used only to work out next month's date
 					$swiftbank_fdate = date("Y-m-01", strtotime($swiftbank_dt));
 				
 						
 						////////m-1..
 					//	$swiftbank_nextDate = date("Y-m-d", mktime(0, 0, 0, date("m")+1, +$swiftbank_duedate));//next month's due..
-						$swiftbank_dt->modify('+1 month');
-					$swiftbank_nextDate = $swiftbank_dt->format('Y-m-d');
+						$swiftbank_nextdt->modify('+1 month');
+					$swiftbank_nextDate = $swiftbank_nextdt->format('Y-m-d');
 						$swiftbank_thisDate = date("Y-m-$swiftbank_duedate", strtotime($swiftbank_dt));//this month's due..
 						$swiftbank_nextpayDate = date('jS F', strtotime("$swiftbank_nextDate"));//next pay date eg 5th May..
 						$swiftbank_nextpayDate2 = date('jS F', strtotime("$swiftbank_nextDate"));//next pay date eg 5th May..to day month string...
@@ -147,9 +148,9 @@ date_default_timezone_set('Africa/Nairobi');
 						if($swiftbank_amountPaid < $swiftbank_grandcomplete){
 						echo "<tr ".$swiftbank_hidecompleted.">";
 						echo "<td>".$swiftbank_borrower."</td>";
-						echo "<td>".number_format($swiftbank_totalPay, 2, '.', ',')." (".$swiftbank_loanMonth." Mts)</td>";
+						echo "<td>".number_format((float)$swiftbank_totalPay, 2, '.', ',')." (".$swiftbank_loanMonth." Mts)</td>";
 						echo "<td>".$swiftbank_loantype."</td>";
-						echo "<td>".number_format($swiftbank_monthlyPay, 2, '.', ',')."</td>";
+						echo "<td>".number_format((float)$swiftbank_monthlyPay, 2, '.', ',')."</td>";
 						echo "<td><span class='".$swiftbank_buzz."'>".$swiftbank_indicator."</span></td>";
 						echo "<td>
 						 <div class='btn-group mb-1'>

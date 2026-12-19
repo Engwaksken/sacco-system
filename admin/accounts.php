@@ -673,11 +673,11 @@ if($_SESSION['swiftbank_genrep']!='Yes'){
                     <tfoot class="card-header bg-light card-block align-items-center justify-content-between">
                       <tr>
                         <th class="text-dark">Net Revenue</th>
-                        <th><span class="float-right text-dark"><?php echo number_format($swiftbank_netrevenue); ?></span></th>
+                        <th><span class="float-right text-dark"><?php echo number_format((float)$swiftbank_netrevenue); ?></span></th>
                       </tr>
 					  <tr>
                         <th class="text-danger">Cost of Products</th>
-                        <th><span class="float-right text-danger"><?php echo number_format($swiftbank_principalloan); ?></span></th>
+                        <th><span class="float-right text-danger"><?php echo number_format((float)$swiftbank_principalloan); ?></span></th>
                       </tr>
 					  <tr>
                         <th class="text-success">Gross Profit</th>
@@ -688,15 +688,15 @@ if($_SESSION['swiftbank_genrep']!='Yes'){
                     <tbody>
 						<tr>
 						<td>Loan Products</td>
-						<td><span class='float-right'><?php echo number_format($swiftbank_principalloan); ?></span></td>
+						<td><span class='float-right'><?php echo number_format((float)$swiftbank_principalloan); ?></span></td>
 						 </tr>
 						 <tr>
 						<td>Repayments</td>
-						<td><span class='float-right'><?php echo number_format($swiftbank_repaytotal); ?></span></td>
+						<td><span class='float-right'><?php echo number_format((float)$swiftbank_repaytotal); ?></span></td>
 						 </tr>
 						 <tr>
 						<td>Transaction Fees</td>
-						<td><span class='float-right'><?php echo number_format($swiftbank_chargetotal); ?></span></td>
+						<td><span class='float-right'><?php echo number_format((float)$swiftbank_chargetotal); ?></span></td>
 						 </tr>
 					 </tbody>
                   </table>
@@ -715,7 +715,7 @@ if($_SESSION['swiftbank_genrep']!='Yes'){
                       <tr>
                         <th>Total Expenses</th>
                         <th></th>
-                        <th><span class="float-right text-danger"><?php echo number_format($swiftbank_totalexp); ?></span></th>
+                        <th><span class="float-right text-danger"><?php echo number_format((float)$swiftbank_totalexp); ?></span></th>
                       </tr>
                     </tfoot>
                     <tbody>
@@ -737,7 +737,7 @@ if($_SESSION['swiftbank_genrep']!='Yes'){
 						 echo "<tr>";
 							echo "<td>".$swiftbank_expcategory."</td>";
 							echo "<td>".$swiftbank_expdescription."</td>";
-							echo "<td><span class='float-right'>".number_format($swiftbank_expamt)."</span></td>";
+							echo "<td><span class='float-right'>".number_format((float)$swiftbank_expamt)."</span></td>";
 						  echo "</tr>";
 						}
 					?>
@@ -781,15 +781,15 @@ if($_SESSION['swiftbank_genrep']!='Yes'){
 				 
 						<tr>
 						<td class="text-danger">Deposit Interest</td>
-						<td><span class='float-right text-danger'><?php echo number_format($swiftbank_interesttotal); ?></span></td>
+						<td><span class='float-right text-danger'><?php echo number_format((float)$swiftbank_interesttotal); ?></span></td>
 						</tr>
 						<tr>
 						<td class="text-success">Taxable Income</td>
-						<td><span class='float-right text-success'><?php echo number_format($swiftbank_taxableIncome); ?></span></td>
+						<td><span class='float-right text-success'><?php echo number_format((float)$swiftbank_taxableIncome); ?></span></td>
 						</tr>
 						<tr>
 						<td class="text-danger">Income Taxes (<?php echo $swiftbank_inctaxtotal; ?>%)</td>
-						<td><span class='float-right text-danger'><?php echo number_format($swiftbank_actualTax); ?></span></td>
+						<td><span class='float-right text-danger'><?php echo number_format((float)$swiftbank_actualTax); ?></span></td>
 						</tr>
 					 </tbody>
                   </table>
@@ -800,7 +800,7 @@ if($_SESSION['swiftbank_genrep']!='Yes'){
                         <th>NET PROFIT/LOSS</th>
                         <th>-</th>
                         <th>-</th>
-                        <th><span class="float-right"><?php echo number_format($swiftbank_netProfit); ?></span></th>
+                        <th><span class="float-right"><?php echo number_format((float)$swiftbank_netProfit); ?></span></th>
                       </tr>
                     </tfoot>
 					</table>
@@ -955,15 +955,15 @@ if($_SESSION['swiftbank_genrep']!='Yes'){
 									<tbody>
 									<tr>
 									<td class="text-danger">Deposits/Interests</td>
-									<td><span class='float-right text-danger'><?php echo number_format($swiftbank_depssums); ?></span></td>
+									<td><span class='float-right text-danger'><?php echo number_format((float)$swiftbank_depssums); ?></span></td>
 									</tr>
 									<tr>
 									<td class="text-success">Withdrawals/Transfers</td>
-									<td><span class='float-right text-success'><?php echo number_format($swiftbank_actualwithdrawal); ?></span></td>
+									<td><span class='float-right text-success'><?php echo number_format((float)$swiftbank_actualwithdrawal); ?></span></td>
 									</tr>
 									<tr>
 									<td class="text-danger">Ledger Balance</td>
-									<td><span class='float-right text-danger'><?php echo number_format($swiftbank_ledgerbalance); ?></span></td>
+									<td><span class='float-right text-danger'><?php echo number_format((float)$swiftbank_ledgerbalance); ?></span></td>
 									</tr>
 									</tbody>
 									</table>
@@ -998,75 +998,75 @@ if($_SESSION['swiftbank_genrep']!='Yes'){
                     <tbody>
 					 <tr class='text-right'>
 						<td class='text-left'>Loan</td>
-	                    <td><?php echo number_format($swiftbank_grandloan1); ?></td>
-	                    <td><?php echo number_format($swiftbank_grandloan2); ?></td>
-	                    <td><?php echo number_format($swiftbank_grandloan3); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_grandloan1); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_grandloan2); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_grandloan3); ?></td>
 					</tr>
 					<tr class='text-right'>
 						<td class='text-left'>Repayment</td>
-	                    <td><?php echo number_format($swiftbank_grandlpay1); ?></td>
-	                    <td><?php echo number_format($swiftbank_grandlpay2); ?></td>
-	                    <td><?php echo number_format($swiftbank_grandlpay3); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_grandlpay1); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_grandlpay2); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_grandlpay3); ?></td>
 					</tr>
 					<tr class='text-right'>
 						<td class='text-left'>T/Fees</td>
-	                    <td><?php echo number_format($swiftbank_grandtcharge1); ?></td>
-	                    <td><?php echo number_format($swiftbank_grandtcharge2); ?></td>
-	                    <td><?php echo number_format($swiftbank_grandtcharge3); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_grandtcharge1); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_grandtcharge2); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_grandtcharge3); ?></td>
 					</tr>
 					<tr class="text-dark text-right">
 						<td class='text-left'>Net Revenue</td>
-	                    <td><?php echo number_format($swiftbank_net1); ?></td>
-	                    <td><?php echo number_format($swiftbank_net2); ?></td>
-						<td><?php echo number_format($swiftbank_net3); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_net1); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_net2); ?></td>
+						<td><?php echo number_format((float)$swiftbank_net3); ?></td>
 					</tr>
 					<tr class="text-danger text-right">
 						<td class='text-left'>Products Cost</td>
-	                    <td><?php echo number_format($swiftbank_procost1); ?></td>
-	                    <td><?php echo number_format($swiftbank_procost2); ?></td>
-						<td><?php echo number_format($swiftbank_procost3); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_procost1); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_procost2); ?></td>
+						<td><?php echo number_format((float)$swiftbank_procost3); ?></td>
 					</tr>
 					<tr class="text-success text-right">
 						<td class='text-left'>Gross Profit</td>
-	                    <td><?php echo number_format($swiftbank_gross1); ?></td>
-	                    <td><?php echo number_format($swiftbank_gross2); ?></td>
-						<td><?php echo number_format($swiftbank_gross3); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_gross1); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_gross2); ?></td>
+						<td><?php echo number_format((float)$swiftbank_gross3); ?></td>
 					</tr>
 					<tr class="text-danger text-right">
 						<td class='text-left'>Expenses</td>
-	                    <td><?php echo number_format($swiftbank_grandexp1); ?></td>
-	                    <td><?php echo number_format($swiftbank_grandexp2); ?></td>
-						<td><?php echo number_format($swiftbank_grandexp3); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_grandexp1); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_grandexp2); ?></td>
+						<td><?php echo number_format((float)$swiftbank_grandexp3); ?></td>
 					</tr>
 					<tr class="text-success text-right">
 						<td class='text-left'>Gross Earnings</td>
-	                    <td><?php echo number_format($swiftbank_earningsbit1); ?></td>
-	                    <td><?php echo number_format($swiftbank_earningsbit2); ?></td>
-						<td><?php echo number_format($swiftbank_earningsbit3); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_earningsbit1); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_earningsbit2); ?></td>
+						<td><?php echo number_format((float)$swiftbank_earningsbit3); ?></td>
 					</tr>
 					<tr class="text-danger text-right">
 						<td class='text-left'>Deposit Interests</td>
-	                    <td><?php echo number_format($swiftbank_granddepint1); ?></td>
-	                    <td><?php echo number_format($swiftbank_granddepint2); ?></td>
-						<td><?php echo number_format($swiftbank_granddepint3); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_granddepint1); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_granddepint2); ?></td>
+						<td><?php echo number_format((float)$swiftbank_granddepint3); ?></td>
 					</tr>
 					<tr class="text-success text-right">
 						<td class='text-left'>Taxable Income</td>
-	                    <td><?php echo number_format($swiftbank_taxable1); ?></td>
-	                    <td><?php echo number_format($swiftbank_taxable2); ?></td>
-						<td><?php echo number_format($swiftbank_taxable3); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_taxable1); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_taxable2); ?></td>
+						<td><?php echo number_format((float)$swiftbank_taxable3); ?></td>
 					</tr>
 					<tr class="text-danger text-right">
 						<td class='text-left'>Income Tax</td>
-	                    <td><?php echo number_format($swiftbank_grandincomet1); ?>%<br>(<?php echo number_format($swiftbank_actualTax1); ?>)</td>
-	                    <td><?php echo number_format($swiftbank_grandincomet2); ?>%<br>(<?php echo number_format($swiftbank_actualTax2); ?>)</td>
-						<td><?php echo number_format($swiftbank_grandincomet3); ?>%<br>(<?php echo number_format($swiftbank_actualTax3); ?>)</td>
+	                    <td><?php echo number_format((float)$swiftbank_grandincomet1); ?>%<br>(<?php echo number_format((float)$swiftbank_actualTax1); ?>)</td>
+	                    <td><?php echo number_format((float)$swiftbank_grandincomet2); ?>%<br>(<?php echo number_format((float)$swiftbank_actualTax2); ?>)</td>
+						<td><?php echo number_format((float)$swiftbank_grandincomet3); ?>%<br>(<?php echo number_format((float)$swiftbank_actualTax3); ?>)</td>
 					</tr>
 					<tr class="bg-secondary text-white text-right">
 						<td class='text-left'>NET PROFIT/LOSS</td>
-	                    <td><?php echo number_format($swiftbank_annualprolos1); ?></td>
-	                    <td><?php echo number_format($swiftbank_annualprolos2); ?></td>
-						<td><?php echo number_format($swiftbank_annualprolos3); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_annualprolos1); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_annualprolos2); ?></td>
+						<td><?php echo number_format((float)$swiftbank_annualprolos3); ?></td>
 					</tr>
 					</tbody>
 					</table>
@@ -1116,111 +1116,111 @@ if($_SESSION['swiftbank_genrep']!='Yes'){
                     <tbody>
 					 <tr class='text-right'>
 						<td class='text-left'>Loan</td>
-	                    <td><?php echo number_format($swiftbank_grandloan1); ?></td>
-	                    <td><?php echo number_format($swiftbank_grandloan2); ?></td>
-	                    <td><?php echo number_format($swiftbank_grandloan3); ?></td>
-						<td><?php echo number_format($swiftbank_grandloan4); ?></td>
-	                    <td><?php echo number_format($swiftbank_grandloan5); ?></td>
-						<td><?php echo number_format($swiftbank_grandloan6); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_grandloan1); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_grandloan2); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_grandloan3); ?></td>
+						<td><?php echo number_format((float)$swiftbank_grandloan4); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_grandloan5); ?></td>
+						<td><?php echo number_format((float)$swiftbank_grandloan6); ?></td>
 					</tr>
 					<tr class='text-right'>
 						<td class='text-left'>Repayment</td>
-	                    <td><?php echo number_format($swiftbank_grandlpay1); ?></td>
-	                    <td><?php echo number_format($swiftbank_grandlpay2); ?></td>
-	                    <td><?php echo number_format($swiftbank_grandlpay3); ?></td>
-						<td><?php echo number_format($swiftbank_grandlpay4); ?></td>
-	                    <td><?php echo number_format($swiftbank_grandlpay5); ?></td>
-						<td><?php echo number_format($swiftbank_grandlpay6); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_grandlpay1); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_grandlpay2); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_grandlpay3); ?></td>
+						<td><?php echo number_format((float)$swiftbank_grandlpay4); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_grandlpay5); ?></td>
+						<td><?php echo number_format((float)$swiftbank_grandlpay6); ?></td>
 					</tr>
 					<tr class='text-right'>
 						<td class='text-left'>T/Fees</td>
-	                    <td><?php echo number_format($swiftbank_grandtcharge1); ?></td>
-	                    <td><?php echo number_format($swiftbank_grandtcharge2); ?></td>
-	                    <td><?php echo number_format($swiftbank_grandtcharge3); ?></td>
-						<td><?php echo number_format($swiftbank_grandtcharge4); ?></td>
-	                    <td><?php echo number_format($swiftbank_grandtcharge5); ?></td>
-						<td><?php echo number_format($swiftbank_grandtcharge6); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_grandtcharge1); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_grandtcharge2); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_grandtcharge3); ?></td>
+						<td><?php echo number_format((float)$swiftbank_grandtcharge4); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_grandtcharge5); ?></td>
+						<td><?php echo number_format((float)$swiftbank_grandtcharge6); ?></td>
 					</tr>
 					<tr class="text-dark text-right">
 						<td class='text-left'>Net Revenue</td>
-	                    <td><?php echo number_format($swiftbank_net1); ?></td>
-	                    <td><?php echo number_format($swiftbank_net2); ?></td>
-						<td><?php echo number_format($swiftbank_net3); ?></td>
-						<td><?php echo number_format($swiftbank_net4); ?></td>
-						<td><?php echo number_format($swiftbank_net5); ?></td>
-						<td><?php echo number_format($swiftbank_net6); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_net1); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_net2); ?></td>
+						<td><?php echo number_format((float)$swiftbank_net3); ?></td>
+						<td><?php echo number_format((float)$swiftbank_net4); ?></td>
+						<td><?php echo number_format((float)$swiftbank_net5); ?></td>
+						<td><?php echo number_format((float)$swiftbank_net6); ?></td>
 					</tr>
 					<tr class="text-danger text-right">
 						<td class='text-left'>Products Cost</td>
-	                    <td><?php echo number_format($swiftbank_procost1); ?></td>
-	                    <td><?php echo number_format($swiftbank_procost2); ?></td>
-						<td><?php echo number_format($swiftbank_procost3); ?></td>
-						<td><?php echo number_format($swiftbank_procost4); ?></td>
-						<td><?php echo number_format($swiftbank_procost5); ?></td>
-						<td><?php echo number_format($swiftbank_procost6); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_procost1); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_procost2); ?></td>
+						<td><?php echo number_format((float)$swiftbank_procost3); ?></td>
+						<td><?php echo number_format((float)$swiftbank_procost4); ?></td>
+						<td><?php echo number_format((float)$swiftbank_procost5); ?></td>
+						<td><?php echo number_format((float)$swiftbank_procost6); ?></td>
 					</tr>
 					<tr class="text-success text-right">
 						<td class='text-left'>Gross Profit</td>
-	                    <td><?php echo number_format($swiftbank_gross1); ?></td>
-	                    <td><?php echo number_format($swiftbank_gross2); ?></td>
-						<td><?php echo number_format($swiftbank_gross3); ?></td>
-						<td><?php echo number_format($swiftbank_gross4); ?></td>
-						<td><?php echo number_format($swiftbank_gross5); ?></td>
-						<td><?php echo number_format($swiftbank_gross6); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_gross1); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_gross2); ?></td>
+						<td><?php echo number_format((float)$swiftbank_gross3); ?></td>
+						<td><?php echo number_format((float)$swiftbank_gross4); ?></td>
+						<td><?php echo number_format((float)$swiftbank_gross5); ?></td>
+						<td><?php echo number_format((float)$swiftbank_gross6); ?></td>
 					</tr>
 					<tr class="text-danger text-right">
 						<td class='text-left'>Expenses</td>
-	                    <td><?php echo number_format($swiftbank_grandexp1); ?></td>
-	                    <td><?php echo number_format($swiftbank_grandexp2); ?></td>
-						<td><?php echo number_format($swiftbank_grandexp3); ?></td>
-						<td><?php echo number_format($swiftbank_grandexp4); ?></td>
-						<td><?php echo number_format($swiftbank_grandexp5); ?></td>
-						<td><?php echo number_format($swiftbank_grandexp6); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_grandexp1); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_grandexp2); ?></td>
+						<td><?php echo number_format((float)$swiftbank_grandexp3); ?></td>
+						<td><?php echo number_format((float)$swiftbank_grandexp4); ?></td>
+						<td><?php echo number_format((float)$swiftbank_grandexp5); ?></td>
+						<td><?php echo number_format((float)$swiftbank_grandexp6); ?></td>
 					</tr>
 					<tr class="text-success text-right">
 						<td class='text-left'>Gross Earnings</td>
-	                    <td><?php echo number_format($swiftbank_earningsbit1); ?></td>
-	                    <td><?php echo number_format($swiftbank_earningsbit2); ?></td>
-						<td><?php echo number_format($swiftbank_earningsbit3); ?></td>
-						<td><?php echo number_format($swiftbank_earningsbit4); ?></td>
-						<td><?php echo number_format($swiftbank_earningsbit5); ?></td>
-						<td><?php echo number_format($swiftbank_earningsbit6); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_earningsbit1); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_earningsbit2); ?></td>
+						<td><?php echo number_format((float)$swiftbank_earningsbit3); ?></td>
+						<td><?php echo number_format((float)$swiftbank_earningsbit4); ?></td>
+						<td><?php echo number_format((float)$swiftbank_earningsbit5); ?></td>
+						<td><?php echo number_format((float)$swiftbank_earningsbit6); ?></td>
 					</tr>
 					<tr class="text-danger text-right">
 						<td class='text-left'>Deposit Interests</td>
-	                    <td><?php echo number_format($swiftbank_granddepint1); ?></td>
-	                    <td><?php echo number_format($swiftbank_granddepint2); ?></td>
-						<td><?php echo number_format($swiftbank_granddepint3); ?></td>
-						<td><?php echo number_format($swiftbank_granddepint4); ?></td>
-						<td><?php echo number_format($swiftbank_granddepint5); ?></td>
-						<td><?php echo number_format($swiftbank_granddepint6); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_granddepint1); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_granddepint2); ?></td>
+						<td><?php echo number_format((float)$swiftbank_granddepint3); ?></td>
+						<td><?php echo number_format((float)$swiftbank_granddepint4); ?></td>
+						<td><?php echo number_format((float)$swiftbank_granddepint5); ?></td>
+						<td><?php echo number_format((float)$swiftbank_granddepint6); ?></td>
 					</tr>
 					<tr class="text-success text-right">
 						<td class='text-left'>Taxable Income</td>
-	                    <td><?php echo number_format($swiftbank_taxable1); ?></td>
-	                    <td><?php echo number_format($swiftbank_taxable2); ?></td>
-						<td><?php echo number_format($swiftbank_taxable3); ?></td>
-						<td><?php echo number_format($swiftbank_taxable4); ?></td>
-						<td><?php echo number_format($swiftbank_taxable5); ?></td>
-						<td><?php echo number_format($swiftbank_taxable6); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_taxable1); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_taxable2); ?></td>
+						<td><?php echo number_format((float)$swiftbank_taxable3); ?></td>
+						<td><?php echo number_format((float)$swiftbank_taxable4); ?></td>
+						<td><?php echo number_format((float)$swiftbank_taxable5); ?></td>
+						<td><?php echo number_format((float)$swiftbank_taxable6); ?></td>
 					</tr>
 					<tr class="text-danger text-right">
 						<td class='text-left'>Income Tax</td>
-	                    <td><?php echo number_format($swiftbank_grandincomet1); ?>%<br>(<?php echo number_format($swiftbank_actualTax1); ?>)</td>
-	                    <td><?php echo number_format($swiftbank_grandincomet2); ?>%<br>(<?php echo number_format($swiftbank_actualTax2); ?>)</td>
-						<td><?php echo number_format($swiftbank_grandincomet3); ?>%<br>(<?php echo number_format($swiftbank_actualTax3); ?>)</td>
-						<td><?php echo number_format($swiftbank_grandincomet4); ?>%<br>(<?php echo number_format($swiftbank_actualTax4); ?>)</td>
-						<td><?php echo number_format($swiftbank_grandincomet5); ?>%<br>(<?php echo number_format($swiftbank_actualTax5); ?>)</td>
-						<td><?php echo number_format($swiftbank_grandincomet6); ?>%<br>(<?php echo number_format($swiftbank_actualTax6); ?>)</td>
+	                    <td><?php echo number_format((float)$swiftbank_grandincomet1); ?>%<br>(<?php echo number_format((float)$swiftbank_actualTax1); ?>)</td>
+	                    <td><?php echo number_format((float)$swiftbank_grandincomet2); ?>%<br>(<?php echo number_format((float)$swiftbank_actualTax2); ?>)</td>
+						<td><?php echo number_format((float)$swiftbank_grandincomet3); ?>%<br>(<?php echo number_format((float)$swiftbank_actualTax3); ?>)</td>
+						<td><?php echo number_format((float)$swiftbank_grandincomet4); ?>%<br>(<?php echo number_format((float)$swiftbank_actualTax4); ?>)</td>
+						<td><?php echo number_format((float)$swiftbank_grandincomet5); ?>%<br>(<?php echo number_format((float)$swiftbank_actualTax5); ?>)</td>
+						<td><?php echo number_format((float)$swiftbank_grandincomet6); ?>%<br>(<?php echo number_format((float)$swiftbank_actualTax6); ?>)</td>
 					</tr>
 					<tr class="bg-secondary text-white text-right">
 						<td class='text-left'>NET PROFIT/LOSS</td>
-	                    <td><?php echo number_format($swiftbank_annualprolos1); ?></td>
-	                    <td><?php echo number_format($swiftbank_annualprolos2); ?></td>
-						<td><?php echo number_format($swiftbank_annualprolos3); ?></td>
-						<td><?php echo number_format($swiftbank_annualprolos4); ?></td>
-						<td><?php echo number_format($swiftbank_annualprolos5); ?></td>
-						<td><?php echo number_format($swiftbank_annualprolos6); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_annualprolos1); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_annualprolos2); ?></td>
+						<td><?php echo number_format((float)$swiftbank_annualprolos3); ?></td>
+						<td><?php echo number_format((float)$swiftbank_annualprolos4); ?></td>
+						<td><?php echo number_format((float)$swiftbank_annualprolos5); ?></td>
+						<td><?php echo number_format((float)$swiftbank_annualprolos6); ?></td>
 					</tr>
 					</tbody>
 					</table>
@@ -1268,183 +1268,183 @@ if($_SESSION['swiftbank_genrep']!='Yes'){
                     <tbody>
 					 <tr class='text-right'>
 						<td class='text-left'>Loan</td>
-	                    <td><?php echo number_format($swiftbank_grandloan1); ?></td>
-	                    <td><?php echo number_format($swiftbank_grandloan2); ?></td>
-	                    <td><?php echo number_format($swiftbank_grandloan3); ?></td>
-						<td><?php echo number_format($swiftbank_grandloan4); ?></td>
-	                    <td><?php echo number_format($swiftbank_grandloan5); ?></td>
-						<td><?php echo number_format($swiftbank_grandloan6); ?></td>
-						<td><?php echo number_format($swiftbank_grandloan7); ?></td>
-	                    <td><?php echo number_format($swiftbank_grandloan8); ?></td>
-	                    <td><?php echo number_format($swiftbank_grandloan9); ?></td>
-						<td><?php echo number_format($swiftbank_grandloan10); ?></td>
-	                    <td><?php echo number_format($swiftbank_grandloan11); ?></td>
-						<td><?php echo number_format($swiftbank_grandloan12); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_grandloan1); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_grandloan2); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_grandloan3); ?></td>
+						<td><?php echo number_format((float)$swiftbank_grandloan4); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_grandloan5); ?></td>
+						<td><?php echo number_format((float)$swiftbank_grandloan6); ?></td>
+						<td><?php echo number_format((float)$swiftbank_grandloan7); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_grandloan8); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_grandloan9); ?></td>
+						<td><?php echo number_format((float)$swiftbank_grandloan10); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_grandloan11); ?></td>
+						<td><?php echo number_format((float)$swiftbank_grandloan12); ?></td>
 					</tr>
 					<tr class='text-right'>
 						<td class='text-left'>Repayment</td>
-	                    <td><?php echo number_format($swiftbank_grandlpay1); ?></td>
-	                    <td><?php echo number_format($swiftbank_grandlpay2); ?></td>
-	                    <td><?php echo number_format($swiftbank_grandlpay3); ?></td>
-						<td><?php echo number_format($swiftbank_grandlpay4); ?></td>
-	                    <td><?php echo number_format($swiftbank_grandlpay5); ?></td>
-						<td><?php echo number_format($swiftbank_grandlpay6); ?></td>
-						<td><?php echo number_format($swiftbank_grandlpay7); ?></td>
-	                    <td><?php echo number_format($swiftbank_grandlpay8); ?></td>
-	                    <td><?php echo number_format($swiftbank_grandlpay9); ?></td>
-						<td><?php echo number_format($swiftbank_grandlpay10); ?></td>
-	                    <td><?php echo number_format($swiftbank_grandlpay11); ?></td>
-						<td><?php echo number_format($swiftbank_grandlpay12); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_grandlpay1); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_grandlpay2); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_grandlpay3); ?></td>
+						<td><?php echo number_format((float)$swiftbank_grandlpay4); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_grandlpay5); ?></td>
+						<td><?php echo number_format((float)$swiftbank_grandlpay6); ?></td>
+						<td><?php echo number_format((float)$swiftbank_grandlpay7); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_grandlpay8); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_grandlpay9); ?></td>
+						<td><?php echo number_format((float)$swiftbank_grandlpay10); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_grandlpay11); ?></td>
+						<td><?php echo number_format((float)$swiftbank_grandlpay12); ?></td>
 					</tr>
 					<tr class='text-right'>
 						<td class='text-left'>T/Fees</td>
-	                    <td><?php echo number_format($swiftbank_grandtcharge1); ?></td>
-	                    <td><?php echo number_format($swiftbank_grandtcharge2); ?></td>
-	                    <td><?php echo number_format($swiftbank_grandtcharge3); ?></td>
-						<td><?php echo number_format($swiftbank_grandtcharge4); ?></td>
-	                    <td><?php echo number_format($swiftbank_grandtcharge5); ?></td>
-						<td><?php echo number_format($swiftbank_grandtcharge6); ?></td>
-						<td><?php echo number_format($swiftbank_grandtcharge7); ?></td>
-	                    <td><?php echo number_format($swiftbank_grandtcharge8); ?></td>
-	                    <td><?php echo number_format($swiftbank_grandtcharge9); ?></td>
-						<td><?php echo number_format($swiftbank_grandtcharge10); ?></td>
-	                    <td><?php echo number_format($swiftbank_grandtcharge11); ?></td>
-						<td><?php echo number_format($swiftbank_grandtcharge12); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_grandtcharge1); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_grandtcharge2); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_grandtcharge3); ?></td>
+						<td><?php echo number_format((float)$swiftbank_grandtcharge4); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_grandtcharge5); ?></td>
+						<td><?php echo number_format((float)$swiftbank_grandtcharge6); ?></td>
+						<td><?php echo number_format((float)$swiftbank_grandtcharge7); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_grandtcharge8); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_grandtcharge9); ?></td>
+						<td><?php echo number_format((float)$swiftbank_grandtcharge10); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_grandtcharge11); ?></td>
+						<td><?php echo number_format((float)$swiftbank_grandtcharge12); ?></td>
 					</tr>
 					<tr class="text-dark text-right">
 						<td class='text-left'>Net Revenue</td>
-	                    <td><?php echo number_format($swiftbank_net1); ?></td>
-	                    <td><?php echo number_format($swiftbank_net2); ?></td>
-						<td><?php echo number_format($swiftbank_net3); ?></td>
-						<td><?php echo number_format($swiftbank_net4); ?></td>
-						<td><?php echo number_format($swiftbank_net5); ?></td>
-						<td><?php echo number_format($swiftbank_net6); ?></td>
-						<td><?php echo number_format($swiftbank_net7); ?></td>
-	                    <td><?php echo number_format($swiftbank_net8); ?></td>
-						<td><?php echo number_format($swiftbank_net9); ?></td>
-						<td><?php echo number_format($swiftbank_net10); ?></td>
-						<td><?php echo number_format($swiftbank_net11); ?></td>
-						<td><?php echo number_format($swiftbank_net12); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_net1); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_net2); ?></td>
+						<td><?php echo number_format((float)$swiftbank_net3); ?></td>
+						<td><?php echo number_format((float)$swiftbank_net4); ?></td>
+						<td><?php echo number_format((float)$swiftbank_net5); ?></td>
+						<td><?php echo number_format((float)$swiftbank_net6); ?></td>
+						<td><?php echo number_format((float)$swiftbank_net7); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_net8); ?></td>
+						<td><?php echo number_format((float)$swiftbank_net9); ?></td>
+						<td><?php echo number_format((float)$swiftbank_net10); ?></td>
+						<td><?php echo number_format((float)$swiftbank_net11); ?></td>
+						<td><?php echo number_format((float)$swiftbank_net12); ?></td>
 					</tr>
 					<tr class="text-danger text-right">
 						<td class='text-left'>Products Cost</td>
-	                    <td><?php echo number_format($swiftbank_procost1); ?></td>
-	                    <td><?php echo number_format($swiftbank_procost2); ?></td>
-						<td><?php echo number_format($swiftbank_procost3); ?></td>
-						<td><?php echo number_format($swiftbank_procost4); ?></td>
-						<td><?php echo number_format($swiftbank_procost5); ?></td>
-						<td><?php echo number_format($swiftbank_procost6); ?></td>
-						<td><?php echo number_format($swiftbank_procost7); ?></td>
-	                    <td><?php echo number_format($swiftbank_procost8); ?></td>
-						<td><?php echo number_format($swiftbank_procost9); ?></td>
-						<td><?php echo number_format($swiftbank_procost10); ?></td>
-						<td><?php echo number_format($swiftbank_procost11); ?></td>
-						<td><?php echo number_format($swiftbank_procost12); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_procost1); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_procost2); ?></td>
+						<td><?php echo number_format((float)$swiftbank_procost3); ?></td>
+						<td><?php echo number_format((float)$swiftbank_procost4); ?></td>
+						<td><?php echo number_format((float)$swiftbank_procost5); ?></td>
+						<td><?php echo number_format((float)$swiftbank_procost6); ?></td>
+						<td><?php echo number_format((float)$swiftbank_procost7); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_procost8); ?></td>
+						<td><?php echo number_format((float)$swiftbank_procost9); ?></td>
+						<td><?php echo number_format((float)$swiftbank_procost10); ?></td>
+						<td><?php echo number_format((float)$swiftbank_procost11); ?></td>
+						<td><?php echo number_format((float)$swiftbank_procost12); ?></td>
 					</tr>
 					<tr class="text-success text-right">
 						<td class='text-left'>Gross Profit</td>
-	                    <td><?php echo number_format($swiftbank_gross1); ?></td>
-	                    <td><?php echo number_format($swiftbank_gross2); ?></td>
-						<td><?php echo number_format($swiftbank_gross3); ?></td>
-						<td><?php echo number_format($swiftbank_gross4); ?></td>
-						<td><?php echo number_format($swiftbank_gross5); ?></td>
-						<td><?php echo number_format($swiftbank_gross6); ?></td>
-						<td><?php echo number_format($swiftbank_gross7); ?></td>
-	                    <td><?php echo number_format($swiftbank_gross8); ?></td>
-						<td><?php echo number_format($swiftbank_gross9); ?></td>
-						<td><?php echo number_format($swiftbank_gross10); ?></td>
-						<td><?php echo number_format($swiftbank_gross11); ?></td>
-						<td><?php echo number_format($swiftbank_gross12); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_gross1); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_gross2); ?></td>
+						<td><?php echo number_format((float)$swiftbank_gross3); ?></td>
+						<td><?php echo number_format((float)$swiftbank_gross4); ?></td>
+						<td><?php echo number_format((float)$swiftbank_gross5); ?></td>
+						<td><?php echo number_format((float)$swiftbank_gross6); ?></td>
+						<td><?php echo number_format((float)$swiftbank_gross7); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_gross8); ?></td>
+						<td><?php echo number_format((float)$swiftbank_gross9); ?></td>
+						<td><?php echo number_format((float)$swiftbank_gross10); ?></td>
+						<td><?php echo number_format((float)$swiftbank_gross11); ?></td>
+						<td><?php echo number_format((float)$swiftbank_gross12); ?></td>
 					</tr>
 					<tr class="text-danger text-right">
 						<td class='text-left'>Expenses</td>
-	                    <td><?php echo number_format($swiftbank_grandexp1); ?></td>
-	                    <td><?php echo number_format($swiftbank_grandexp2); ?></td>
-						<td><?php echo number_format($swiftbank_grandexp3); ?></td>
-						<td><?php echo number_format($swiftbank_grandexp4); ?></td>
-						<td><?php echo number_format($swiftbank_grandexp5); ?></td>
-						<td><?php echo number_format($swiftbank_grandexp6); ?></td>
-						<td><?php echo number_format($swiftbank_grandexp7); ?></td>
-	                    <td><?php echo number_format($swiftbank_grandexp8); ?></td>
-						<td><?php echo number_format($swiftbank_grandexp9); ?></td>
-						<td><?php echo number_format($swiftbank_grandexp10); ?></td>
-						<td><?php echo number_format($swiftbank_grandexp11); ?></td>
-						<td><?php echo number_format($swiftbank_grandexp12); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_grandexp1); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_grandexp2); ?></td>
+						<td><?php echo number_format((float)$swiftbank_grandexp3); ?></td>
+						<td><?php echo number_format((float)$swiftbank_grandexp4); ?></td>
+						<td><?php echo number_format((float)$swiftbank_grandexp5); ?></td>
+						<td><?php echo number_format((float)$swiftbank_grandexp6); ?></td>
+						<td><?php echo number_format((float)$swiftbank_grandexp7); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_grandexp8); ?></td>
+						<td><?php echo number_format((float)$swiftbank_grandexp9); ?></td>
+						<td><?php echo number_format((float)$swiftbank_grandexp10); ?></td>
+						<td><?php echo number_format((float)$swiftbank_grandexp11); ?></td>
+						<td><?php echo number_format((float)$swiftbank_grandexp12); ?></td>
 					</tr>
 					<tr class="text-success text-right">
 						<td class='text-left'>Gross Earnings</td>
-	                    <td><?php echo number_format($swiftbank_earningsbit1); ?></td>
-	                    <td><?php echo number_format($swiftbank_earningsbit2); ?></td>
-						<td><?php echo number_format($swiftbank_earningsbit3); ?></td>
-						<td><?php echo number_format($swiftbank_earningsbit4); ?></td>
-						<td><?php echo number_format($swiftbank_earningsbit5); ?></td>
-						<td><?php echo number_format($swiftbank_earningsbit6); ?></td>
-						<td><?php echo number_format($swiftbank_earningsbit7); ?></td>
-	                    <td><?php echo number_format($swiftbank_earningsbit8); ?></td>
-						<td><?php echo number_format($swiftbank_earningsbit9); ?></td>
-						<td><?php echo number_format($swiftbank_earningsbit10); ?></td>
-						<td><?php echo number_format($swiftbank_earningsbit11); ?></td>
-						<td><?php echo number_format($swiftbank_earningsbit12); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_earningsbit1); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_earningsbit2); ?></td>
+						<td><?php echo number_format((float)$swiftbank_earningsbit3); ?></td>
+						<td><?php echo number_format((float)$swiftbank_earningsbit4); ?></td>
+						<td><?php echo number_format((float)$swiftbank_earningsbit5); ?></td>
+						<td><?php echo number_format((float)$swiftbank_earningsbit6); ?></td>
+						<td><?php echo number_format((float)$swiftbank_earningsbit7); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_earningsbit8); ?></td>
+						<td><?php echo number_format((float)$swiftbank_earningsbit9); ?></td>
+						<td><?php echo number_format((float)$swiftbank_earningsbit10); ?></td>
+						<td><?php echo number_format((float)$swiftbank_earningsbit11); ?></td>
+						<td><?php echo number_format((float)$swiftbank_earningsbit12); ?></td>
 					</tr>
 					<tr class="text-danger text-right">
 						<td class='text-left'>Deposit Interests</td>
-	                    <td><?php echo number_format($swiftbank_granddepint1); ?></td>
-	                    <td><?php echo number_format($swiftbank_granddepint2); ?></td>
-						<td><?php echo number_format($swiftbank_granddepint3); ?></td>
-						<td><?php echo number_format($swiftbank_granddepint4); ?></td>
-						<td><?php echo number_format($swiftbank_granddepint5); ?></td>
-						<td><?php echo number_format($swiftbank_granddepint6); ?></td>
-						<td><?php echo number_format($swiftbank_granddepint7); ?></td>
-	                    <td><?php echo number_format($swiftbank_granddepint8); ?></td>
-						<td><?php echo number_format($swiftbank_granddepint9); ?></td>
-						<td><?php echo number_format($swiftbank_granddepint10); ?></td>
-						<td><?php echo number_format($swiftbank_granddepint11); ?></td>
-						<td><?php echo number_format($swiftbank_granddepint12); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_granddepint1); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_granddepint2); ?></td>
+						<td><?php echo number_format((float)$swiftbank_granddepint3); ?></td>
+						<td><?php echo number_format((float)$swiftbank_granddepint4); ?></td>
+						<td><?php echo number_format((float)$swiftbank_granddepint5); ?></td>
+						<td><?php echo number_format((float)$swiftbank_granddepint6); ?></td>
+						<td><?php echo number_format((float)$swiftbank_granddepint7); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_granddepint8); ?></td>
+						<td><?php echo number_format((float)$swiftbank_granddepint9); ?></td>
+						<td><?php echo number_format((float)$swiftbank_granddepint10); ?></td>
+						<td><?php echo number_format((float)$swiftbank_granddepint11); ?></td>
+						<td><?php echo number_format((float)$swiftbank_granddepint12); ?></td>
 					</tr>
 					<tr class="text-success text-right">
 						<td class='text-left'>Taxable Income</td>
-	                    <td><?php echo number_format($swiftbank_taxable1); ?></td>
-	                    <td><?php echo number_format($swiftbank_taxable2); ?></td>
-						<td><?php echo number_format($swiftbank_taxable3); ?></td>
-						<td><?php echo number_format($swiftbank_taxable4); ?></td>
-						<td><?php echo number_format($swiftbank_taxable5); ?></td>
-						<td><?php echo number_format($swiftbank_taxable6); ?></td>
-						<td><?php echo number_format($swiftbank_taxable7); ?></td>
-	                    <td><?php echo number_format($swiftbank_taxable8); ?></td>
-						<td><?php echo number_format($swiftbank_taxable9); ?></td>
-						<td><?php echo number_format($swiftbank_taxable10); ?></td>
-						<td><?php echo number_format($swiftbank_taxable11); ?></td>
-						<td><?php echo number_format($swiftbank_taxable12); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_taxable1); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_taxable2); ?></td>
+						<td><?php echo number_format((float)$swiftbank_taxable3); ?></td>
+						<td><?php echo number_format((float)$swiftbank_taxable4); ?></td>
+						<td><?php echo number_format((float)$swiftbank_taxable5); ?></td>
+						<td><?php echo number_format((float)$swiftbank_taxable6); ?></td>
+						<td><?php echo number_format((float)$swiftbank_taxable7); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_taxable8); ?></td>
+						<td><?php echo number_format((float)$swiftbank_taxable9); ?></td>
+						<td><?php echo number_format((float)$swiftbank_taxable10); ?></td>
+						<td><?php echo number_format((float)$swiftbank_taxable11); ?></td>
+						<td><?php echo number_format((float)$swiftbank_taxable12); ?></td>
 					</tr>
 					<tr class="text-danger text-right">
 						<td class='text-left'>Income Tax</td>
-	                    <td><?php echo number_format($swiftbank_grandincomet1); ?>%<br>(<?php echo number_format($swiftbank_actualTax1); ?>)</td>
-	                    <td><?php echo number_format($swiftbank_grandincomet2); ?>%<br>(<?php echo number_format($swiftbank_actualTax2); ?>)</td>
-						<td><?php echo number_format($swiftbank_grandincomet3); ?>%<br>(<?php echo number_format($swiftbank_actualTax3); ?>)</td>
-						<td><?php echo number_format($swiftbank_grandincomet4); ?>%<br>(<?php echo number_format($swiftbank_actualTax4); ?>)</td>
-						<td><?php echo number_format($swiftbank_grandincomet5); ?>%<br>(<?php echo number_format($swiftbank_actualTax5); ?>)</td>
-						<td><?php echo number_format($swiftbank_grandincomet6); ?>%<br>(<?php echo number_format($swiftbank_actualTax6); ?>)</td>
-						<td><?php echo number_format($swiftbank_grandincomet7); ?>%<br>(<?php echo number_format($swiftbank_actualTax7); ?>)</td>
-	                    <td><?php echo number_format($swiftbank_grandincomet8); ?>%<br>(<?php echo number_format($swiftbank_actualTax8); ?>)</td>
-						<td><?php echo number_format($swiftbank_grandincomet9); ?>%<br>(<?php echo number_format($swiftbank_actualTax9); ?>)</td>
-						<td><?php echo number_format($swiftbank_grandincomet10); ?>%<br>(<?php echo number_format($swiftbank_actualTax10); ?>)</td>
-						<td><?php echo number_format($swiftbank_grandincomet11); ?>%<br>(<?php echo number_format($swiftbank_actualTax11); ?>)</td>
-						<td><?php echo number_format($swiftbank_grandincomet12); ?>%<br>(<?php echo number_format($swiftbank_actualTax12); ?>)</td>
+	                    <td><?php echo number_format((float)$swiftbank_grandincomet1); ?>%<br>(<?php echo number_format((float)$swiftbank_actualTax1); ?>)</td>
+	                    <td><?php echo number_format((float)$swiftbank_grandincomet2); ?>%<br>(<?php echo number_format((float)$swiftbank_actualTax2); ?>)</td>
+						<td><?php echo number_format((float)$swiftbank_grandincomet3); ?>%<br>(<?php echo number_format((float)$swiftbank_actualTax3); ?>)</td>
+						<td><?php echo number_format((float)$swiftbank_grandincomet4); ?>%<br>(<?php echo number_format((float)$swiftbank_actualTax4); ?>)</td>
+						<td><?php echo number_format((float)$swiftbank_grandincomet5); ?>%<br>(<?php echo number_format((float)$swiftbank_actualTax5); ?>)</td>
+						<td><?php echo number_format((float)$swiftbank_grandincomet6); ?>%<br>(<?php echo number_format((float)$swiftbank_actualTax6); ?>)</td>
+						<td><?php echo number_format((float)$swiftbank_grandincomet7); ?>%<br>(<?php echo number_format((float)$swiftbank_actualTax7); ?>)</td>
+	                    <td><?php echo number_format((float)$swiftbank_grandincomet8); ?>%<br>(<?php echo number_format((float)$swiftbank_actualTax8); ?>)</td>
+						<td><?php echo number_format((float)$swiftbank_grandincomet9); ?>%<br>(<?php echo number_format((float)$swiftbank_actualTax9); ?>)</td>
+						<td><?php echo number_format((float)$swiftbank_grandincomet10); ?>%<br>(<?php echo number_format((float)$swiftbank_actualTax10); ?>)</td>
+						<td><?php echo number_format((float)$swiftbank_grandincomet11); ?>%<br>(<?php echo number_format((float)$swiftbank_actualTax11); ?>)</td>
+						<td><?php echo number_format((float)$swiftbank_grandincomet12); ?>%<br>(<?php echo number_format((float)$swiftbank_actualTax12); ?>)</td>
 					</tr>
 					<tr class="bg-secondary text-white text-right">
 						<td class='text-left'>NET PROFIT/LOSS</td>
-	                    <td><?php echo number_format($swiftbank_annualprolos1); ?></td>
-	                    <td><?php echo number_format($swiftbank_annualprolos2); ?></td>
-						<td><?php echo number_format($swiftbank_annualprolos3); ?></td>
-						<td><?php echo number_format($swiftbank_annualprolos4); ?></td>
-						<td><?php echo number_format($swiftbank_annualprolos5); ?></td>
-						<td><?php echo number_format($swiftbank_annualprolos6); ?></td>
-						<td><?php echo number_format($swiftbank_annualprolos7); ?></td>
-	                    <td><?php echo number_format($swiftbank_annualprolos8); ?></td>
-						<td><?php echo number_format($swiftbank_annualprolos9); ?></td>
-						<td><?php echo number_format($swiftbank_annualprolos10); ?></td>
-						<td><?php echo number_format($swiftbank_annualprolos11); ?></td>
-						<td><?php echo number_format($swiftbank_annualprolos12); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_annualprolos1); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_annualprolos2); ?></td>
+						<td><?php echo number_format((float)$swiftbank_annualprolos3); ?></td>
+						<td><?php echo number_format((float)$swiftbank_annualprolos4); ?></td>
+						<td><?php echo number_format((float)$swiftbank_annualprolos5); ?></td>
+						<td><?php echo number_format((float)$swiftbank_annualprolos6); ?></td>
+						<td><?php echo number_format((float)$swiftbank_annualprolos7); ?></td>
+	                    <td><?php echo number_format((float)$swiftbank_annualprolos8); ?></td>
+						<td><?php echo number_format((float)$swiftbank_annualprolos9); ?></td>
+						<td><?php echo number_format((float)$swiftbank_annualprolos10); ?></td>
+						<td><?php echo number_format((float)$swiftbank_annualprolos11); ?></td>
+						<td><?php echo number_format((float)$swiftbank_annualprolos12); ?></td>
 					</tr>
 					</tbody>
 					</table>
@@ -1470,11 +1470,11 @@ if($_SESSION['swiftbank_genrep']!='Yes'){
                     <tfoot class="card-header bg-light card-block align-items-center justify-content-between">
                       <tr>
                         <th class="text-success">Net Revenue</th>
-                        <th><span class="float-right text-success"><?php echo number_format($swiftbank_netrevenue); ?></span></th>
+                        <th><span class="float-right text-success"><?php echo number_format((float)$swiftbank_netrevenue); ?></span></th>
                       </tr>
 					  <tr>
                         <th class="text-danger">Less Cost of Products</th>
-                        <th><span class="float-right text-danger"><?php echo number_format($swiftbank_principalloan); ?></span></th>
+                        <th><span class="float-right text-danger"><?php echo number_format((float)$swiftbank_principalloan); ?></span></th>
                       </tr>
 					  <tr>
                         <th class="text-success">Gross Profit</th>
@@ -1485,15 +1485,15 @@ if($_SESSION['swiftbank_genrep']!='Yes'){
                     <tbody>
 						<tr>
 						<td>Loan Products</td>
-						<td><span class='float-right'><?php echo number_format($swiftbank_principalloan); ?></span></td>
+						<td><span class='float-right'><?php echo number_format((float)$swiftbank_principalloan); ?></span></td>
 						 </tr>
 						 <tr>
 						<td>Repayments</td>
-						<td><span class='float-right'><?php echo number_format($swiftbank_repaytotal); ?></span></td>
+						<td><span class='float-right'><?php echo number_format((float)$swiftbank_repaytotal); ?></span></td>
 						 </tr>
 						 <tr>
 						<td>Transaction Fees</td>
-						<td><span class='float-right'><?php echo number_format($swiftbank_chargetotal); ?></span></td>
+						<td><span class='float-right'><?php echo number_format((float)$swiftbank_chargetotal); ?></span></td>
 						 </tr>
 					 </tbody>
                   </table>
@@ -1512,7 +1512,7 @@ if($_SESSION['swiftbank_genrep']!='Yes'){
                       <tr>
                         <th>Less Total Expenses</th>
                         <th></th>
-                        <th><span class="float-right text-danger"><?php echo number_format($swiftbank_totalexp); ?></span></th>
+                        <th><span class="float-right text-danger"><?php echo number_format((float)$swiftbank_totalexp); ?></span></th>
                       </tr>
                     </tfoot>
                     <tbody>
@@ -1529,7 +1529,7 @@ if($_SESSION['swiftbank_genrep']!='Yes'){
 						 echo "<tr>";
 							echo "<td>".$swiftbank_expcategory."</td>";
 							echo "<td>".$swiftbank_expdescription."</td>";
-							echo "<td><span class='float-right'>".number_format($swiftbank_expamt)."</span></td>";
+							echo "<td><span class='float-right'>".number_format((float)$swiftbank_expamt)."</span></td>";
 						  echo "</tr>";
 						}
 					?>
@@ -1573,15 +1573,15 @@ if($_SESSION['swiftbank_genrep']!='Yes'){
 				 
 						<tr>
 						<td class="text-danger">Less Deposit Interest</td>
-						<td><span class='float-right text-danger'><?php echo number_format($swiftbank_interesttotal); ?></span></td>
+						<td><span class='float-right text-danger'><?php echo number_format((float)$swiftbank_interesttotal); ?></span></td>
 						</tr>
 						<tr>
 						<td class="text-success">Taxable Income</td>
-						<td><span class='float-right text-success'><?php echo number_format($swiftbank_taxableIncome); ?></span></td>
+						<td><span class='float-right text-success'><?php echo number_format((float)$swiftbank_taxableIncome); ?></span></td>
 						</tr>
 						<tr>
 						<td class="text-danger">Less Income Taxes (<?php echo $swiftbank_inctaxtotal; ?>%)</td>
-						<td><span class='float-right text-danger'><?php echo number_format($swiftbank_actualTax); ?></span></td>
+						<td><span class='float-right text-danger'><?php echo number_format((float)$swiftbank_actualTax); ?></span></td>
 						</tr>
 					 </tbody>
                   </table>
@@ -1592,7 +1592,7 @@ if($_SESSION['swiftbank_genrep']!='Yes'){
                         <th>NET PROFIT/LOSS</th>
                         <th>-</th>
                         <th>-</th>
-                        <th><span class="float-right"><?php echo number_format($swiftbank_netProfit); ?></span></th>
+                        <th><span class="float-right"><?php echo number_format((float)$swiftbank_netProfit); ?></span></th>
                       </tr>
                     </tfoot>
 					</table>
@@ -1737,15 +1737,15 @@ if($_SESSION['swiftbank_genrep']!='Yes'){
 								<tbody>
 								<tr>
 								<td class="text-danger">Deposits/Interests</td>
-								<td><span class='float-right text-danger'><?php echo number_format($swiftbank_depssums1); ?></span></td>
+								<td><span class='float-right text-danger'><?php echo number_format((float)$swiftbank_depssums1); ?></span></td>
 								</tr>
 								<tr>
 								<td class="text-success">Withdrawals/Transfers</td>
-								<td><span class='float-right text-success'><?php echo number_format($swiftbank_actualwithdrawal1); ?></span></td>
+								<td><span class='float-right text-success'><?php echo number_format((float)$swiftbank_actualwithdrawal1); ?></span></td>
 								</tr>
 								<tr>
 								<td class="text-danger">Ledger Balance</td>
-								<td><span class='float-right text-danger'><?php echo number_format($swiftbank_ledgerbalance1); ?></span></td>
+								<td><span class='float-right text-danger'><?php echo number_format((float)$swiftbank_ledgerbalance1); ?></span></td>
 								</tr>
 								</tbody>
 								</table>

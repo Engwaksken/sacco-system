@@ -45,7 +45,7 @@ if(isset($_POST['swiftbank_ps'])){
 		$swiftbank_basic = $swiftbank_retpay['bsal'];
 		$swiftbank_staffcom = $swiftbank_retpay['commissioned'];
 		$swiftbank_staffded = $swiftbank_retpay['deducted'];
-		$swiftbank_actsal = $swiftbank_basic+$swiftbank_staffcom-$swiftbank_staffded;
+		$swiftbank_actsal = (float)$swiftbank_basic+(float)$swiftbank_staffcom-(float)$swiftbank_staffded;
 		 
 		?>
           <div class="row">
@@ -61,8 +61,8 @@ if(isset($_POST['swiftbank_ps'])){
                       <div class="card bg-gradient-light text-dark">
                         <div class="card-body">
 						
-							<!--<div class="text-light-50 small"><h1><?php echo $swiftbank_syscurrency; ?><?php echo number_format($swiftbank_staffcom, 2, '.', ','); ?></h1></div>-->
-                       <div class="text-light-50 small"><h1><?php echo $swiftbank_syscurrency; ?><?php echo number_format($swiftbank_staffcom); ?></h1></div>
+							<!--<div class="text-light-50 small"><h1><?php echo $swiftbank_syscurrency; ?><?php echo number_format((float)$swiftbank_staffcom, 2, '.', ','); ?></h1></div>-->
+                       <div class="text-light-50 small"><h1><?php echo $swiftbank_syscurrency; ?><?php echo number_format((float)$swiftbank_staffcom); ?></h1></div>
                           ___________________________<br>
 						  Commission :
                         </div>
@@ -72,8 +72,8 @@ if(isset($_POST['swiftbank_ps'])){
 					<div class="col-lg-6 mb-4">
                       <div class="card bg-gradient-light text-success-50">
                         <div class="card-body">
-                          <div class="text-success small"><h1><?php echo $swiftbank_syscurrency; ?><?php echo number_format($swiftbank_actsal); ?></h1></div>
-                          <!-- <div class="text-success small"><h1><?php echo $swiftbank_syscurrency; ?><?php echo number_format($swiftbank_actsal, 2, '.', ','); ?></h1></div>-->
+                          <div class="text-success small"><h1><?php echo $swiftbank_syscurrency; ?><?php echo number_format((float)$swiftbank_actsal); ?></h1></div>
+                          <!-- <div class="text-success small"><h1><?php echo $swiftbank_syscurrency; ?><?php echo number_format((float)$swiftbank_actsal, 2, '.', ','); ?></h1></div>-->
                         
                         ___________________________<br>
 						Salary for : <?php echo $swiftbank_payeeDate; ?>
@@ -83,8 +83,8 @@ if(isset($_POST['swiftbank_ps'])){
                     <div class="col-lg-6 mb-4">
                       <div class="card bg-transparent text-dark">
                         <div class="card-body">
-                          <div class="text-dark-50 small"><h6><?php echo $swiftbank_syscurrency; ?><?php echo number_format($swiftbank_staffded); ?></h6></div>
-                         <!-- <div class="text-dark-50 small"><h6><?php echo $swiftbank_syscurrency; ?><?php echo number_format($swiftbank_staffded, 2, '.', ','); ?></h6></div>-->
+                          <div class="text-dark-50 small"><h6><?php echo $swiftbank_syscurrency; ?><?php echo number_format((float)$swiftbank_staffded); ?></h6></div>
+                         <!-- <div class="text-dark-50 small"><h6><?php echo $swiftbank_syscurrency; ?><?php echo number_format((float)$swiftbank_staffded, 2, '.', ','); ?></h6></div>-->
 							___________________________<br>
 							Deductions : 
 						</div>
@@ -94,8 +94,8 @@ if(isset($_POST['swiftbank_ps'])){
 					<div class="col-lg-6 mb-4">
                       <div class="card bg-transparent text-gray-0">
                         <div class="card-body">
-                          <!--<div class="text-light-50 small"><h2><?php echo $swiftbank_syscurrency; ?><?php echo number_format($swiftbank_accruedreturn, 2, '.', ','); ?></h2></div>-->
-                            <div class="text-light-50 small"><h2><?php echo $swiftbank_syscurrency; ?><?php echo number_format($swiftbank_accruedreturn, 2, '.', ','); ?></h2></div>
+                          <!--<div class="text-light-50 small"><h2><?php echo $swiftbank_syscurrency; ?><?php echo number_format((float)$swiftbank_accruedreturn, 2, '.', ','); ?></h2></div>-->
+                            <div class="text-light-50 small"><h2><?php echo $swiftbank_syscurrency; ?><?php echo number_format((float)$swiftbank_accruedreturn, 2, '.', ','); ?></h2></div>
 						<?php echo $swiftbank_staffpay; ?>: PS/283736635421 
 						</div>
                       </div>
@@ -127,7 +127,7 @@ if(isset($_POST['swiftbank_ps'])){
 		$swiftbank_basic = $swiftbank_retpay['bsal'];
 		$swiftbank_staffcom = $swiftbank_retpay['commissioned'];
 		$swiftbank_staffded = $swiftbank_retpay['deducted'];
-		$swiftbank_actsal = $swiftbank_basic+$swiftbank_staffcom-$swiftbank_staffded;
+		$swiftbank_actsal = (float)$swiftbank_basic+(float)$swiftbank_staffcom-(float)$swiftbank_staffded;
 		?>
           <div class="row">
             <!-- Payslip availability -->
@@ -153,8 +153,8 @@ if(isset($_POST['swiftbank_ps'])){
 					<div class="col-lg-6 mb-4">
                       <div class="card bg-gradient-light text-success-50">
                         <div class="card-body">
-                        <!--  <div class="text-success small"><h1><?php echo $swiftbank_syscurrency; ?><?php echo number_format($swiftbank_actsal, 2, '.', ','); ?></h1></div>-->
-                            <div class="text-success small"><h1><?php echo $swiftbank_syscurrency; ?><?php echo number_format($swiftbank_actsal); ?></h1></div>
+                        <!--  <div class="text-success small"><h1><?php echo $swiftbank_syscurrency; ?><?php echo number_format((float)$swiftbank_actsal, 2, '.', ','); ?></h1></div>-->
+                            <div class="text-success small"><h1><?php echo $swiftbank_syscurrency; ?><?php echo number_format((float)$swiftbank_actsal); ?></h1></div>
                         ___________________________<br>
 						Salary for : <?php echo $swiftbank_payeeDate; ?>
 						</div>
@@ -163,8 +163,8 @@ if(isset($_POST['swiftbank_ps'])){
                     <div class="col-lg-6 mb-4">
                       <div class="card bg-transparent text-dark">
                         <div class="card-body">
-                         <!-- <div class="text-dark-50 small"><h6><?php echo $swiftbank_syscurrency; ?><?php echo number_format($swiftbank_staffded, 2, '.', ','); ?></h6></div>-->
-                          <div class="text-dark-50 small"><h6><?php echo $swiftbank_syscurrency; ?><?php echo number_format($swiftbank_staffded); ?></h6></div>
+                         <!-- <div class="text-dark-50 small"><h6><?php echo $swiftbank_syscurrency; ?><?php echo number_format((float)$swiftbank_staffded, 2, '.', ','); ?></h6></div>-->
+                          <div class="text-dark-50 small"><h6><?php echo $swiftbank_syscurrency; ?><?php echo number_format((float)$swiftbank_staffded); ?></h6></div>
 						
 							___________________________<br>
 							Deductions : 
@@ -175,8 +175,8 @@ if(isset($_POST['swiftbank_ps'])){
 					<div class="col-lg-6 mb-4">
                       <div class="card bg-transparent text-gray-0">
                         <div class="card-body">
-                          <!--<div class="text-light-50 small"><h2><?php echo $swiftbank_syscurrency; ?><?php echo number_format($swiftbank_accruedreturn, 2, '.', ','); ?></h2></div>-->
-                           <div class="text-light-50 small"><h2><?php echo $swiftbank_syscurrency; ?><?php echo number_format($swiftbank_accruedreturn); ?></h2></div>
+                          <!--<div class="text-light-50 small"><h2><?php echo $swiftbank_syscurrency; ?><?php echo number_format((float)$swiftbank_accruedreturn, 2, '.', ','); ?></h2></div>-->
+                           <div class="text-light-50 small"><h2><?php echo $swiftbank_syscurrency; ?><?php echo number_format((float)$swiftbank_accruedreturn); ?></h2></div>
 						REF: PS/283736635421 
 						</div>
                       </div>

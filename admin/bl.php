@@ -93,9 +93,9 @@ if($swiftbank_msg){
 						$swiftbank_amountPaid = htmlspecialchars($swiftbank_row['amountPaid'], ENT_QUOTES, 'UTF-8');
 						$swiftbank_fine = htmlspecialchars($swiftbank_row['fine'], ENT_QUOTES, 'UTF-8');
 						$swiftbank_accofficer = htmlspecialchars($swiftbank_row['accofficer'], ENT_QUOTES, 'UTF-8');
-						$swiftbank_totalInterest = $swiftbank_row['totalPay']-$swiftbank_row['loanRequest'];
+						$swiftbank_totalInterest = (float)$swiftbank_row['totalPay']-(float)$swiftbank_row['loanRequest'];
 						$swiftbank_fine0 = (int)$swiftbank_row['monthlyPay']-(int)$swiftbank_row['paymentRequest'];
-						$swiftbank_fine2 = $swiftbank_row['loanInterest']/100;
+						$swiftbank_fine2 = (float)$swiftbank_row['loanInterest']/100;
 						$swiftbank_fine3 = 12;
 						$swiftbank_balance = (int)$swiftbank_row['totalPay']+(int)$swiftbank_row['fine']-(int)$swiftbank_row['amountPaid'];
 						$swiftbank_penalty = number_format((float)$swiftbank_fine0 * $swiftbank_fine2 /$swiftbank_fine3, 2, '.', '');

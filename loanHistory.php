@@ -113,12 +113,12 @@ if(isset($_GET['reference'])){//validating payment...
                     <td><span class='text-success'><?php echo $ret['status']; ?></span><span class='text-danger'><?php echo $ret['declined']; ?></span></td>
                     <td><?php echo $ret['posting_date']; ?></td>
                     //removed ,2,'.',','
-                    <td><?php echo number_format($ret['loanRequest']); ?></td>
-                    <td><?php echo number_format($ret['totalPay']); ?></td>
-                    <td><?php echo number_format($ret['monthlyPay']); ?> (<?php echo $ret['loanMonth']; ?> mts)</td>
-					<td><?php echo number_format($amt_ret); ?></td>
+                    <td><?php echo number_format((float)$ret['loanRequest']); ?></td>
+                    <td><?php echo number_format((float)$ret['totalPay']); ?></td>
+                    <td><?php echo number_format((float)$ret['monthlyPay']); ?> (<?php echo $ret['loanMonth']; ?> mts)</td>
+					<td><?php echo number_format((float)$amt_ret); ?></td>
 					<td><?php echo $ret['fine']; ?></td>
-					<td><?php echo number_format($amt_bal); ?></td>
+					<td><?php echo number_format((float)$amt_bal); ?></td>
                     <td>
 					<div class='dropdown no-arrow'>
                     <button <?php echo $swift_answer; ?> class='dropdown-toggle btn btn-info btn-sm' href='#' role='button' id='dropdownMenuLink' data-toggle='dropdown'

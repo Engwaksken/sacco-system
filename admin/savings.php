@@ -80,14 +80,14 @@ if($swiftbank_msg){
 						if($swiftbank_depositRequest<='0'){
 							$swiftbank_depositRequest = '';
 						}else{
-						//	$swiftbank_depositRequest = number_format($swiftbank_depositRequest, 2, '.', ',');
-							$swiftbank_depositRequest = number_format($swiftbank_depositRequest);
+						//	$swiftbank_depositRequest = number_format((float)$swiftbank_depositRequest, 2, '.', ',');
+							$swiftbank_depositRequest = number_format((float)$swiftbank_depositRequest);
 						}
 						if($swiftbank_withdrawalRequest<='0'){
 							$swiftbank_withdrawalRequest = '';
 						}else{
-						//	$swiftbank_withdrawalRequest = number_format($swiftbank_withdrawalRequest, 2, '.', ',');
-							$swiftbank_withdrawalRequest = number_format($swiftbank_withdrawalRequest);
+						//	$swiftbank_withdrawalRequest = number_format((float)$swiftbank_withdrawalRequest, 2, '.', ',');
+							$swiftbank_withdrawalRequest = number_format((float)$swiftbank_withdrawalRequest);
 						}
 						if($swiftbank_savingstype<='1'){
 							$swiftbank_savingstype = 'Primary Account';

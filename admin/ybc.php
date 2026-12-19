@@ -39,7 +39,7 @@ var myBarChart = new Chart(ctx, {
       backgroundColor: "#4e73df",
       hoverBackgroundColor: "#2e59d9",
       borderColor: "#4e73df",
-      data: [<?php echo number_format($swiftbank_grandlpay1, 2, '.', ','); ?>, <?php echo number_format($swiftbank_grandlpay2, 2, '.', ','); ?>, <?php echo number_format($swiftbank_grandlpay3, 2, '.', ','); ?>, <?php echo number_format($swiftbank_grandlpay4, 2, '.', ','); ?>, <?php echo number_format($swiftbank_grandlpay5, 2, '.', ','); ?>, <?php echo number_format($swiftbank_grandlpay6, 2, '.', ','); ?>],
+      data: [<?php echo number_format((float)$swiftbank_grandlpay1, 2, '.', ','); ?>, <?php echo number_format((float)$swiftbank_grandlpay2, 2, '.', ','); ?>, <?php echo number_format((float)$swiftbank_grandlpay3, 2, '.', ','); ?>, <?php echo number_format((float)$swiftbank_grandlpay4, 2, '.', ','); ?>, <?php echo number_format((float)$swiftbank_grandlpay5, 2, '.', ','); ?>, <?php echo number_format((float)$swiftbank_grandlpay6, 2, '.', ','); ?>],
     }],
   },
   options: {

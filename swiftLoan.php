@@ -148,8 +148,8 @@ if(isset($_GET['pay_'])){//track payment history...
 	{	?>
 	<tr>
 	    <td><?php echo $ret['posting_date'];?></td>
-	  <!--  <td><?php echo $swiftbank_syscurrency;?><?php echo number_format($ret['paymentRequest'], 2, '.', ',');?></td>-->
-	     <td><?php echo $swiftbank_syscurrency;?><?php echo number_format($ret['paymentRequest']);?></td>
+	  <!--  <td><?php echo $swiftbank_syscurrency;?><?php echo number_format((float)$ret['paymentRequest'], 2, '.', ',');?></td>-->
+	     <td><?php echo $swiftbank_syscurrency;?><?php echo number_format((float)$ret['paymentRequest']);?></td>
 	    <td><?php echo $ret['method'];?></td>
 	    <td><span style="color:green;"><?php echo $ret['status'];?></span><span style="color:red;"><?php echo $ret['unverified'];?></span></td>
 	</tr>
@@ -189,9 +189,9 @@ if(isset($_GET['pay_'])){//track payment history...
   <?php else: ?>
   <div class="card card-register bg-light mx-auto mt-5 text-center align-items-center">
 	<br>
-	     	<h4 class='text-center'>Pay <span class="text-danger"><?php echo $swiftbank_syscurrency; ?><?php echo number_format($paymentRequest); ?></span> via Debit/Credit Card?</h4><br>
+	     	<h4 class='text-center'>Pay <span class="text-danger"><?php echo $swiftbank_syscurrency; ?><?php echo number_format((float)$paymentRequest); ?></span> via Debit/Credit Card?</h4><br>
 	   
-		<!--<h4 class='text-center'>Pay <span class="text-danger"><?php echo $swiftbank_syscurrency; ?><?php echo number_format($paymentRequest, 2, '.', ','); ?></span> via Debit/Credit Card?</h4><br>-->
+		<!--<h4 class='text-center'>Pay <span class="text-danger"><?php echo $swiftbank_syscurrency; ?><?php echo number_format((float)$paymentRequest, 2, '.', ','); ?></span> via Debit/Credit Card?</h4><br>-->
 		<button type='button' class='btn btn-info' onclick='payWithPaystack()'> Pay Now</button>
 	<br>
 	</div>
