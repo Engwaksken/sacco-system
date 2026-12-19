@@ -4,11 +4,11 @@ date_default_timezone_set('Africa/Lagos');
 $swiftbank_prefcode = mt_rand();
 //creating payslip...
 if(isset($_POST['swiftbank_genpayslip'])){
-$id = filter_var($_POST['id'], FILTER_SANITIZE_STRING);
-$payuser = filter_var($_POST['swiftbank_payuser'], FILTER_SANITIZE_STRING);
-$bsal = filter_var($_POST['swiftbank_bsal'], FILTER_SANITIZE_STRING);
-$deducted = filter_var($_POST['swiftbank_deduction'], FILTER_SANITIZE_STRING);
-$commissioned = filter_var($_POST['swiftbank_commission'], FILTER_SANITIZE_STRING);
+$id = swift_clean($_POST['id']);
+$payuser = swift_clean($_POST['swiftbank_payuser']);
+$bsal = swift_clean($_POST['swiftbank_bsal']);
+$deducted = swift_clean($_POST['swiftbank_deduction']);
+$commissioned = swift_clean($_POST['swiftbank_commission']);
 $pref = $swiftbank_prefcode;
 $posting_date = date('Y-m-d');
 $status = 'Unclaimed';

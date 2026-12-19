@@ -46,22 +46,22 @@ if(isset($_GET['pay_'])){//track payment history...
 		//loan payment...
 		if(isset($_POST['swiftbank_payloan']))
 		{////////////////////////////////////////////////////////////
-		$method=filter_var($_POST['swiftbank_method'], FILTER_SANITIZE_STRING);
+		$method=swift_clean($_POST['swiftbank_method']);
 		if($method=='Card (PayStack)'){
-		$id = filter_var($_POST['id'], FILTER_SANITIZE_STRING);
+		$id = swift_clean($_POST['id']);
 		$user_id=$swiftbank_id;
 		$payment_id = "CL$swiftbank_transcode";
 		$application_id = $swiftbank_application_id;
-		$paymentRequest=filter_var($_POST['swiftbank_paymentRequest'], FILTER_SANITIZE_STRING);
+		$paymentRequest=swift_clean($_POST['swiftbank_paymentRequest']);
 		$borrower=$swiftbank_borrower;
 		$totalPay=$swiftbank_totalPay;
-		$method=filter_var($_POST['swiftbank_method'], FILTER_SANITIZE_STRING);
+		$method=swift_clean($_POST['swiftbank_method']);
 		$unverified='Aborted';
 		$monthlyPay=$swiftbank_monthlyPay;
 		$file=$swiftbank_file;
 		$email=$swiftbank_accno;
 		$accofficer = $swiftbank_accoff;
-		$comment=filter_var($_POST['swiftbank_comment'], FILTER_SANITIZE_STRING);
+		$comment=swift_clean($_POST['swiftbank_comment']);
 		$loantype = $swiftbank_loantype;
 		$transby = 'User';
 		$lbranch = $_SESSION['branch'];
@@ -69,20 +69,20 @@ if(isset($_GET['pay_'])){//track payment history...
 		$swiftbank_msg=mysqli_query($swiftbank_con,"INSERT INTO  payment(payment_id,user_id,application_id,email,accofficer,comment,loantype,transby,lbranch,paymentRequest,borrower,totalPay,method,unverified,monthlyPay,file,posting_date) VALUES('$payment_id','$user_id','$application_id','$email','$accofficer','$comment','$loantype','$transby','$lbranch','$paymentRequest','$borrower','$totalPay','$method','$unverified','$monthlyPay','$file','$a')");
 			$swiftbank_cardConf = true;
 		}else{//////////////////////////////////////////////////////////////////
-		$id = filter_var($_POST['id'], FILTER_SANITIZE_STRING);
+		$id = swift_clean($_POST['id']);
 		$user_id=$swiftbank_id;
-		$payment_id = filter_var($_POST['swiftbank_payment_id'], FILTER_SANITIZE_STRING);
+		$payment_id = swift_clean($_POST['swiftbank_payment_id']);
 		$application_id = $swiftbank_application_id;
-		$paymentRequest=filter_var($_POST['swiftbank_paymentRequest'], FILTER_SANITIZE_STRING);
+		$paymentRequest=swift_clean($_POST['swiftbank_paymentRequest']);
 		$borrower=$swiftbank_borrower;
 		$totalPay=$swiftbank_totalPay;
-		$method=filter_var($_POST['swiftbank_method'], FILTER_SANITIZE_STRING);
+		$method=swift_clean($_POST['swiftbank_method']);
 		$unverified='Pending';
 		$monthlyPay=$swiftbank_monthlyPay;
 		$file=$swiftbank_file;
 		$email=$swiftbank_accno;
 		$accofficer = $swiftbank_accoff;
-		$comment=filter_var($_POST['swiftbank_comment'], FILTER_SANITIZE_STRING);
+		$comment=swift_clean($_POST['swiftbank_comment']);
 		$loantype = $swiftbank_loantype;
 		$lbranch = $_SESSION['branch'];
 		$a=date('Y-m-d');

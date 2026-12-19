@@ -8,7 +8,7 @@ $user_accno= $_SESSION['login'];
 //confirm PIN sent to user's email
 if(isset($_POST['swiftbank_verify']))
 {//checking whether token exists
-	$veriphone = filter_var($_POST['swiftbank_vericode'], FILTER_SANITIZE_STRING);
+	$veriphone = swift_clean($_POST['swiftbank_vericode']);
 	$swiftbank_msg = mysqli_query($swiftbank_con,"SELECT * FROM mobilev WHERE veriphone='$veriphone' AND accno='$user_accno'");
 	$swiftbank_num=mysqli_fetch_array($swiftbank_msg);
 	if($swiftbank_num>=1){ //updating user password if token exists

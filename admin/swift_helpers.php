@@ -19,6 +19,47 @@ function swift_flash($message, $type = 'success')
     $_SESSION['swift_flash'] = array('msg' => $message, 'type' => $type);
 }
 
+// Same result as the removed swift_clean($value):
+// encode ' and " as &#39; / &#34;, then strip tags exactly as that filter did
+// (php_strip_tags_ex with tag spaces allowed: "a < b" loses everything from "<").
+function swift_clean($value)
+{
+    if (is_array($value) || is_object($value)) return false;
+    $s = str_replace(array("'", '"'), array('&#39;', '&#34;'), (string)$value);
+    $n = strlen($s); $out = ''; $state = 0; $depth = 0; $br = 0; $lc = '';
+    // quotes are already encoded, so the tag-quote tracking of the original never applies
+    for ($i = 0; $i < $n; $i++) {
+        $c = $s[$i];
+        if ($state === 0) {                                  // outside tags
+            if ($c === "\0") continue;
+            if ($c === '<') { $lc = '<'; $state = 1; continue; }
+            if ($c === '>') { if ($depth) { $depth--; continue; } $out .= $c; continue; }
+            $out .= $c;
+        } elseif ($state === 1) {                            // inside an HTML tag
+            if ($c === '<') { $depth++; continue; }
+            if ($c === '>') { if ($depth) { $depth--; continue; } $lc = '>'; $state = 0; continue; }
+            if ($c === '!' && $i >= 1 && $s[$i - 1] === '<') { $state = 3; $lc = '!'; continue; }
+            if ($c === '?' && $i >= 1 && $s[$i - 1] === '<') { $br = 0; $state = 2; continue; }
+        } elseif ($state === 2) {                            // inside a processing instruction (<? ... ? >)
+            if ($c === '(') { $lc = '('; $br++; continue; }
+            if ($c === ')') { $lc = ')'; $br--; continue; }
+            if ($c === '>') {
+                if ($depth) { $depth--; continue; }
+                if (!$br && $i >= 1 && $s[$i - 1] === '?') { $state = 0; }
+                continue;
+            }
+            if (($c === 'l' || $c === 'L') && $i > 4 && ($s[$i-1] === 'm' || $s[$i-1] === 'M') && ($s[$i-2] === 'x' || $s[$i-2] === 'X') && $s[$i-3] === '?' && $s[$i-4] === '<') { $state = 1; continue; }
+        } elseif ($state === 3) {                            // inside <! ... >
+            if ($c === '>') { if ($depth) { $depth--; continue; } $state = 0; continue; }
+            if ($c === '-' && $i >= 2 && $s[$i-1] === '-' && $s[$i-2] === '!') { $state = 4; continue; }
+            if (($c === 'e' || $c === 'E') && $i > 6 && stripos(substr($s, $i - 6, 6), 'doctyp') === 0) { $state = 1; continue; }
+        } else {                                             // inside <!-- ... -->
+            if ($c === '>' && $i >= 2 && $s[$i-1] === '-' && $s[$i-2] === '-') { $state = 0; }
+        }
+    }
+    return $out;
+}
+
 // Shows a "not found" message where a page's record is missing (wrong or old link), then stops.
 function swift_not_found($what)
 {

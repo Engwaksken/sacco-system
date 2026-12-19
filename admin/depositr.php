@@ -3,13 +3,13 @@ include ('header.php');
 date_default_timezone_set('Africa/Nairobi');
 //approve deposit...
 if(isset($_POST['swiftbank_approve'])){
-	$id = filter_var($_POST['swiftbank_id'], FILTER_SANITIZE_STRING);
-	$depositeAmount = filter_var($_POST['swiftbank_depositeAmount'], FILTER_SANITIZE_STRING);
-	$withdrawalAmount = filter_var($_POST['swiftbank_withdrawalAmount'], FILTER_SANITIZE_STRING);
-	$statuse = filter_var($_POST['swiftbank_statuse'], FILTER_SANITIZE_STRING);
-	$pending = filter_var($_POST['swiftbank_pending'], FILTER_SANITIZE_STRING);
-	$interest = filter_var($_POST['swiftbank_interest'], FILTER_SANITIZE_STRING);
-	$interestr = filter_var($_POST['swiftbank_interestr'], FILTER_SANITIZE_STRING);
+	$id = swift_clean($_POST['swiftbank_id']);
+	$depositeAmount = swift_clean($_POST['swiftbank_depositeAmount']);
+	$withdrawalAmount = swift_clean($_POST['swiftbank_withdrawalAmount']);
+	$statuse = swift_clean($_POST['swiftbank_statuse']);
+	$pending = swift_clean($_POST['swiftbank_pending']);
+	$interest = swift_clean($_POST['swiftbank_interest']);
+	$interestr = swift_clean($_POST['swiftbank_interestr']);
 	$sfname = $_SESSION['swiftbank_fname'];
 	$slname = $_SESSION['swiftbank_lname'];
 	$transby = "$sfname ' '$slname";
@@ -23,11 +23,11 @@ if($swiftbank_msg)
 }
 //declining deposit...
 if(isset($_POST['swiftbank_decline'])){
-	$id = filter_var($_POST['swiftbank_id'], FILTER_SANITIZE_STRING);
-	$pending = filter_var($_POST['swiftbank_declined'], FILTER_SANITIZE_STRING);
-	$depositeAmount = filter_var($_POST['swiftbank_declineDeposit'], FILTER_SANITIZE_STRING);
-	$comment = filter_var($_POST['swiftbank_comment'], FILTER_SANITIZE_STRING);
-	$statuse = filter_var($_POST['swiftbank_declineStatuse'], FILTER_SANITIZE_STRING);
+	$id = swift_clean($_POST['swiftbank_id']);
+	$pending = swift_clean($_POST['swiftbank_declined']);
+	$depositeAmount = swift_clean($_POST['swiftbank_declineDeposit']);
+	$comment = swift_clean($_POST['swiftbank_comment']);
+	$statuse = swift_clean($_POST['swiftbank_declineStatuse']);
 	$sfname = $_SESSION['swiftbank_fname'];
 	$slname = $_SESSION['swiftbank_lname'];
 	$transby = "$sfname ' '$slname";

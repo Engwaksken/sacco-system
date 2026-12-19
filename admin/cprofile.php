@@ -11,33 +11,33 @@ $swiftbank_result=mysqli_query($swiftbank_con, "SELECT * FROM users WHERE accno=
 		if(empty($swiftbank_result)) swift_not_found('This customer');
 		$swiftbank_row = $swiftbank_result->fetch_array();	
 		if(!$swiftbank_row) swift_not_found('This customer');
-		$swiftbank_id = htmlspecialchars($swiftbank_row['id'], FILTER_SANITIZE_STRING);
-        $swiftbank_fname = htmlspecialchars($swiftbank_row['fname'], FILTER_SANITIZE_STRING);
-		$swiftbank_lname = htmlspecialchars($swiftbank_row['lname'], FILTER_SANITIZE_STRING);
+		$swiftbank_id = htmlspecialchars($swiftbank_row['id'], ENT_QUOTES, 'UTF-8');
+        $swiftbank_fname = htmlspecialchars($swiftbank_row['fname'], ENT_QUOTES, 'UTF-8');
+		$swiftbank_lname = htmlspecialchars($swiftbank_row['lname'], ENT_QUOTES, 'UTF-8');
 		$swiftbank_username = "$swiftbank_fname ' '$swiftbank_lname";
-        $swiftbank_accno = htmlspecialchars($swiftbank_row['accno'], FILTER_SANITIZE_STRING);
-		$swiftbank_birthdate = htmlspecialchars($swiftbank_row['birthdate'], FILTER_SANITIZE_STRING);
-		$swiftbank_gender = htmlspecialchars($swiftbank_row['gender'], FILTER_SANITIZE_STRING);
-		$swiftbank_address = htmlspecialchars($swiftbank_row['address'], FILTER_SANITIZE_STRING);
-		$swiftbank_occupation = htmlspecialchars($swiftbank_row['occupation'], FILTER_SANITIZE_STRING);
-		$swiftbank_contact = htmlspecialchars($swiftbank_row['contact'], FILTER_SANITIZE_STRING);
-		$swiftbank_state = htmlspecialchars($swiftbank_row['state'], FILTER_SANITIZE_STRING);
-		$swiftbank_email = htmlspecialchars($swiftbank_row['email'], FILTER_SANITIZE_STRING);
-		$swiftbank_nok = htmlspecialchars($swiftbank_row['nok'], FILTER_SANITIZE_STRING);
-		$swiftbank_nokrelationship = htmlspecialchars($swiftbank_row['nokrelationship'], FILTER_SANITIZE_STRING);
-		$file = htmlspecialchars($swiftbank_row['file'], FILTER_SANITIZE_STRING);
-		$swiftbank_nokcontact = htmlspecialchars($swiftbank_row['nokcontact'], FILTER_SANITIZE_STRING);
-		$swiftbank_bnk = htmlspecialchars($swiftbank_row['bnk'], FILTER_SANITIZE_STRING);
-		$swiftbank_bnkno = htmlspecialchars($swiftbank_row['bnkno'], FILTER_SANITIZE_STRING);
-		$swiftbank_accname = htmlspecialchars($swiftbank_row['accname'], FILTER_SANITIZE_STRING);
-		$swiftbank_posting_date = htmlspecialchars($swiftbank_row['posting_date'], FILTER_SANITIZE_STRING);
-		$swiftbank_addedby = htmlspecialchars($swiftbank_row['addedby'], FILTER_SANITIZE_STRING);
-		$swiftbank_accofficer = htmlspecialchars($swiftbank_row['accofficer'], FILTER_SANITIZE_STRING);
-		$swiftbank_lupdated = htmlspecialchars($swiftbank_row['lupdated'], FILTER_SANITIZE_STRING);
-		$swiftbank_lupdateddate = htmlspecialchars($swiftbank_row['lupdateddate'], FILTER_SANITIZE_STRING);
-		$swiftbank_user_id = htmlspecialchars($swiftbank_row['user_id'], FILTER_SANITIZE_STRING);
-		$swiftbank_sign = htmlspecialchars($swiftbank_row['sign'], FILTER_SANITIZE_STRING);
-		$swiftbank_veriphone = htmlspecialchars($swiftbank_row['veriphone'], FILTER_SANITIZE_STRING);
+        $swiftbank_accno = htmlspecialchars($swiftbank_row['accno'], ENT_QUOTES, 'UTF-8');
+		$swiftbank_birthdate = htmlspecialchars($swiftbank_row['birthdate'], ENT_QUOTES, 'UTF-8');
+		$swiftbank_gender = htmlspecialchars($swiftbank_row['gender'], ENT_QUOTES, 'UTF-8');
+		$swiftbank_address = htmlspecialchars($swiftbank_row['address'], ENT_QUOTES, 'UTF-8');
+		$swiftbank_occupation = htmlspecialchars($swiftbank_row['occupation'], ENT_QUOTES, 'UTF-8');
+		$swiftbank_contact = htmlspecialchars($swiftbank_row['contact'], ENT_QUOTES, 'UTF-8');
+		$swiftbank_state = htmlspecialchars($swiftbank_row['state'], ENT_QUOTES, 'UTF-8');
+		$swiftbank_email = htmlspecialchars($swiftbank_row['email'], ENT_QUOTES, 'UTF-8');
+		$swiftbank_nok = htmlspecialchars($swiftbank_row['nok'], ENT_QUOTES, 'UTF-8');
+		$swiftbank_nokrelationship = htmlspecialchars($swiftbank_row['nokrelationship'], ENT_QUOTES, 'UTF-8');
+		$file = htmlspecialchars($swiftbank_row['file'], ENT_QUOTES, 'UTF-8');
+		$swiftbank_nokcontact = htmlspecialchars($swiftbank_row['nokcontact'], ENT_QUOTES, 'UTF-8');
+		$swiftbank_bnk = htmlspecialchars($swiftbank_row['bnk'], ENT_QUOTES, 'UTF-8');
+		$swiftbank_bnkno = htmlspecialchars($swiftbank_row['bnkno'], ENT_QUOTES, 'UTF-8');
+		$swiftbank_accname = htmlspecialchars($swiftbank_row['accname'], ENT_QUOTES, 'UTF-8');
+		$swiftbank_posting_date = htmlspecialchars($swiftbank_row['posting_date'], ENT_QUOTES, 'UTF-8');
+		$swiftbank_addedby = htmlspecialchars($swiftbank_row['addedby'], ENT_QUOTES, 'UTF-8');
+		$swiftbank_accofficer = htmlspecialchars($swiftbank_row['accofficer'], ENT_QUOTES, 'UTF-8');
+		$swiftbank_lupdated = htmlspecialchars($swiftbank_row['lupdated'], ENT_QUOTES, 'UTF-8');
+		$swiftbank_lupdateddate = htmlspecialchars($swiftbank_row['lupdateddate'], ENT_QUOTES, 'UTF-8');
+		$swiftbank_user_id = htmlspecialchars($swiftbank_row['user_id'], ENT_QUOTES, 'UTF-8');
+		$swiftbank_sign = htmlspecialchars($swiftbank_row['sign'], ENT_QUOTES, 'UTF-8');
+		$swiftbank_veriphone = htmlspecialchars($swiftbank_row['veriphone'], ENT_QUOTES, 'UTF-8');
 		$swiftbank_mv = '';
 		if($swiftbank_veriphone!=''){
 			$swiftbank_mv = "<span class='text-success'>Verified</span>";
@@ -59,25 +59,25 @@ $swiftbank_result=mysqli_query($swiftbank_con, "SELECT * FROM users WHERE accno=
 	if(isset($_POST['swiftbank_update']))
 {	//updating user profile...
 	$id = $_POST['swiftbank_user_id'];
-	$fname=filter_var($_POST['swiftbank_fname'], FILTER_SANITIZE_STRING);
-	$lname=filter_var($_POST['swiftbank_lname'], FILTER_SANITIZE_STRING);
-	$birthdate=filter_var($_POST['swiftbank_birthdate'], FILTER_SANITIZE_STRING);
-	$gender=filter_var($_POST['swiftbank_gender'], FILTER_SANITIZE_STRING);
-	$address=filter_var($_POST['swiftbank_address'], FILTER_SANITIZE_STRING);
-	$state=filter_var($_POST['swiftbank_state'], FILTER_SANITIZE_STRING);
-	$email=filter_var($_POST['swiftbank_email'], FILTER_SANITIZE_STRING);
-	$contact=filter_var($_POST['swiftbank_contact'], FILTER_SANITIZE_STRING);
-	$occupation=filter_var($_POST['swiftbank_occupation'], FILTER_SANITIZE_STRING);
-	$bnk=filter_var($_POST['swiftbank_bnk'], FILTER_SANITIZE_STRING);
-	$bnkno=filter_var($_POST['swiftbank_bnkno'], FILTER_SANITIZE_STRING);
-	$accname=filter_var($_POST['swiftbank_accname'], FILTER_SANITIZE_STRING);
-	$accno=filter_var($_POST['swiftbank_accno'], FILTER_SANITIZE_STRING);
-	$nok=filter_var($_POST['swiftbank_nok'], FILTER_SANITIZE_STRING);
-	$nokrelationship=filter_var($_POST['swiftbank_nokrelationship'], FILTER_SANITIZE_STRING);
-	$nokcontact=filter_var($_POST['swiftbank_nokcontact'], FILTER_SANITIZE_STRING);
-	$accofficer = filter_var($_POST['swiftbank_accofficer'], FILTER_SANITIZE_STRING);
-	$lupdated=filter_var($_POST['swiftbank_lupdated'], FILTER_SANITIZE_STRING);
-	$lupdateddate=filter_var($_POST['swiftbank_lupdateddate'], FILTER_SANITIZE_STRING);
+	$fname=swift_clean($_POST['swiftbank_fname']);
+	$lname=swift_clean($_POST['swiftbank_lname']);
+	$birthdate=swift_clean($_POST['swiftbank_birthdate']);
+	$gender=swift_clean($_POST['swiftbank_gender']);
+	$address=swift_clean($_POST['swiftbank_address']);
+	$state=swift_clean($_POST['swiftbank_state']);
+	$email=swift_clean($_POST['swiftbank_email']);
+	$contact=swift_clean($_POST['swiftbank_contact']);
+	$occupation=swift_clean($_POST['swiftbank_occupation']);
+	$bnk=swift_clean($_POST['swiftbank_bnk']);
+	$bnkno=swift_clean($_POST['swiftbank_bnkno']);
+	$accname=swift_clean($_POST['swiftbank_accname']);
+	$accno=swift_clean($_POST['swiftbank_accno']);
+	$nok=swift_clean($_POST['swiftbank_nok']);
+	$nokrelationship=swift_clean($_POST['swiftbank_nokrelationship']);
+	$nokcontact=swift_clean($_POST['swiftbank_nokcontact']);
+	$accofficer = swift_clean($_POST['swiftbank_accofficer']);
+	$lupdated=swift_clean($_POST['swiftbank_lupdated']);
+	$lupdateddate=swift_clean($_POST['swiftbank_lupdateddate']);
 		$password=md5($_POST['password']);
 	$user = "$fname ' '$lname";
 	$swiftbank_other_tables = $swiftbank_username;
@@ -100,11 +100,11 @@ if($swiftbank_nsg)
 //documents...
 if(isset($_POST['swiftbank_updocs']))
 {	//uploading loan docs...
-	$id = filter_var($_POST['id'], FILTER_SANITIZE_STRING);
+	$id = swift_clean($_POST['id']);
 	$fn = $swiftbank_fname;
 	$ln = $swiftbank_lname;
 	$usern = "$fn ' '$ln";
-	$docs_name=filter_var($_POST['swiftbank_docsname'], FILTER_SANITIZE_STRING);
+	$docs_name=swift_clean($_POST['swiftbank_docsname']);
 	$usernumb = $swiftbank_id;
 	$useracc = $swiftbank_accno;
 	$file = swift_save_upload('file', '../user/', 'doc');
@@ -118,8 +118,8 @@ if(isset($_POST['swiftbank_updocs']))
 }
 if(isset($_POST['swiftbank_updatefile']))
 {	//updating user photo...
-	$id = filter_var($_POST['id'], FILTER_SANITIZE_STRING);
-	$accno=filter_var($_POST['swiftbank_accno'], FILTER_SANITIZE_STRING);
+	$id = swift_clean($_POST['id']);
+	$accno=swift_clean($_POST['swiftbank_accno']);
 	$file = swift_save_upload('file', '../uploads/', 'image');
 	if(!$file){ swift_flash($file === null ? 'Please choose a file to upload.' : $GLOBALS['swift_upload_error'], 'danger'); swift_redirect(); }
 	$swiftbank_msg=mysqli_query($swiftbank_con,"UPDATE borrowers SET file='$file' WHERE accno='$accno'");
@@ -133,25 +133,25 @@ if($swiftbank_msg)
 }
 	// Sending messages...
 	if(isset($_POST['swiftbank_sendmsg'])){;
-	$id = filter_var($_POST['id'], FILTER_SANITIZE_STRING);
-	$sendtoemail = filter_var($_POST['swiftbank_sendtoemail'], FILTER_SANITIZE_STRING);
-	$sender = filter_var($_POST['swiftbank_sender'], FILTER_SANITIZE_STRING);
-	$recipient = filter_var($_POST['swiftbank_recipient'], FILTER_SANITIZE_STRING);
-	$subject = filter_var($_POST['swiftbank_subject'], FILTER_SANITIZE_STRING);
-	$emailbody = filter_var($_POST['swiftbank_emailbody'], FILTER_SANITIZE_STRING);
+	$id = swift_clean($_POST['id']);
+	$sendtoemail = swift_clean($_POST['swiftbank_sendtoemail']);
+	$sender = swift_clean($_POST['swiftbank_sender']);
+	$recipient = swift_clean($_POST['swiftbank_recipient']);
+	$subject = swift_clean($_POST['swiftbank_subject']);
+	$emailbody = swift_clean($_POST['swiftbank_emailbody']);
 	$a=date('Y-m-d');
 	$swiftbank_msgs = mysqli_query($swiftbank_con,"INSERT INTO messages(sender,recipient,cc,subject,emailbody,posting_date) values('$sender','$recipient','$cc','$subject','$emailbody','$a')");
 	if($swiftbank_msgs)
 	{
-		$sendtoemail = filter_var($_POST['swiftbank_sendtoemail'], FILTER_SANITIZE_STRING);
+		$sendtoemail = swift_clean($_POST['swiftbank_sendtoemail']);
 		if($sendtoemail == 1){
-		$sender = filter_var($_POST['swiftbank_sender'], FILTER_SANITIZE_STRING);
-		$recipient = filter_var($_POST['swiftbank_recipient'], FILTER_SANITIZE_STRING);
-		$subject = filter_var($_POST['swiftbank_subject'], FILTER_SANITIZE_STRING);
-		$emailbody = filter_var($_POST['swiftbank_emailbody'], FILTER_SANITIZE_STRING);
+		$sender = swift_clean($_POST['swiftbank_sender']);
+		$recipient = swift_clean($_POST['swiftbank_recipient']);
+		$subject = swift_clean($_POST['swiftbank_subject']);
+		$emailbody = swift_clean($_POST['swiftbank_emailbody']);
 		
 		$to = $recipient;
-		$subject = filter_var($_POST['swiftbank_subject'], FILTER_SANITIZE_STRING);
+		$subject = swift_clean($_POST['swiftbank_subject']);
 		$msg = $emailbody;
 		$msg = wordwrap($msg,70);
 		$headers = "From: noreply@frain.com";

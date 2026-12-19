@@ -2,11 +2,11 @@
 include ('header.php');
 date_default_timezone_set('Africa/Lagos');
 if(isset($_POST['swiftbank_add_branch'])){
-	$id = filter_var($_POST['id'], FILTER_SANITIZE_STRING);
-	$branchname = filter_var($_POST['swiftbank_branchname'], FILTER_SANITIZE_STRING);
-	$branchcode = filter_var($_POST['swiftbank_branchcode'], FILTER_SANITIZE_STRING);
-	$location = filter_var($_POST['swiftbank_location'], FILTER_SANITIZE_STRING);
-	$branchmanager = filter_var($_POST['swiftbank_branchmanager'], FILTER_SANITIZE_STRING);
+	$id = swift_clean($_POST['id']);
+	$branchname = swift_clean($_POST['swiftbank_branchname']);
+	$branchcode = swift_clean($_POST['swiftbank_branchcode']);
+	$location = swift_clean($_POST['swiftbank_location']);
+	$branchmanager = swift_clean($_POST['swiftbank_branchmanager']);
 	$swiftbank_branchresult = mysqli_query($swiftbank_con,"INSERT INTO brancches(branchname,branchcode,location,branchmanager) VALUES('$branchname','$branchcode','$location','$branchmanager')");
 	if($swiftbank_branchresult){
 		$swiftbank_dog_ = true;
@@ -14,11 +14,11 @@ if(isset($_POST['swiftbank_add_branch'])){
 	}
 }
 if(isset($_POST['swiftbank_update_branch'])){
-	$id = filter_var($_POST['swiftbank_id'], FILTER_SANITIZE_STRING);
-	$branchname = filter_var($_POST['swiftbank_branchname'], FILTER_SANITIZE_STRING);
-	$branchcode = filter_var($_POST['swiftbank_branchcode'], FILTER_SANITIZE_STRING);
-	$location = filter_var($_POST['swiftbank_location'], FILTER_SANITIZE_STRING);
-	$branchmanager = filter_var($_POST['swiftbank_branchmanager'], FILTER_SANITIZE_STRING);
+	$id = swift_clean($_POST['swiftbank_id']);
+	$branchname = swift_clean($_POST['swiftbank_branchname']);
+	$branchcode = swift_clean($_POST['swiftbank_branchcode']);
+	$location = swift_clean($_POST['swiftbank_location']);
+	$branchmanager = swift_clean($_POST['swiftbank_branchmanager']);
 	$swiftbank_udateresult = mysqli_query($swiftbank_con,"UPDATE brancches SET branchname='$branchname', branchcode='$branchcode', location='$location', branchmanager='$branchmanager' WHERE id='$id'");
 	if($swiftbank_updateresult){
 		$swiftbank_dog_ = true;

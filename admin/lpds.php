@@ -2,14 +2,14 @@
 include ('header.php');
 date_default_timezone_set('Africa/Lagos');
 if(isset($_POST['swiftbank_add_lpds'])){//adding loan product...
-	$swiftbank_lpdsmethod = filter_var($_POST['swiftbank_lpdsmethod'], FILTER_SANITIZE_STRING);
+	$swiftbank_lpdsmethod = swift_clean($_POST['swiftbank_lpdsmethod']);
 	if($swiftbank_lpdsmethod == 'Declining'){
-	$id = filter_var($_POST['id'], FILTER_SANITIZE_STRING);
-	$swiftbank_lpdsname = filter_var($_POST['swiftbank_lpdsname'], FILTER_SANITIZE_STRING);
-	$swiftbank_sdescription = filter_var($_POST['swiftbank_sdescription'], FILTER_SANITIZE_STRING);
-	$swiftbank_limit = filter_var($_POST['swiftbank_limit'], FILTER_SANITIZE_STRING);
-	$swiftbank_lpdsint = filter_var($_POST['swiftbank_lpdsint']*12, FILTER_SANITIZE_STRING);
-	$swiftbank_lpdsmethod = filter_var($_POST['swiftbank_lpdsmethod'], FILTER_SANITIZE_STRING);
+	$id = swift_clean($_POST['id']);
+	$swiftbank_lpdsname = swift_clean($_POST['swiftbank_lpdsname']);
+	$swiftbank_sdescription = swift_clean($_POST['swiftbank_sdescription']);
+	$swiftbank_limit = swift_clean($_POST['swiftbank_limit']);
+	$swiftbank_lpdsint = swift_clean($_POST['swiftbank_lpdsint']*12);
+	$swiftbank_lpdsmethod = swift_clean($_POST['swiftbank_lpdsmethod']);
 	$file = swift_save_upload('file', '../uploads/', 'image');
 	if(!$file){ swift_flash($file === null ? 'Please choose a file to upload.' : $GLOBALS['swift_upload_error'], 'danger'); swift_redirect(); }
 	$swiftbank_lpdsresult = mysqli_query($swiftbank_con,"INSERT INTO loanpds(swiftbank_lpdsname,swiftbank_sdescription,swiftbank_limit,swiftbank_lpdsint,swiftbank_lpdsmethod,file) VALUES('$swiftbank_lpdsname','$swiftbank_sdescription','$swiftbank_limit','$swiftbank_lpdsint','$swiftbank_lpdsmethod','$file')");
@@ -18,12 +18,12 @@ if(isset($_POST['swiftbank_add_lpds'])){//adding loan product...
 	}
 	}
 	else{
-	$id = filter_var($_POST['id'], FILTER_SANITIZE_STRING);
-	$swiftbank_lpdsname = filter_var($_POST['swiftbank_lpdsname'], FILTER_SANITIZE_STRING);
-	$swiftbank_sdescription = filter_var($_POST['swiftbank_sdescription'], FILTER_SANITIZE_STRING);
-	$swiftbank_limit = filter_var($_POST['swiftbank_limit'], FILTER_SANITIZE_STRING);
-	$swiftbank_lpdsint = filter_var($_POST['swiftbank_lpdsint']*17.826, FILTER_SANITIZE_STRING);
-	$swiftbank_lpdsmethod = filter_var($_POST['swiftbank_lpdsmethod'], FILTER_SANITIZE_STRING);
+	$id = swift_clean($_POST['id']);
+	$swiftbank_lpdsname = swift_clean($_POST['swiftbank_lpdsname']);
+	$swiftbank_sdescription = swift_clean($_POST['swiftbank_sdescription']);
+	$swiftbank_limit = swift_clean($_POST['swiftbank_limit']);
+	$swiftbank_lpdsint = swift_clean($_POST['swiftbank_lpdsint']*17.826);
+	$swiftbank_lpdsmethod = swift_clean($_POST['swiftbank_lpdsmethod']);
 	$file = swift_save_upload('file', '../uploads/', 'image');
 	if(!$file){ swift_flash($file === null ? 'Please choose a file to upload.' : $GLOBALS['swift_upload_error'], 'danger'); swift_redirect(); }
 	$swiftbank_lpdsresult = mysqli_query($swiftbank_con,"INSERT INTO loanpds(swiftbank_lpdsname,swiftbank_sdescription,swiftbank_limit,swiftbank_lpdsint,swiftbank_lpdsmethod,file) VALUES('$swiftbank_lpdsname','$swiftbank_sdescription','$swiftbank_limit','$swiftbank_lpdsint','$swiftbank_lpdsmethod','$file')");
@@ -35,14 +35,14 @@ if(isset($_POST['swiftbank_add_lpds'])){//adding loan product...
 }
 //updating loan products...
 if(isset($_POST['swiftbank_update_lpds'])){
-	$swiftbank_lpdsmethod = filter_var($_POST['swiftbank_lpdsmethod'], FILTER_SANITIZE_STRING);
+	$swiftbank_lpdsmethod = swift_clean($_POST['swiftbank_lpdsmethod']);
 	if($swiftbank_lpdsmethod == 'Declining'){
-	$id = filter_var($_POST['swiftbank_id'], FILTER_SANITIZE_STRING);
-	$swiftbank_lpdsname = filter_var($_POST['swiftbank_lpdsname'], FILTER_SANITIZE_STRING);
-	$swiftbank_sdescription = filter_var($_POST['swiftbank_sdescription'], FILTER_SANITIZE_STRING);
-	$swiftbank_limit = filter_var($_POST['swiftbank_limit'], FILTER_SANITIZE_STRING);
-	$swiftbank_lpdsint = filter_var($_POST['swiftbank_lpdsint']*12, FILTER_SANITIZE_STRING);
-	$swiftbank_lpdsmethod = filter_var($_POST['swiftbank_lpdsmethod'], FILTER_SANITIZE_STRING);
+	$id = swift_clean($_POST['swiftbank_id']);
+	$swiftbank_lpdsname = swift_clean($_POST['swiftbank_lpdsname']);
+	$swiftbank_sdescription = swift_clean($_POST['swiftbank_sdescription']);
+	$swiftbank_limit = swift_clean($_POST['swiftbank_limit']);
+	$swiftbank_lpdsint = swift_clean($_POST['swiftbank_lpdsint']*12);
+	$swiftbank_lpdsmethod = swift_clean($_POST['swiftbank_lpdsmethod']);
 	$swiftbank_udateresult = mysqli_query($swiftbank_con,"UPDATE loanpds SET swiftbank_lpdsname='$swiftbank_lpdsname', swiftbank_sdescription='$swiftbank_sdescription', swiftbank_limit='$swiftbank_limit', swiftbank_lpdsint='$swiftbank_lpdsint', swiftbank_lpdsmethod='$swiftbank_lpdsmethod' WHERE id='$id'");
 	if($swiftbank_updateresult){
 		$swiftbank_dog_ = true;
@@ -50,12 +50,12 @@ if(isset($_POST['swiftbank_update_lpds'])){
 	}
 	}
 	else{
-	$id = filter_var($_POST['swiftbank_id'], FILTER_SANITIZE_STRING);
-	$swiftbank_lpdsname = filter_var($_POST['swiftbank_lpdsname'], FILTER_SANITIZE_STRING);
-	$swiftbank_sdescription = filter_var($_POST['swiftbank_sdescription'], FILTER_SANITIZE_STRING);
-	$swiftbank_limit = filter_var($_POST['swiftbank_limit'], FILTER_SANITIZE_STRING);
-	$swiftbank_lpdsint = filter_var($_POST['swiftbank_lpdsint']*17.826, FILTER_SANITIZE_STRING);
-	$swiftbank_lpdsmethod = filter_var($_POST['swiftbank_lpdsmethod'], FILTER_SANITIZE_STRING);
+	$id = swift_clean($_POST['swiftbank_id']);
+	$swiftbank_lpdsname = swift_clean($_POST['swiftbank_lpdsname']);
+	$swiftbank_sdescription = swift_clean($_POST['swiftbank_sdescription']);
+	$swiftbank_limit = swift_clean($_POST['swiftbank_limit']);
+	$swiftbank_lpdsint = swift_clean($_POST['swiftbank_lpdsint']*17.826);
+	$swiftbank_lpdsmethod = swift_clean($_POST['swiftbank_lpdsmethod']);
 	$swiftbank_udateresult = mysqli_query($swiftbank_con,"UPDATE loanpds SET swiftbank_lpdsname='$swiftbank_lpdsname', swiftbank_sdescription='$swiftbank_sdescription', swiftbank_limit='$swiftbank_limit', swiftbank_lpdsint='$swiftbank_lpdsint', swiftbank_lpdsmethod='$swiftbank_lpdsmethod' WHERE id='$id'");
 	if($swiftbank_updateresult){
 		$swiftbank_dog_ = true;

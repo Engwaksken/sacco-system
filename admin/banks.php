@@ -2,9 +2,9 @@
 include ('header.php');
 date_default_timezone_set('Africa/Lagos');
 if(isset($_POST['swiftbank_addbank'])){//adding bank...
-	$id = filter_var($_POST['id'], FILTER_SANITIZE_STRING);
-	$bnk_name =filter_var($_POST['swiftbank_bank_name'], FILTER_SANITIZE_STRING);
-	$lineorder = filter_var($_POST['swiftbank_lineorder'], FILTER_SANITIZE_STRING);
+	$id = swift_clean($_POST['id']);
+	$bnk_name =swift_clean($_POST['swiftbank_bank_name']);
+	$lineorder = swift_clean($_POST['swiftbank_lineorder']);
 	$a=date('Y-m-d');
 	$msgs = mysqli_query($swiftbank_con,"INSERT INTO banks(bnk_name,lineorder,posting_date) values('$bnk_name','$lineorder','$a')");
 	if($msgs)

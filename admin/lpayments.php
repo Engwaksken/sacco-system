@@ -12,8 +12,8 @@ if($swiftbank_msg){
 }
 //the end... is come...
 if(isset($_POST['swiftbank_cancel'])){//verify loan repayment.......
-	$swiftbank_application_id = filter_var($_POST['swiftbank_appid'], FILTER_SANITIZE_STRING);
-	$id = filter_var($_POST['swiftbank_payid'], FILTER_SANITIZE_STRING);
+	$swiftbank_application_id = swift_clean($_POST['swiftbank_appid']);
+	$id = swift_clean($_POST['swiftbank_payid']);
 	$status = '';
 	$unverified = 'Canceled';
 	$sefname = $_SESSION['swiftbank_fname'];
@@ -22,7 +22,7 @@ if(isset($_POST['swiftbank_cancel'])){//verify loan repayment.......
 	$lbranch = $_SESSION['swiftbank_branch'];
 	$swiftbank_msg=mysqli_query($swiftbank_con,"UPDATE payment SET status='$status', unverified='$unverified', transby='$transby', lbranch='$lbranch' WHERE id='$id'");
 	if($swiftbank_msg){
-	$swiftbank_pay = filter_var($_POST['swiftbank_pay'], FILTER_SANITIZE_STRING);
+	$swiftbank_pay = swift_clean($_POST['swiftbank_pay']);
 	$swiftbank_ms=mysqli_query($swiftbank_con,"UPDATE borrowers SET amountPaid = amountPaid-$swiftbank_pay, paymentRequest=$swiftbank_pay WHERE application_id = '$swiftbank_application_id'");
 	////////////////////////////////////////////////////
 	$swiftbank_dog_ = true;

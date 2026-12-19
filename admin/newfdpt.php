@@ -23,18 +23,18 @@ if($swiftbank_biodata){
 	// Cash deposit...
 		if(isset($_POST['swiftbank_fdpt']))
 		{
-		$id = filter_var($_POST['id'], FILTER_SANITIZE_STRING);
-		$user=filter_var($_POST['swiftbank_fdptuser'], FILTER_SANITIZE_STRING);
-		$userid=filter_var($_POST['swiftbank_fdptuserid'], FILTER_SANITIZE_STRING);
-		$accno=filter_var($_POST['swiftbank_fdptaccno'], FILTER_SANITIZE_STRING);
-		$depositeAmount=filter_var($_POST['swiftbank_fdptdepositeAmount'], FILTER_SANITIZE_STRING);
-		$period=filter_var($_POST['swiftbank_fdptperiod'], FILTER_SANITIZE_STRING);
-		$preturn=filter_var($_POST['swiftbank_fdptreturn'], FILTER_SANITIZE_STRING);
+		$id = swift_clean($_POST['id']);
+		$user=swift_clean($_POST['swiftbank_fdptuser']);
+		$userid=swift_clean($_POST['swiftbank_fdptuserid']);
+		$accno=swift_clean($_POST['swiftbank_fdptaccno']);
+		$depositeAmount=swift_clean($_POST['swiftbank_fdptdepositeAmount']);
+		$period=swift_clean($_POST['swiftbank_fdptperiod']);
+		$preturn=swift_clean($_POST['swiftbank_fdptreturn']);
 		$interest=$depositeAmount*$preturn/100;
-		$comment=filter_var($_POST['swiftbank_fdptcomment'], FILTER_SANITIZE_STRING);
-		$posting_date=filter_var($_POST['swiftbank_posting_date'], FILTER_SANITIZE_STRING);
-		$status=filter_var($_POST['swiftbank_fdptstatus'], FILTER_SANITIZE_STRING);
-		$file=filter_var($_POST['swiftbank_fdptfile'], FILTER_SANITIZE_STRING);
+		$comment=swift_clean($_POST['swiftbank_fdptcomment']);
+		$posting_date=swift_clean($_POST['swiftbank_posting_date']);
+		$status=swift_clean($_POST['swiftbank_fdptstatus']);
+		$file=swift_clean($_POST['swiftbank_fdptfile']);
 		$user = swift_esc($user); $accno = swift_esc($accno); $comment = swift_esc($comment); $file = swift_esc($file);
 		$userid = (int)$userid; $depositeAmount = (float)$depositeAmount; $period = (int)$period; $preturn = (float)$preturn;
 		if($posting_date == ''){ $posting_date = date('Y-m-d'); }

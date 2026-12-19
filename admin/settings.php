@@ -11,19 +11,19 @@ if($_SESSION['swiftbank_staffid']!='1'){
 	echo '<script>window.location="dashboard";</script>';
 }
 if(isset($_POST['swiftbank_sitesettings'])){
-	$id = filter_var($_POST['swiftbank_id'], FILTER_SANITIZE_STRING);
-	$title = filter_var($_POST['swiftbank_title'], FILTER_SANITIZE_STRING);
-	$footer = filter_var($_POST['swiftbank_footer'], FILTER_SANITIZE_STRING);
-	$currency = filter_var($_POST['swiftbank_currency'], FILTER_SANITIZE_STRING);
-	$savingsInterest = filter_var($_POST['swiftbank_savingsInterest'], FILTER_SANITIZE_STRING);
-	$minbal = filter_var($_POST['swiftbank_minbal'], FILTER_SANITIZE_STRING);
-	$pupdate = filter_var($_POST['swiftbank_pupdate'], FILTER_SANITIZE_STRING);
-	$minwit = filter_var($_POST['swiftbank_minwit'], FILTER_SANITIZE_STRING);
-	$smsfee = filter_var($_POST['swiftbank_smsfee'], FILTER_SANITIZE_STRING);
-	$loanfee = filter_var($_POST['swiftbank_loanfee'], FILTER_SANITIZE_STRING);
-	$fundtransfer = filter_var($_POST['swiftbank_fundtransfer'], FILTER_SANITIZE_STRING);
-	$transfee = filter_var($_POST['swiftbank_transfee'], FILTER_SANITIZE_STRING);
-	$domancy = filter_var($_POST['swiftbank_domancy'], FILTER_SANITIZE_STRING);
+	$id = swift_clean($_POST['swiftbank_id']);
+	$title = swift_clean($_POST['swiftbank_title']);
+	$footer = swift_clean($_POST['swiftbank_footer']);
+	$currency = swift_clean($_POST['swiftbank_currency']);
+	$savingsInterest = swift_clean($_POST['swiftbank_savingsInterest']);
+	$minbal = swift_clean($_POST['swiftbank_minbal']);
+	$pupdate = swift_clean($_POST['swiftbank_pupdate']);
+	$minwit = swift_clean($_POST['swiftbank_minwit']);
+	$smsfee = swift_clean($_POST['swiftbank_smsfee']);
+	$loanfee = swift_clean($_POST['swiftbank_loanfee']);
+	$fundtransfer = swift_clean($_POST['swiftbank_fundtransfer']);
+	$transfee = swift_clean($_POST['swiftbank_transfee']);
+	$domancy = swift_clean($_POST['swiftbank_domancy']);
 	$swiftbank_msg = mysqli_query($swiftbank_con,"UPDATE settings SET title='$title', footer='$footer', currency='$currency', savingsInterest='$savingsInterest', minbal='$minbal', minwit='$minwit', pupdate='$pupdate', smsfee='$smsfee', loanfee='$loanfee', fundtransfer='$fundtransfer', transfee='$transfee', domancy='$domancy' WHERE id='$id'");
 	if($swiftbank_msg)
 	{
@@ -33,7 +33,7 @@ if(isset($_POST['swiftbank_sitesettings'])){
 } 
 if(isset($_POST['swiftbank_gforms']))
 {	//updating user photo...
-	$id = filter_var($_POST['swiftbank_id'], FILTER_SANITIZE_STRING);
+	$id = swift_clean($_POST['swiftbank_id']);
 	$gform = swift_save_upload('gform', '../uploads/', 'doc');
 	if(!$gform){ swift_flash($gform === null ? 'Please choose a file to upload.' : $GLOBALS['swift_upload_error'], 'danger'); swift_redirect(); }
 	$swiftbank_ld=mysqli_query($swiftbank_con,"UPDATE settings SET gform='$gform' WHERE id='$id'");
@@ -45,7 +45,7 @@ if(isset($_POST['swiftbank_gforms']))
 	}
 	if(isset($_POST['swiftbank_logo']))
 {	//updating user photo...
-	$id = filter_var($_POST['swiftbank_id'], FILTER_SANITIZE_STRING);
+	$id = swift_clean($_POST['swiftbank_id']);
 	$file = swift_save_upload('file', '../uploads/', 'image');
 	if(!$file){ swift_flash($file === null ? 'Please choose a file to upload.' : $GLOBALS['swift_upload_error'], 'danger'); swift_redirect(); }
 	$swiftbank_sl=mysqli_query($swiftbank_con,"UPDATE settings SET file='$file' WHERE id='$id'");

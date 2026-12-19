@@ -10,11 +10,11 @@ include ('header.php');
 $swiftbank_accbalance ??= null;
 date_default_timezone_set('Africa/Lagos');
 if(isset($_POST['swiftbank_uptrans'])){//succeeded?...
-	$id = filter_var($_POST['swiftbank_id'], FILTER_SANITIZE_STRING);
-	$pending = filter_var($_POST['swiftbank_pending'], FILTER_SANITIZE_STRING);
-	$statuse = filter_var($_POST['swiftbank_statuse'], FILTER_SANITIZE_STRING);
-	$transref = filter_var($_POST['swiftbank_transref'], FILTER_SANITIZE_STRING);
-	$swiftbank_ab = filter_var($_POST['swiftbank_ab'], FILTER_SANITIZE_STRING);
+	$id = swift_clean($_POST['swiftbank_id']);
+	$pending = swift_clean($_POST['swiftbank_pending']);
+	$statuse = swift_clean($_POST['swiftbank_statuse']);
+	$transref = swift_clean($_POST['swiftbank_transref']);
+	$swiftbank_ab = swift_clean($_POST['swiftbank_ab']);
 	$sfname = $_SESSION['swiftbank_fname'];
 	$slname = $_SESSION['swiftbank_lname'];
 	$transby = "$sfname ' '$slname";
@@ -26,10 +26,10 @@ if(isset($_POST['swiftbank_uptrans'])){//succeeded?...
 	}
 }
 if(isset($_POST['swiftbank_failedtrans'])){//failed!...
-	$id = filter_var($_POST['swiftbank_id'], FILTER_SANITIZE_STRING);
-	$depositeAmount = filter_var($_POST['swiftbank_depositeAmount'], FILTER_SANITIZE_STRING);
-	$pending = filter_var($_POST['swiftbank_pending'], FILTER_SANITIZE_STRING);
-	$statuse = filter_var($_POST['swiftbank_statuse'], FILTER_SANITIZE_STRING);
+	$id = swift_clean($_POST['swiftbank_id']);
+	$depositeAmount = swift_clean($_POST['swiftbank_depositeAmount']);
+	$pending = swift_clean($_POST['swiftbank_pending']);
+	$statuse = swift_clean($_POST['swiftbank_statuse']);
 	$tbranch = $_SESSION['swiftbank_branch'];
 	$transfailed = mysqli_query($swiftbank_con,"UPDATE transactions SET depositeAmount='$depositeAmount', pending='$pending', statuse='$statuse', tbranch='$tbranch' WHERE id='$id'");
 	if($transfailed){

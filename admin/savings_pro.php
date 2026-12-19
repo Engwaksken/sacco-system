@@ -2,10 +2,10 @@
 include ('header.php');
 date_default_timezone_set('Africa/Nairobi');
 if(isset($_POST['swiftbank_add_savingspro'])){//adding savings package...
-	$id = filter_var($_POST['id'], FILTER_SANITIZE_STRING);
-	$packagen = filter_var($_POST['swiftbank_packagen'], FILTER_SANITIZE_STRING);
-	$pdescription = filter_var($_POST['swiftbank_pdescription'], FILTER_SANITIZE_STRING);
-	$pinterest = filter_var($_POST['swiftbank_pinterest'], FILTER_SANITIZE_STRING);
+	$id = swift_clean($_POST['id']);
+	$packagen = swift_clean($_POST['swiftbank_packagen']);
+	$pdescription = swift_clean($_POST['swiftbank_pdescription']);
+	$pinterest = swift_clean($_POST['swiftbank_pinterest']);
 	$swiftbank_lpdsresult = mysqli_query($swiftbank_con,"INSERT INTO savingspro(packagen,pdescription,pinterest) VALUES('$packagen','$pdescription','$pinterest')");
 	if($swiftbank_lpdsresult){
 		$swiftbank_dog_ = true;
@@ -13,11 +13,11 @@ if(isset($_POST['swiftbank_add_savingspro'])){//adding savings package...
 	}
 	}
 	if(isset($_POST['swiftbank_ed_savingspro'])){//editing savings package...
-	$id = filter_var($_POST['swiftbank_pid'], FILTER_SANITIZE_STRING);
-	$opkg = filter_var($_POST['swiftbank_opkg'], FILTER_SANITIZE_STRING);
-	$packagen = filter_var($_POST['swiftbank_packagens'], FILTER_SANITIZE_STRING);
-	$pdescription = filter_var($_POST['swiftbank_pdescriptions'], FILTER_SANITIZE_STRING);
-	$pinterest = filter_var($_POST['swiftbank_pinterests'], FILTER_SANITIZE_STRING);
+	$id = swift_clean($_POST['swiftbank_pid']);
+	$opkg = swift_clean($_POST['swiftbank_opkg']);
+	$packagen = swift_clean($_POST['swiftbank_packagens']);
+	$pdescription = swift_clean($_POST['swiftbank_pdescriptions']);
+	$pinterest = swift_clean($_POST['swiftbank_pinterests']);
 	$swiftbank_spdsresult = mysqli_query($swiftbank_con,"UPDATE savingspro SET packagen='$packagen', pdescription='$pdescription', pinterest='$pinterest' WHERE id='$id'");
 	$swiftbank_saccospdsresult = mysqli_query($swiftbank_con,"UPDATE sacco SET pkg='$packagen' WHERE pkg='$opkg'");
 	$swiftbank_transspdsresult = mysqli_query($swiftbank_con,"UPDATE transactions SET savingspkgtype='$packagen' WHERE savingspkgtype='$opkg'");

@@ -49,37 +49,37 @@ if($swiftbank_staffresult){
 	// updating staff info...
 		if(isset($_POST['swiftbank_update_staff']))
 	{
-		$id=filter_var($_POST['swiftbank_id'], FILTER_SANITIZE_STRING);
-		$fname=filter_var($_POST['swiftbank_fname'], FILTER_SANITIZE_STRING);
-		$lname=filter_var($_POST['swiftbank_lname'], FILTER_SANITIZE_STRING);
-		$dob=filter_var($_POST['swiftbank_dob'], FILTER_SANITIZE_STRING);
-		$gender=filter_var($_POST['swiftbank_gender'], FILTER_SANITIZE_STRING);
-		$address=filter_var($_POST['swiftbank_address'], FILTER_SANITIZE_STRING);
-		$phone=filter_var($_POST['swiftbank_phone'], FILTER_SANITIZE_STRING);
-		$state=filter_var($_POST['swiftbank_state'], FILTER_SANITIZE_STRING);
-		$email=filter_var($_POST['swiftbank_email'], FILTER_SANITIZE_STRING);
-		$qual=filter_var($_POST['swiftbank_qual'], FILTER_SANITIZE_STRING);
-		$emp_date=filter_var($_POST['swiftbank_emp_date'], FILTER_SANITIZE_STRING);
-		$salary=filter_var($_POST['swiftbank_salary'], FILTER_SANITIZE_STRING);
-		$prevemployer=filter_var($_POST['swiftbank_prevemployer'], FILTER_SANITIZE_STRING);
-		$guarantor=filter_var($_POST['swiftbank_guarantor'], FILTER_SANITIZE_STRING);
-		$gaddress=filter_var($_POST['swiftbank_gaddress'], FILTER_SANITIZE_STRING);
-		$gphone=filter_var($_POST['swiftbank_gphone'], FILTER_SANITIZE_STRING);
-		$branch=filter_var($_POST['swiftbank_branch'], FILTER_SANITIZE_STRING);
+		$id=swift_clean($_POST['swiftbank_id']);
+		$fname=swift_clean($_POST['swiftbank_fname']);
+		$lname=swift_clean($_POST['swiftbank_lname']);
+		$dob=swift_clean($_POST['swiftbank_dob']);
+		$gender=swift_clean($_POST['swiftbank_gender']);
+		$address=swift_clean($_POST['swiftbank_address']);
+		$phone=swift_clean($_POST['swiftbank_phone']);
+		$state=swift_clean($_POST['swiftbank_state']);
+		$email=swift_clean($_POST['swiftbank_email']);
+		$qual=swift_clean($_POST['swiftbank_qual']);
+		$emp_date=swift_clean($_POST['swiftbank_emp_date']);
+		$salary=swift_clean($_POST['swiftbank_salary']);
+		$prevemployer=swift_clean($_POST['swiftbank_prevemployer']);
+		$guarantor=swift_clean($_POST['swiftbank_guarantor']);
+		$gaddress=swift_clean($_POST['swiftbank_gaddress']);
+		$gphone=swift_clean($_POST['swiftbank_gphone']);
+		$branch=swift_clean($_POST['swiftbank_branch']);
 		$swiftbank_msg=mysqli_query($swiftbank_con,"UPDATE employees SET fname='$fname',lname='$lname',dob='$dob',gender='$gender',address='$address',phone='$phone',state='$state',email='$email',qual='$qual',emp_date='$emp_date',salary='$salary',prevemployer='$prevemployer',guarantor='$guarantor',gaddress='$gaddress',gphone='$gphone',branch='$branch' WHERE id='$id'");
 		if($swiftbank_msg)
 		{//updating user table with acc officer's name
-		$oldname = filter_var($_POST['oldname'], FILTER_SANITIZE_STRING);
-		$fname=filter_var($_POST['swiftbank_fname'], FILTER_SANITIZE_STRING);
-		$lname=filter_var($_POST['swiftbank_lname'], FILTER_SANITIZE_STRING);
+		$oldname = swift_clean($_POST['oldname']);
+		$fname=swift_clean($_POST['swiftbank_fname']);
+		$lname=swift_clean($_POST['swiftbank_lname']);
 		$newname="$fname $lname";
 		$swiftbank_msg=mysqli_query($swiftbank_con,"UPDATE users SET accofficer='$newname' WHERE accofficer='$oldname'");
 		if($swiftbank_msg)
 		{
 		{//updating user table with account officer's Added by
-		$oldname = filter_var($_POST['oldname'], FILTER_SANITIZE_STRING);
-		$fname=filter_var($_POST['swiftbank_fname'], FILTER_SANITIZE_STRING);
-		$lname=filter_var($_POST['swiftbank_lname'], FILTER_SANITIZE_STRING);
+		$oldname = swift_clean($_POST['oldname']);
+		$fname=swift_clean($_POST['swiftbank_fname']);
+		$lname=swift_clean($_POST['swiftbank_lname']);
 		$newname="$fname $lname";
 		$swiftbank_msg=mysqli_query($swiftbank_con,"UPDATE users SET addedby='$newname' WHERE addedby='$oldname'");
 		if($swiftbank_msg)
@@ -95,15 +95,15 @@ if($swiftbank_staffresult){
 		if(isset($_POST['swiftbank_update_roles']))
 	{
 		$id=$swiftbank_staffid;
-		$addcus=filter_var($_POST['swiftbank_addcus'], FILTER_SANITIZE_STRING);
-		$edcus=filter_var($_POST['swiftbank_edcus'], FILTER_SANITIZE_STRING);
-		$adddep=filter_var($_POST['swiftbank_adddep'], FILTER_SANITIZE_STRING);
-		$addwit=filter_var($_POST['swiftbank_addwit'], FILTER_SANITIZE_STRING);
-		$addloan=filter_var($_POST['swiftbank_addloan'], FILTER_SANITIZE_STRING);
-		$recrep=filter_var($_POST['swiftbank_recrep'], FILTER_SANITIZE_STRING);
-		$genrep=filter_var($_POST['swiftbank_genrep'], FILTER_SANITIZE_STRING);
-		$accmsg=filter_var($_POST['swiftbank_accmsg'], FILTER_SANITIZE_STRING);
-		$mgexp=filter_var($_POST['swiftbank_mgexp'], FILTER_SANITIZE_STRING);
+		$addcus=swift_clean($_POST['swiftbank_addcus']);
+		$edcus=swift_clean($_POST['swiftbank_edcus']);
+		$adddep=swift_clean($_POST['swiftbank_adddep']);
+		$addwit=swift_clean($_POST['swiftbank_addwit']);
+		$addloan=swift_clean($_POST['swiftbank_addloan']);
+		$recrep=swift_clean($_POST['swiftbank_recrep']);
+		$genrep=swift_clean($_POST['swiftbank_genrep']);
+		$accmsg=swift_clean($_POST['swiftbank_accmsg']);
+		$mgexp=swift_clean($_POST['swiftbank_mgexp']);
 		$swiftbank_rolemsg=mysqli_query($swiftbank_con,"UPDATE employees SET addcus='$addcus',edcus='$edcus',adddep='$adddep',addwit='$addwit',addloan='$addloan',recrep='$recrep',genrep='$genrep',accmsg='$accmsg',mgexp='$mgexp' WHERE id='$id'");
 		if($swiftbank_rolemsg)
 		{

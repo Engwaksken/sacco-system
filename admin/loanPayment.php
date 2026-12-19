@@ -5,17 +5,17 @@ $disabled ??= null;
 $swiftbank_dog_ ??= null;
 date_default_timezone_set('Africa/Nairobi');
 if(isset($_POST['swiftbank_alright'])){//verify loan repayment.......
-	$payment_id = filter_var($_POST['swiftbank_payment_id'], FILTER_SANITIZE_STRING);
-	$status = filter_var($_POST['swiftbank_status'], FILTER_SANITIZE_STRING);
-	$unverified = filter_var($_POST['swiftbank_unverified'], FILTER_SANITIZE_STRING);
+	$payment_id = swift_clean($_POST['swiftbank_payment_id']);
+	$status = swift_clean($_POST['swiftbank_status']);
+	$unverified = swift_clean($_POST['swiftbank_unverified']);
 	$sefname = $_SESSION['swiftbank_fname'];
 	$selname = $_SESSION['swiftbank_lname'];
 	$transby = "$sefname ' '$selname";
 	$lbranch = $_SESSION['swiftbank_branch'];
 	$swiftbank_msg=mysqli_query($swiftbank_con,"UPDATE payment SET status='$status', unverified='$unverified', transby='$transby', lbranch='$lbranch' WHERE payment_id='$payment_id'");
 	if($swiftbank_msg)
-{	$swiftbank_application_id = filter_var($_POST['swiftbank_application_id'], FILTER_SANITIZE_STRING);
-	$swiftbank_pay = filter_var($_POST['swiftbank_pay'], FILTER_SANITIZE_STRING);
+{	$swiftbank_application_id = swift_clean($_POST['swiftbank_application_id']);
+	$swiftbank_pay = swift_clean($_POST['swiftbank_pay']);
 	$swiftbank_ms=mysqli_query($swiftbank_con,"UPDATE borrowers SET amountPaid = amountPaid+$swiftbank_pay, paymentRequest=$swiftbank_pay , paytimes=paytimes+1 WHERE application_id = '$swiftbank_application_id'");
 	////////////////////////////////////////////////////
 	$swiftbank_dog_ = true;
@@ -23,9 +23,9 @@ if(isset($_POST['swiftbank_alright'])){//verify loan repayment.......
 	}
 }
 if(isset($_POST['swiftbank_decline'])){//decline payment
-	$payment_id = filter_var($_POST['swiftbank_payment_id'], FILTER_SANITIZE_STRING);
-	$status = filter_var($_POST['swiftbank_unverifiedstatus'], FILTER_SANITIZE_STRING);
-	$unverified = filter_var($_POST['swiftbank_unverifiedpay'], FILTER_SANITIZE_STRING);
+	$payment_id = swift_clean($_POST['swiftbank_payment_id']);
+	$status = swift_clean($_POST['swiftbank_unverifiedstatus']);
+	$unverified = swift_clean($_POST['swiftbank_unverifiedpay']);
 	$sefname = $_SESSION['swiftbank_fname'];
 	$selname = $_SESSION['swiftbank_lname'];
 	$transby = "$sefname ' '$selname";

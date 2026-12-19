@@ -6,15 +6,15 @@ include ('sidebar.php');
 date_default_timezone_set('Africa/Lagos');
 $adate=date('Y-m-d');
 	if(isset($_POST['swiftbank_send'])){;
-	$id = filter_var($_POST['id'], FILTER_SANITIZE_STRING);
-	$sender = filter_var($_POST['swiftbank_sender'], FILTER_SANITIZE_STRING);
-	$user = filter_var($_POST['swiftbank_user'], FILTER_SANITIZE_STRING);
-	$file = filter_var($_POST['swiftbank_file'], FILTER_SANITIZE_STRING);
-	$recipient = filter_var($_POST['swiftbank_recipient'], FILTER_SANITIZE_STRING);
+	$id = swift_clean($_POST['id']);
+	$sender = swift_clean($_POST['swiftbank_sender']);
+	$user = swift_clean($_POST['swiftbank_user']);
+	$file = swift_clean($_POST['swiftbank_file']);
+	$recipient = swift_clean($_POST['swiftbank_recipient']);
 	$subject = 'FIXED DEPOSIT REQUEST';
-	$amt = filter_var($_POST['swiftbank_amt'], FILTER_SANITIZE_STRING);
-	$emailbody = filter_var($_POST['swiftbank_emailbody'], FILTER_SANITIZE_STRING);
-	$posting_date = filter_var($_POST['swiftbank_posting_date'], FILTER_SANITIZE_STRING);
+	$amt = swift_clean($_POST['swiftbank_amt']);
+	$emailbody = swift_clean($_POST['swiftbank_emailbody']);
+	$posting_date = swift_clean($_POST['swiftbank_posting_date']);
 	$swiftbank_msg = mysqli_query($swiftbank_con,"INSERT INTO messages(sender,user,file,recipient,subject,emailbody,posting_date) values('$sender','$user','$file','$recipient','$subject','$emailbody','$posting_date')");
 	if($swiftbank_msg)
 	{

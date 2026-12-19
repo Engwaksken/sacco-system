@@ -13,29 +13,29 @@ if($_SESSION['swiftbank_addloan']!='Yes'){
 // Adding new loan...
 if(isset($_POST['swiftbank_addborrower']))
 {
-    $id=filter_var($_POST['id'], FILTER_SANITIZE_STRING);
-    $loanRequest=filter_var($_POST['swiftbank_loanRequest'], FILTER_SANITIZE_STRING);
-    $loanMonth=filter_var($_POST['swiftbank_loanMonth'], FILTER_SANITIZE_STRING);
-    $loanInterest=filter_var($_POST['swiftbank_loanInterest'], FILTER_SANITIZE_STRING);
-    $loantype=filter_var($_POST['swiftbank_loantype'], FILTER_SANITIZE_STRING);
-    $monthlyPay=filter_var($_POST['swiftbank_monthlyPay'], FILTER_SANITIZE_STRING);
-    $totalPay=filter_var($_POST['swiftbank_totalPay'], FILTER_SANITIZE_STRING);
-    $accno=filter_var($_POST['swiftbank_accno'], FILTER_SANITIZE_STRING);
-    $borrower=filter_var($_POST['swiftbank_borrower'], FILTER_SANITIZE_STRING);
-    $accofficer=filter_var($_POST['swiftbank_accofficer'], FILTER_SANITIZE_STRING);
-    $loanReason=filter_var($_POST['swiftbank_loanReason'], FILTER_SANITIZE_STRING);
-    $salary=filter_var($_POST['swiftbank_salary'], FILTER_SANITIZE_STRING);
-    $guarantor=filter_var($_POST['swiftbank_guarantor'], FILTER_SANITIZE_STRING);
-    $gaddress=filter_var($_POST['swiftbank_gaddress'], FILTER_SANITIZE_STRING);
-    $gphone=filter_var($_POST['swiftbank_gphone'], FILTER_SANITIZE_STRING);
-    $file=filter_var($_POST['file'], FILTER_SANITIZE_STRING);
-    $application_id=filter_var($_POST['swiftbank_application_id'], FILTER_SANITIZE_STRING);
-    $user_id=filter_var($_POST['swiftbank_user_id'], FILTER_SANITIZE_STRING);
-    $status=filter_var($_POST['swiftbank_status'], FILTER_SANITIZE_STRING);
+    $id=swift_clean($_POST['id']);
+    $loanRequest=swift_clean($_POST['swiftbank_loanRequest']);
+    $loanMonth=swift_clean($_POST['swiftbank_loanMonth']);
+    $loanInterest=swift_clean($_POST['swiftbank_loanInterest']);
+    $loantype=swift_clean($_POST['swiftbank_loantype']);
+    $monthlyPay=swift_clean($_POST['swiftbank_monthlyPay']);
+    $totalPay=swift_clean($_POST['swiftbank_totalPay']);
+    $accno=swift_clean($_POST['swiftbank_accno']);
+    $borrower=swift_clean($_POST['swiftbank_borrower']);
+    $accofficer=swift_clean($_POST['swiftbank_accofficer']);
+    $loanReason=swift_clean($_POST['swiftbank_loanReason']);
+    $salary=swift_clean($_POST['swiftbank_salary']);
+    $guarantor=swift_clean($_POST['swiftbank_guarantor']);
+    $gaddress=swift_clean($_POST['swiftbank_gaddress']);
+    $gphone=swift_clean($_POST['swiftbank_gphone']);
+    $file=swift_clean($_POST['file']);
+    $application_id=swift_clean($_POST['swiftbank_application_id']);
+    $user_id=swift_clean($_POST['swiftbank_user_id']);
+    $status=swift_clean($_POST['swiftbank_status']);
     $branch = $_SESSION['swiftbank_branch'];
-    $firstpay = filter_var($_POST['swiftbank_firstpay'], FILTER_SANITIZE_STRING);
-    $duedate = filter_var($_POST['swiftbank_duedate'], FILTER_SANITIZE_STRING);
-    $phoneno = filter_var($_POST['swiftbank_phoneno'], FILTER_SANITIZE_STRING);
+    $firstpay = swift_clean($_POST['swiftbank_firstpay']);
+    $duedate = swift_clean($_POST['swiftbank_duedate']);
+    $phoneno = swift_clean($_POST['swiftbank_phoneno']);
     $a=date('Y-m-d');
 
     $swiftbank_msg=mysqli_query($swiftbank_con,"INSERT INTO borrowers(loanRequest,loanMonth,loanInterest,loantype,monthlyPay,totalPay,accno,borrower,accofficer,loanReason,salary,guarantor,gaddress,gphone,application_id,user_id,status,file,posting_date,branch,firstpay,duedate,phoneno) 
@@ -47,7 +47,7 @@ if(isset($_POST['swiftbank_addborrower']))
         $swiftbank_res = mysqli_query($swiftbank_con,"SELECT * FROM users WHERE accno='$accno'");
         $swiftbank_num = mysqli_fetch_array($swiftbank_res);
         if($swiftbank_num){
-            $useremail = filter_var($swiftbank_num['email'], FILTER_SANITIZE_STRING);
+            $useremail = swift_clean($swiftbank_num['email']);
             $to = $useremail;
             $subject = "Loan Approved";
             $msg = "Your loan request has been approved. Login to see breakdown and track history. Thank you!";

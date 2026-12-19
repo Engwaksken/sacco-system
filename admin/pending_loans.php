@@ -7,9 +7,9 @@ date_default_timezone_set('Africa/Lagos');
 	$swiftbank_ldates = date("Y-m-t", strtotime($swiftbank_dts));
 //approve loan
 if(isset($_POST['swiftbank_alright'])){
-	$application_id = filter_var($_POST['swiftbank_application_id'], FILTER_SANITIZE_STRING);
-	$status = filter_var($_POST['swiftbank_status'], FILTER_SANITIZE_STRING);
-	$approvedAmount = filter_var($_POST['swiftbank_approvedAmount'], FILTER_SANITIZE_STRING);
+	$application_id = swift_clean($_POST['swiftbank_application_id']);
+	$status = swift_clean($_POST['swiftbank_status']);
+	$approvedAmount = swift_clean($_POST['swiftbank_approvedAmount']);
 	$declined = '';
 	$lbranch = $_SESSION['swiftbank_branch'];
 	$a=date('Y-m-d');
@@ -22,8 +22,8 @@ if($swiftbank_msg)
 }
 //decline loan...
 if(isset($_POST['swiftbank_decline'])){
-	$application_id = filter_var($_POST['swiftbank_application_id'], FILTER_SANITIZE_STRING);
-	$declined = filter_var($_POST['swiftbank_declined'], FILTER_SANITIZE_STRING);
+	$application_id = swift_clean($_POST['swiftbank_application_id']);
+	$declined = swift_clean($_POST['swiftbank_declined']);
 	$swiftbank_msg=mysqli_query($swiftbank_con,"UPDATE borrowers SET status='$declinestatus', declined='$declined' WHERE application_id='$application_id'");
 if($swiftbank_msg)
 {

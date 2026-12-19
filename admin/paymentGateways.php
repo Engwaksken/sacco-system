@@ -2,7 +2,7 @@
 include ('header.php');
 date_default_timezone_set('Africa/Lagos');
 if(isset($_POST['swiftbank_genable'])){//enable gateway...
-	$id = filter_var($_POST['swiftbank_gid'], FILTER_SANITIZE_STRING);
+	$id = swift_clean($_POST['swiftbank_gid']);
 	$status = '1';
 	$msgate = mysqli_query($swiftbank_con,"UPDATE gatesways SET status='$status' WHERE id='$id'");
 	if($msgate)
@@ -12,7 +12,7 @@ if(isset($_POST['swiftbank_genable'])){//enable gateway...
 	}
 }
 if(isset($_POST['swiftbank_gdisable'])){//disable gateway...
-	$id = filter_var($_POST['swiftbank_gid'], FILTER_SANITIZE_STRING);
+	$id = swift_clean($_POST['swiftbank_gid']);
 	$status = '0';
 	$msgate = mysqli_query($swiftbank_con,"UPDATE gatesways SET status='$status' WHERE id='$id'");
 	if($msgate)
@@ -22,8 +22,8 @@ if(isset($_POST['swiftbank_gdisable'])){//disable gateway...
 	}
 }
 if(isset($_POST['swiftbank_gsave'])){//settings...
-	$pub_key = filter_var($_POST['swiftbank_pub_key'], FILTER_SANITIZE_STRING);
-	$reg_email = filter_var($_POST['swiftbank_reg_email'], FILTER_SANITIZE_STRING);
+	$pub_key = swift_clean($_POST['swiftbank_pub_key']);
+	$reg_email = swift_clean($_POST['swiftbank_reg_email']);
 	$msgates = mysqli_query($swiftbank_con,"UPDATE gatesways SET pub_key='$pub_key', reg_email='$reg_email' WHERE gway='Card (PayStack)'");
 	if($msgates)
 	{

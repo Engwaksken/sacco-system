@@ -6,28 +6,28 @@ date_default_timezone_set('Africa/Lagos');
 $swiftbank_staff_idno = mt_rand();
 if(isset($_POST['swiftbank_addemp']))
 {
-	$id = filter_var($_POST['id'], FILTER_SANITIZE_STRING);
-	$staff_id=filter_var($_POST['swiftbank_staff_id'], FILTER_SANITIZE_STRING);
-	$fname=filter_var($_POST['swiftbank_fname'], FILTER_SANITIZE_STRING);
-	$lname=filter_var($_POST['swiftbank_lname'], FILTER_SANITIZE_STRING);
-	$dob=filter_var($_POST['swiftbank_dob'], FILTER_SANITIZE_STRING);
-	$gender=filter_var($_POST['swiftbank_gender'], FILTER_SANITIZE_STRING);
-	$address=filter_var($_POST['swiftbank_address'], FILTER_SANITIZE_STRING);
-	$phone=filter_var($_POST['swiftbank_phone'], FILTER_SANITIZE_STRING);
-	$state=filter_var($_POST['swiftbank_state'], FILTER_SANITIZE_STRING);
-	$email=filter_var($_POST['swiftbank_email'], FILTER_SANITIZE_STRING);
-	$qual=filter_var($_POST['swiftbank_qual'], FILTER_SANITIZE_STRING);
-	$emp_date=filter_var($_POST['swiftbank_emp_date'], FILTER_SANITIZE_STRING);
-	$salary=filter_var($_POST['swiftbank_salary'], FILTER_SANITIZE_STRING);
-	$prevemployer=filter_var($_POST['swiftbank_prevemployer'], FILTER_SANITIZE_STRING);
-	$guarantor=filter_var($_POST['swiftbank_guarantor'], FILTER_SANITIZE_STRING);
-	$gaddress=filter_var($_POST['swiftbank_gaddress'], FILTER_SANITIZE_STRING);
-	$gphone=filter_var($_POST['swiftbank_gphone'], FILTER_SANITIZE_STRING);
+	$id = swift_clean($_POST['id']);
+	$staff_id=swift_clean($_POST['swiftbank_staff_id']);
+	$fname=swift_clean($_POST['swiftbank_fname']);
+	$lname=swift_clean($_POST['swiftbank_lname']);
+	$dob=swift_clean($_POST['swiftbank_dob']);
+	$gender=swift_clean($_POST['swiftbank_gender']);
+	$address=swift_clean($_POST['swiftbank_address']);
+	$phone=swift_clean($_POST['swiftbank_phone']);
+	$state=swift_clean($_POST['swiftbank_state']);
+	$email=swift_clean($_POST['swiftbank_email']);
+	$qual=swift_clean($_POST['swiftbank_qual']);
+	$emp_date=swift_clean($_POST['swiftbank_emp_date']);
+	$salary=swift_clean($_POST['swiftbank_salary']);
+	$prevemployer=swift_clean($_POST['swiftbank_prevemployer']);
+	$guarantor=swift_clean($_POST['swiftbank_guarantor']);
+	$gaddress=swift_clean($_POST['swiftbank_gaddress']);
+	$gphone=swift_clean($_POST['swiftbank_gphone']);
 	$file = swift_save_upload('file', '../uploads/', 'image');
 	if(!$file){ swift_flash($file === null ? 'Please choose a file to upload.' : $GLOBALS['swift_upload_error'], 'danger'); swift_redirect(); }
 	$password=md5($_POST['swiftbank_password']);
 	$a=date('Y-m-d');
-	$branch=filter_var($_POST['swiftbank_branch'], FILTER_SANITIZE_STRING);
+	$branch=swift_clean($_POST['swiftbank_branch']);
 	$swiftbank_msg=mysqli_query($swiftbank_con,"INSERT INTO employees(fname,lname,dob,gender,address,phone,state,email,qual,emp_date,salary,prevemployer,guarantor,gaddress,gphone,file,password,posting_date,branch) values('$fname','$lname','$dob','$gender','$address','$phone','$state','$email','$qual','$emp_date','$salary','$prevemployer','$guarantor','$gaddress','$gphone','$file','$password','$a','$branch')");
 if($swiftbank_msg)
 {

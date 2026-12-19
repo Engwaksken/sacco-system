@@ -1,5 +1,6 @@
 <?php session_start();
 require_once('dbconnect.php');
+include_once(__DIR__.'/admin/swift_helpers.php');
 // defaults for values that are only set after an action (avoids PHP 8 warnings)
 $swiftbank_syslogo ??= null;
 date_default_timezone_set('Africa/Nairobi');
@@ -11,23 +12,23 @@ $swiftbank_suffix = substr(uniqid('', true), -3,8);
 if(isset($_POST['swiftbank_regsubmit']))
 {
     
-	$fname=filter_var($_POST['fname'], FILTER_SANITIZE_STRING);
-	$lname=filter_var($_POST['lname'], FILTER_SANITIZE_STRING);
+	$fname=swift_clean($_POST['fname']);
+	$lname=swift_clean($_POST['lname']);
 	
-	$birthdate=filter_var($_POST['birthdate'], FILTER_SANITIZE_STRING);
-	$gender=filter_var($_POST['gender'], FILTER_SANITIZE_STRING);
-	$state=filter_var($_POST['state'], FILTER_SANITIZE_STRING);
-	$contact=filter_var($_POST['contact'], FILTER_SANITIZE_STRING);
-		$nin=filter_var($_POST['nin'], FILTER_SANITIZE_STRING);
-		$nin_file=filter_var($_POST['nin_file'], FILTER_SANITIZE_STRING);
-	$occupation=filter_var($_POST['occupation'], FILTER_SANITIZE_STRING);
-	$address=filter_var($_POST['address'], FILTER_SANITIZE_STRING);
-	$bnk=filter_var($_POST['bnk'], FILTER_SANITIZE_STRING);
-	$bnkno=filter_var($_POST['accno'], FILTER_SANITIZE_STRING);
-	$accname=filter_var($_POST['accname'], FILTER_SANITIZE_STRING);
-	$nok=filter_var($_POST['nok'], FILTER_SANITIZE_STRING);
-	$nokrelationship=filter_var($_POST['nokrelationship'], FILTER_SANITIZE_STRING);
-	$nokcontact=filter_var($_POST['nokcontact'], FILTER_SANITIZE_STRING);
+	$birthdate=swift_clean($_POST['birthdate']);
+	$gender=swift_clean($_POST['gender']);
+	$state=swift_clean($_POST['state']);
+	$contact=swift_clean($_POST['contact']);
+		$nin=swift_clean($_POST['nin']);
+		$nin_file=swift_clean($_POST['nin_file']);
+	$occupation=swift_clean($_POST['occupation']);
+	$address=swift_clean($_POST['address']);
+	$bnk=swift_clean($_POST['bnk']);
+	$bnkno=swift_clean($_POST['accno']);
+	$accname=swift_clean($_POST['accname']);
+	$nok=swift_clean($_POST['nok']);
+	$nokrelationship=swift_clean($_POST['nokrelationship']);
+	$nokcontact=swift_clean($_POST['nokcontact']);
 	$email=filter_var(trim($_POST['email'] ?? ''), FILTER_VALIDATE_EMAIL) ? mysqli_real_escape_string($swiftbank_con, trim($_POST['email'])) : '';
 	$swiftb_suffix = $swiftbank_suffix;
 	$swiftb_prefix = $swiftbank_numbers;

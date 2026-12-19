@@ -8,22 +8,22 @@ date_default_timezone_set('Africa/Nairobi');
 	if(isset($_POST['swiftbank_update']))
 	{	//editing user profile...
 	$id = $_POST['id'];
-	$fname=filter_var($_POST['swiftbank_fname'], FILTER_SANITIZE_STRING);
-	$lname=filter_var($_POST['swiftbank_lname'], FILTER_SANITIZE_STRING);
-	$birthdate=filter_var($_POST['swiftbank_birthdate'], FILTER_SANITIZE_STRING);
-	$gender=filter_var($_POST['swiftbank_gender'], FILTER_SANITIZE_STRING);
-	$address=filter_var($_POST['swiftbank_address'], FILTER_SANITIZE_STRING);
-	$state=filter_var($_POST['swiftbank_state'], FILTER_SANITIZE_STRING);
-	$email=filter_var($_POST['swiftbank_email'], FILTER_SANITIZE_STRING);
-	$contact=filter_var($_POST['swiftbank_contact'], FILTER_SANITIZE_STRING);
-	$occupation=filter_var($_POST['swiftbank_occupation'], FILTER_SANITIZE_STRING);
+	$fname=swift_clean($_POST['swiftbank_fname']);
+	$lname=swift_clean($_POST['swiftbank_lname']);
+	$birthdate=swift_clean($_POST['swiftbank_birthdate']);
+	$gender=swift_clean($_POST['swiftbank_gender']);
+	$address=swift_clean($_POST['swiftbank_address']);
+	$state=swift_clean($_POST['swiftbank_state']);
+	$email=swift_clean($_POST['swiftbank_email']);
+	$contact=swift_clean($_POST['swiftbank_contact']);
+	$occupation=swift_clean($_POST['swiftbank_occupation']);
 	$contact1 = $swiftbank_usermob;
-	$bnk=filter_var($_POST['swiftbank_bnk'], FILTER_SANITIZE_STRING);
-	$bnkno=filter_var($_POST['swiftbank_bnkno'], FILTER_SANITIZE_STRING);
-	$accname=filter_var($_POST['swiftbank_accname'], FILTER_SANITIZE_STRING);
-	$nok=filter_var($_POST['swiftbank_nok'], FILTER_SANITIZE_STRING);
-	$nokrelationship=filter_var($_POST['swiftbank_nokrelationship'], FILTER_SANITIZE_STRING);
-	$nokcontact=filter_var($_POST['swiftbank_nokcontact'], FILTER_SANITIZE_STRING);
+	$bnk=swift_clean($_POST['swiftbank_bnk']);
+	$bnkno=swift_clean($_POST['swiftbank_bnkno']);
+	$accname=swift_clean($_POST['swiftbank_accname']);
+	$nok=swift_clean($_POST['swiftbank_nok']);
+	$nokrelationship=swift_clean($_POST['swiftbank_nokrelationship']);
+	$nokcontact=swift_clean($_POST['swiftbank_nokcontact']);
 	$password=md5($_POST['swiftbank_password']);
 	$veriphone = '';
 	if($contact==$contact1){
@@ -39,8 +39,8 @@ if($swiftbank_nsg)
 }
 if(isset($_POST['swiftbank_updatefile']))
 {	//updating user photo...
-	$id = filter_var($_POST['id'], FILTER_SANITIZE_STRING);
-	$accno=filter_var($_POST['swiftbank_accno'], FILTER_SANITIZE_STRING);
+	$id = swift_clean($_POST['id']);
+	$accno=swift_clean($_POST['swiftbank_accno']);
 	$file = swift_save_upload('file', 'uploads/', 'image');
 	if(!$file){ swift_flash($file === null ? 'Please choose a file to upload.' : $GLOBALS['swift_upload_error'], 'danger'); swift_redirect(); }
 	$swiftbank_msg=mysqli_query($swiftbank_con,"UPDATE borrowers SET file='$file' WHERE accno='$accno'");
@@ -56,7 +56,7 @@ if($swiftbank_msg)
 	$verimsg = rand ( 10000 , 99999 );
 if(isset($_POST['swiftbank_confveriphone'])){
     
-	$id = filter_var($_POST['id'], FILTER_SANITIZE_STRING);
+	$id = swift_clean($_POST['id']);
 	
 	$accno = $_SESSION['login'];
 	
@@ -200,11 +200,11 @@ function doPostRequest($url, $arr_params, $headers = array('Content-Type: applic
 //documents...
 if(isset($_POST['swiftbank_updocs']))
 		{	//uploading loan docs...
-						$id = filter_var($_POST['id'], FILTER_SANITIZE_STRING);
+						$id = swift_clean($_POST['id']);
 						$fn = $_SESSION['name'];
 						$ln = $_SESSION['name2'];
 						$usern = "$fn ' '$ln";
-						$docs_name=filter_var($_POST['swiftbank_docsname'], FILTER_SANITIZE_STRING);
+						$docs_name=swift_clean($_POST['swiftbank_docsname']);
 						$usernumb = $swiftbank_userrow['id'];
 						$useracc = $_SESSION['login'];
 						$file = swift_save_upload('file', 'user/', 'doc');

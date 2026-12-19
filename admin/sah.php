@@ -114,12 +114,12 @@ $swiftbank_biopic = htmlspecialchars($swiftbank_biorow['file'] ?? '', ENT_QUOTES
 	// Cash deposit...
 		if(isset($_POST['swiftbank_pay']))
 		{
-		$depositeAmounts=filter_var($_POST['swiftbank_depositeAmount'], FILTER_SANITIZE_STRING);
-		$methods=filter_var($_POST['swiftbank_method'], FILTER_SANITIZE_STRING);
-		$comments=filter_var($_POST['swiftbank_comment'], FILTER_SANITIZE_STRING);
-		$savingspkg=filter_var($_POST['swiftbank_accpkg'], FILTER_SANITIZE_STRING);
+		$depositeAmounts=swift_clean($_POST['swiftbank_depositeAmount']);
+		$methods=swift_clean($_POST['swiftbank_method']);
+		$comments=swift_clean($_POST['swiftbank_comment']);
+		$savingspkg=swift_clean($_POST['swiftbank_accpkg']);
 		if($methods=='Card (PayStack)'){
-		$id = filter_var($_POST['id'], FILTER_SANITIZE_STRING);
+		$id = swift_clean($_POST['id']);
 		$user = "$swiftbank_biofname $swiftbank_biolname";
 		$depositRequest = $depositeAmounts;
 		$method = 'PayStack';
@@ -145,12 +145,12 @@ $swiftbank_biopic = htmlspecialchars($swiftbank_biorow['file'] ?? '', ENT_QUOTES
 		}}
 		if(isset($_POST['swiftbank_payconf']))
 		{
-		$id = filter_var($_POST['id'], FILTER_SANITIZE_STRING);
+		$id = swift_clean($_POST['id']);
 		$user="$swiftbank_biofname $swiftbank_biolname";
-		$depositeAmount=filter_var($_POST['swiftbank_depositeAmount'], FILTER_SANITIZE_STRING);
-		$depositRequest=filter_var($_POST['swiftbank_depositeAmount'], FILTER_SANITIZE_STRING);
-		$method=filter_var($_POST['swiftbank_methods'], FILTER_SANITIZE_STRING);
-		$comment=filter_var($_POST['swiftbank_comments'], FILTER_SANITIZE_STRING);
+		$depositeAmount=swift_clean($_POST['swiftbank_depositeAmount']);
+		$depositRequest=swift_clean($_POST['swiftbank_depositeAmount']);
+		$method=swift_clean($_POST['swiftbank_methods']);
+		$comment=swift_clean($_POST['swiftbank_comments']);
 		$type='Deposit (Desk)';
 		$statuse='Completed';
 		$file=$swiftbank_biopic;
@@ -159,7 +159,7 @@ $swiftbank_biopic = htmlspecialchars($swiftbank_biorow['file'] ?? '', ENT_QUOTES
 		$savingsInterest=$swiftbank_savingsInterest;
 		$posting_date=date('Y-m-d');
 		$cum_int = $swiftbank_inttoday;
-		$savingspkgtype = filter_var($_POST['swiftbank_savingspkgtype'], FILTER_SANITIZE_STRING);
+		$savingspkgtype = swift_clean($_POST['swiftbank_savingspkgtype']);
 		if($savingspkgtype!='1'){
 			$cum_int = '0';
 		} 
@@ -199,27 +199,27 @@ $swiftbank_biopic = htmlspecialchars($swiftbank_biorow['file'] ?? '', ENT_QUOTES
 	// Confirm withdrawal...
 		if(isset($_POST['swiftbank_withdraw']))
 		{
-		$withdrawalAmount=filter_var($_POST['swiftbank_withdrawalAmount'], FILTER_SANITIZE_STRING);
-		$comment=filter_var($_POST['swiftbank_comment'], FILTER_SANITIZE_STRING);
-		$posting_date=filter_var($_POST['swiftbank_posting_date'], FILTER_SANITIZE_STRING);
+		$withdrawalAmount=swift_clean($_POST['swiftbank_withdrawalAmount']);
+		$comment=swift_clean($_POST['swiftbank_comment']);
+		$posting_date=swift_clean($_POST['swiftbank_posting_date']);
 		$swiftbank_confwithdraw = true;
 		}	
 		// Cash withdrawal...
 		if(isset($_POST['swiftbank_withdrawconf']))
 		{
-		$withdrawalAmount=filter_var($_POST['swiftbank_withdrawalAmount'], FILTER_SANITIZE_STRING);
-		$withdrawalRequest=filter_var($_POST['swiftbank_withdrawalAmount'], FILTER_SANITIZE_STRING);
-		$method=filter_var($_POST['swiftbank_method'], FILTER_SANITIZE_STRING);
-		$user=filter_var($_POST['swiftbank_user'], FILTER_SANITIZE_STRING);
-		$type=filter_var($_POST['swiftbank_type'], FILTER_SANITIZE_STRING);
-		$statuse=filter_var($_POST['swiftbank_statuse'], FILTER_SANITIZE_STRING);
-		$file=filter_var($_POST['swiftbank_file'], FILTER_SANITIZE_STRING);
-		$email=filter_var($_POST['swiftbank_email'], FILTER_SANITIZE_STRING);
-		$comment=filter_var($_POST['swiftbank_comment'], FILTER_SANITIZE_STRING);
-		$user_id=filter_var($_POST['swiftbank_user_id'], FILTER_SANITIZE_STRING);
-		$posting_date=filter_var($_POST['swiftbank_posting_date'], FILTER_SANITIZE_STRING);
-		$savingspkgtype = filter_var($_POST['swiftbank_savingspkgtype'], FILTER_SANITIZE_STRING);
-		$cum_int = filter_var($_POST['swiftbank_cum_int'], FILTER_SANITIZE_STRING);
+		$withdrawalAmount=swift_clean($_POST['swiftbank_withdrawalAmount']);
+		$withdrawalRequest=swift_clean($_POST['swiftbank_withdrawalAmount']);
+		$method=swift_clean($_POST['swiftbank_method']);
+		$user=swift_clean($_POST['swiftbank_user']);
+		$type=swift_clean($_POST['swiftbank_type']);
+		$statuse=swift_clean($_POST['swiftbank_statuse']);
+		$file=swift_clean($_POST['swiftbank_file']);
+		$email=swift_clean($_POST['swiftbank_email']);
+		$comment=swift_clean($_POST['swiftbank_comment']);
+		$user_id=swift_clean($_POST['swiftbank_user_id']);
+		$posting_date=swift_clean($_POST['swiftbank_posting_date']);
+		$savingspkgtype = swift_clean($_POST['swiftbank_savingspkgtype']);
+		$cum_int = swift_clean($_POST['swiftbank_cum_int']);
 		$sfname = $_SESSION['swiftbank_fname'];
 		$slname = $_SESSION['swiftbank_lname'];
 		$transby = "$sfname ' '$slname";
@@ -249,18 +249,18 @@ $swiftbank_biopic = htmlspecialchars($swiftbank_biorow['file'] ?? '', ENT_QUOTES
 	// Withdrawing savings interest...
 		if(isset($_POST['swiftbank_withdrawint']))
 		{
-		$withdrawalAmount=filter_var($_POST['swiftbank_withdrawalAmount'], FILTER_SANITIZE_STRING);
-		$withdrawalRequest=filter_var($_POST['swiftbank_withdrawalAmount'], FILTER_SANITIZE_STRING);
-		$with_int=filter_var($_POST['swiftbank_withdrawalAmount'], FILTER_SANITIZE_STRING);
-		$method=filter_var($_POST['swiftbank_method'], FILTER_SANITIZE_STRING);
-		$user=filter_var($_POST['swiftbank_user'], FILTER_SANITIZE_STRING);
-		$type=filter_var($_POST['swiftbank_type'], FILTER_SANITIZE_STRING);
-		$statuse=filter_var($_POST['swiftbank_statuse'], FILTER_SANITIZE_STRING);
-		$file=filter_var($_POST['swiftbank_file'], FILTER_SANITIZE_STRING);
-		$email=filter_var($_POST['swiftbank_email'], FILTER_SANITIZE_STRING);
-		$comment=filter_var($_POST['swiftbank_comment'], FILTER_SANITIZE_STRING);
-		$user_id=filter_var($_POST['swiftbank_user_id'], FILTER_SANITIZE_STRING);
-		$posting_date=filter_var($_POST['swiftbank_posting_date'], FILTER_SANITIZE_STRING);
+		$withdrawalAmount=swift_clean($_POST['swiftbank_withdrawalAmount']);
+		$withdrawalRequest=swift_clean($_POST['swiftbank_withdrawalAmount']);
+		$with_int=swift_clean($_POST['swiftbank_withdrawalAmount']);
+		$method=swift_clean($_POST['swiftbank_method']);
+		$user=swift_clean($_POST['swiftbank_user']);
+		$type=swift_clean($_POST['swiftbank_type']);
+		$statuse=swift_clean($_POST['swiftbank_statuse']);
+		$file=swift_clean($_POST['swiftbank_file']);
+		$email=swift_clean($_POST['swiftbank_email']);
+		$comment=swift_clean($_POST['swiftbank_comment']);
+		$user_id=swift_clean($_POST['swiftbank_user_id']);
+		$posting_date=swift_clean($_POST['swiftbank_posting_date']);
 		$sfname = $_SESSION['swiftbank_fname'];
 		$slname = $_SESSION['swiftbank_lname'];
 		$transby = "$sfname ' '$slname";
@@ -283,34 +283,34 @@ $swiftbank_biopic = htmlspecialchars($swiftbank_biorow['file'] ?? '', ENT_QUOTES
 	//Transfering fund...
 		if(isset($_POST['swiftbank_etransfer']))
 		{
-		$email=filter_var($_POST['swiftbank_email'], FILTER_SANITIZE_STRING);
+		$email=swift_clean($_POST['swiftbank_email']);
 		$swiftbank_restrans = mysqli_query($swiftbank_con,"SELECT * FROM users WHERE accno='$email'");
 		$swiftbank_numtrans=mysqli_fetch_array($swiftbank_restrans);
 		if($swiftbank_numtrans>0){
 		$fn = htmlspecialchars($swiftbank_numtrans['fname'], ENT_QUOTES, 'UTF-8');
 		$ln = htmlspecialchars($swiftbank_numtrans['lname'], ENT_QUOTES, 'UTF-8');
-		$email=filter_var($_POST['swiftbank_email'], FILTER_SANITIZE_STRING);
-		$depositRequest=filter_var($_POST['swiftbank_depositRequest'], FILTER_SANITIZE_STRING);
+		$email=swift_clean($_POST['swiftbank_email']);
+		$depositRequest=swift_clean($_POST['swiftbank_depositRequest']);
 		$user = "$fn ' '$ln";
 		$swiftbank_conftrans = true;
 		}}
 	//confirm transfering fund...
 		if(isset($_POST['swiftbank_etransferconf']))
 		{
-		$email=filter_var($_POST['swiftbank_email'], FILTER_SANITIZE_STRING);
+		$email=swift_clean($_POST['swiftbank_email']);
 		$swiftbank_restrans = mysqli_query($swiftbank_con,"SELECT * FROM users WHERE accno='$email'");
 		$swiftbank_numtrans=mysqli_fetch_array($swiftbank_restrans);
 		if($swiftbank_numtrans>0){
 		$fn = htmlspecialchars($swiftbank_numtrans['fname'], ENT_QUOTES, 'UTF-8');
 		$ln = htmlspecialchars($swiftbank_numtrans['lname'], ENT_QUOTES, 'UTF-8');
-		$email=filter_var($_POST['swiftbank_email'], FILTER_SANITIZE_STRING);
-		$depositRequest=filter_var($_POST['swiftbank_depositRequest'], FILTER_SANITIZE_STRING);
-		$depositeAmount=filter_var($_POST['swiftbank_depositRequest'], FILTER_SANITIZE_STRING);
-		$method=filter_var($_POST['swiftbank_method'], FILTER_SANITIZE_STRING);
-		$type=filter_var($_POST['swiftbank_type'], FILTER_SANITIZE_STRING);
-		$statuse=filter_var($_POST['swiftbank_statuse'], FILTER_SANITIZE_STRING);
+		$email=swift_clean($_POST['swiftbank_email']);
+		$depositRequest=swift_clean($_POST['swiftbank_depositRequest']);
+		$depositeAmount=swift_clean($_POST['swiftbank_depositRequest']);
+		$method=swift_clean($_POST['swiftbank_method']);
+		$type=swift_clean($_POST['swiftbank_type']);
+		$statuse=swift_clean($_POST['swiftbank_statuse']);
 		$user = "$fn ' '$ln";
-		$file=filter_var($_POST['swiftbank_file'], FILTER_SANITIZE_STRING);
+		$file=swift_clean($_POST['swiftbank_file']);
 		$a=date('Y-m-d');
 		$sfname = $_SESSION['swiftbank_fname'];
 		$slname = $_SESSION['swiftbank_lname'];
@@ -320,24 +320,24 @@ $swiftbank_biopic = htmlspecialchars($swiftbank_biorow['file'] ?? '', ENT_QUOTES
 		$swiftbank_msgtrans=mysqli_query($swiftbank_con,"INSERT INTO  transactions(email,depositRequest,depositeAmount,type,method,statuse,user,posting_date,file,transby,transcode,tbranch) VALUES('$email','$depositRequest','$depositeAmount','$type','$method','$statuse','$user','$a','$file','$transby','$transcode','$tbranch')");
 		if($swiftbank_msgtrans)
 		{
-		$email=filter_var($_POST['swiftbank_email'], FILTER_SANITIZE_STRING);
+		$email=swift_clean($_POST['swiftbank_email']);
 		$swiftbank_restra = mysqli_query($swiftbank_con,"SELECT * FROM users WHERE accno='$email'");
 		$swiftbank_numtra=mysqli_fetch_array($swiftbank_restra);
 		if($swiftbank_numtra>0){
 		$fn = htmlspecialchars($swiftbank_numtrans['fname'], ENT_QUOTES, 'UTF-8');
 		$ln = htmlspecialchars($swiftbank_numtrans['lname'], ENT_QUOTES, 'UTF-8');
-		$depositRequest=filter_var($_POST['swiftbank_depositRequest'], FILTER_SANITIZE_STRING);
-		$sent=filter_var($_POST['swiftbank_depositRequest'], FILTER_SANITIZE_STRING);
-		$method=filter_var($_POST['swiftbank_method'], FILTER_SANITIZE_STRING);
-		$type=filter_var($_POST['swiftbank_outgoing'], FILTER_SANITIZE_STRING);
-		$statuse=filter_var($_POST['swiftbank_statuse'], FILTER_SANITIZE_STRING);
-		$file=filter_var($_POST['swiftbank_file'], FILTER_SANITIZE_STRING);
+		$depositRequest=swift_clean($_POST['swiftbank_depositRequest']);
+		$sent=swift_clean($_POST['swiftbank_depositRequest']);
+		$method=swift_clean($_POST['swiftbank_method']);
+		$type=swift_clean($_POST['swiftbank_outgoing']);
+		$statuse=swift_clean($_POST['swiftbank_statuse']);
+		$file=swift_clean($_POST['swiftbank_file']);
 		$a=date('Y-m-d');
-		$sender=filter_var($_POST['swiftbank_user_id'], FILTER_SANITIZE_STRING);
-		$email=filter_var($_POST['swiftbank_accno'], FILTER_SANITIZE_STRING);
-		$user = filter_var($_POST['swiftbank_user'], FILTER_SANITIZE_STRING);
+		$sender=swift_clean($_POST['swiftbank_user_id']);
+		$email=swift_clean($_POST['swiftbank_accno']);
+		$user = swift_clean($_POST['swiftbank_user']);
 		$euser = "$fn ' '$ln";
-		$cum_int = filter_var($_POST['swiftbank_cum_int'], FILTER_SANITIZE_STRING);
+		$cum_int = swift_clean($_POST['swiftbank_cum_int']);
 		$sfname = $_SESSION['swiftbank_fname'];
 		$slname = $_SESSION['swiftbank_lname'];
 		$transby = "$sfname ' '$slname";
@@ -355,13 +355,13 @@ $swiftbank_biopic = htmlspecialchars($swiftbank_biorow['file'] ?? '', ENT_QUOTES
 		}}
 	//approve deposit...
 	if(isset($_POST['swiftbank_approve'])){
-		$id = filter_var($_POST['swiftbank_id'], FILTER_SANITIZE_STRING);
-		$depositeAmount = filter_var($_POST['swiftbank_depositeAmount'], FILTER_SANITIZE_STRING);
-		$withdrawalAmount = filter_var($_POST['swiftbank_withdrawalAmount'], FILTER_SANITIZE_STRING);
-		$statuse = filter_var($_POST['swiftbank_statuse'], FILTER_SANITIZE_STRING);
-		$pending = filter_var($_POST['swiftbank_pending'], FILTER_SANITIZE_STRING);
-		$interest = filter_var($_POST['swiftbank_interest'], FILTER_SANITIZE_STRING);
-		$interestr = filter_var($_POST['swiftbank_interestr'], FILTER_SANITIZE_STRING);
+		$id = swift_clean($_POST['swiftbank_id']);
+		$depositeAmount = swift_clean($_POST['swiftbank_depositeAmount']);
+		$withdrawalAmount = swift_clean($_POST['swiftbank_withdrawalAmount']);
+		$statuse = swift_clean($_POST['swiftbank_statuse']);
+		$pending = swift_clean($_POST['swiftbank_pending']);
+		$interest = swift_clean($_POST['swiftbank_interest']);
+		$interestr = swift_clean($_POST['swiftbank_interestr']);
 		$sfname = $_SESSION['swiftbank_fname'];
 		$slname = $_SESSION['swiftbank_lname'];
 		$transby = "$sfname ' '$slname";
@@ -374,11 +374,11 @@ $swiftbank_biopic = htmlspecialchars($swiftbank_biorow['file'] ?? '', ENT_QUOTES
 	}
 	//declining deposit...
 	if(isset($_POST['swiftbank_decline'])){
-		$id = filter_var($_POST['swiftbank_id'], FILTER_SANITIZE_STRING);
-		$pending = filter_var($_POST['swiftbank_declined'], FILTER_SANITIZE_STRING);
-		$depositeAmount = filter_var($_POST['swiftbank_declineDeposit'], FILTER_SANITIZE_STRING);
-		$comment = filter_var($_POST['swiftbank_comment'], FILTER_SANITIZE_STRING);
-		$statuse = filter_var($_POST['swiftbank_declineStatuse'], FILTER_SANITIZE_STRING);
+		$id = swift_clean($_POST['swiftbank_id']);
+		$pending = swift_clean($_POST['swiftbank_declined']);
+		$depositeAmount = swift_clean($_POST['swiftbank_declineDeposit']);
+		$comment = swift_clean($_POST['swiftbank_comment']);
+		$statuse = swift_clean($_POST['swiftbank_declineStatuse']);
 		$sfname = $_SESSION['swiftbank_fname'];
 		$slname = $_SESSION['swiftbank_lname'];
 		$transby = "$sfname ' '$slname";
@@ -391,7 +391,7 @@ $swiftbank_biopic = htmlspecialchars($swiftbank_biorow['file'] ?? '', ENT_QUOTES
 	}
 	//deleting account...
 	if(isset($_POST['swiftbank_deletuacc'])){
-		$ids = filter_var($_POST['sawiftbank_aids'], FILTER_SANITIZE_STRING);
+		$ids = swift_clean($_POST['sawiftbank_aids']);
 		$swiftbank_uaids=mysqli_query($swiftbank_con,"DELETE FROM sacco WHERE id='$ids'");
 	if($swiftbank_uaids)
 	{

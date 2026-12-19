@@ -34,7 +34,7 @@ if(isset($_POST['swiftbank_ps'])){
 		<?php if($swiftbank_guard == true): ?>
 		  <?php 
 		 if(isset($_POST['swiftbank_ps'])){
-		$id = filter_var($_POST['swift_id'], FILTER_SANITIZE_STRING);
+		$id = swift_clean($_POST['swift_id']);
 		$swiftbank_retpay= mysqli_query($swiftbank_con,"SELECT * FROM payrolls WHERE id='$id'");
 		$swiftbank_numpay=mysqli_fetch_array($swiftbank_retpay);
 		if($swiftbank_numpay>0)

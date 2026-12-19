@@ -6,9 +6,9 @@ date_default_timezone_set('Africa/Lagos');
 $swiftbank_transcode = mt_rand();
 //approve withdrawal...
 if(isset($_POST['swiftbank_approve'])){
-	$swiftbank_id = filter_var($_POST['swiftbank_id'], FILTER_SANITIZE_STRING);
-	$swiftbank_email = filter_var($_POST['swiftbank_email'], FILTER_SANITIZE_STRING);
-	$withdrawalAmount = filter_var($_POST['swiftbank_withdrawalAmount'], FILTER_SANITIZE_STRING);
+	$swiftbank_id = swift_clean($_POST['swiftbank_id']);
+	$swiftbank_email = swift_clean($_POST['swiftbank_email']);
+	$withdrawalAmount = swift_clean($_POST['swiftbank_withdrawalAmount']);
 	//getting money deposited so far...
 	$swiftbank_dep= mysqli_query($swiftbank_con,"SELECT SUM(depositeAmount) AS totalsum FROM transactions WHERE email='$swiftbank_email'");
 	$swiftbank_deprows = mysqli_fetch_assoc($swiftbank_dep); 
@@ -39,13 +39,13 @@ if(isset($_POST['swiftbank_approve'])){
 	$swiftbank_exps = $swiftbank_withsums+$swiftbank_transfsums+$transactsum+$minsum;
 	$swiftbank_accbalance = $swiftbank_depsums-$swiftbank_exps;
 	if($withdrawalAmount<=$swiftbank_accbalance){
-	$id = filter_var($_POST['swiftbank_id'], FILTER_SANITIZE_STRING);
-	$depositeAmount = filter_var($_POST['swiftbank_depositeAmount'], FILTER_SANITIZE_STRING);
-	$withdrawalAmount = filter_var($_POST['swiftbank_withdrawalAmount'], FILTER_SANITIZE_STRING);
-	$statuse = filter_var($_POST['swiftbank_statuse'], FILTER_SANITIZE_STRING);
-	$pending = filter_var($_POST['swiftbank_pending'], FILTER_SANITIZE_STRING);
-	$interest = filter_var($_POST['swiftbank_interest'], FILTER_SANITIZE_STRING);
-	$interestr = filter_var($_POST['swiftbank_interestr'], FILTER_SANITIZE_STRING);
+	$id = swift_clean($_POST['swiftbank_id']);
+	$depositeAmount = swift_clean($_POST['swiftbank_depositeAmount']);
+	$withdrawalAmount = swift_clean($_POST['swiftbank_withdrawalAmount']);
+	$statuse = swift_clean($_POST['swiftbank_statuse']);
+	$pending = swift_clean($_POST['swiftbank_pending']);
+	$interest = swift_clean($_POST['swiftbank_interest']);
+	$interestr = swift_clean($_POST['swiftbank_interestr']);
 	$sfname = $_SESSION['swiftbank_fname'];
 	$slname = $_SESSION['swiftbank_lname'];
 	$transby = "$sfname ' '$slname";
@@ -58,10 +58,10 @@ if($swiftbank_msg)
 	$swiftbank_alert_ = 'Withdrawal approved';
 	}
 	}else{
-	$id = filter_var($_POST['swiftbank_id'], FILTER_SANITIZE_STRING);
-	$pending = filter_var($_POST['swiftbank_declined'], FILTER_SANITIZE_STRING);
-	$withdrawalAmount = filter_var($_POST['swiftbank_declineWithdrawal'], FILTER_SANITIZE_STRING);
-	$statuse = filter_var($_POST['swiftbank_declineStatuse'], FILTER_SANITIZE_STRING);
+	$id = swift_clean($_POST['swiftbank_id']);
+	$pending = swift_clean($_POST['swiftbank_declined']);
+	$withdrawalAmount = swift_clean($_POST['swiftbank_declineWithdrawal']);
+	$statuse = swift_clean($_POST['swiftbank_declineStatuse']);
 	$cmt = 'INSUFFICIENT_FUND';
 	$sfname = $_SESSION['swiftbank_fname'];
 	$slname = $_SESSION['swiftbank_lname'];
@@ -73,11 +73,11 @@ if($swiftbank_msg)
 	}
 }
 if(isset($_POST['swiftbank_decline'])){//declining withdrawal...
-	$id = filter_var($_POST['swiftbank_id'], FILTER_SANITIZE_STRING);
-	$pending = filter_var($_POST['swiftbank_declined'], FILTER_SANITIZE_STRING);
-	$withdrawalAmount = filter_var($_POST['swiftbank_declineWithdrawal'], FILTER_SANITIZE_STRING);
-	$statuse = filter_var($_POST['swiftbank_declineStatuse'], FILTER_SANITIZE_STRING);
-	$cmt = filter_var($_POST['swiftbank_cmt'], FILTER_SANITIZE_STRING);
+	$id = swift_clean($_POST['swiftbank_id']);
+	$pending = swift_clean($_POST['swiftbank_declined']);
+	$withdrawalAmount = swift_clean($_POST['swiftbank_declineWithdrawal']);
+	$statuse = swift_clean($_POST['swiftbank_declineStatuse']);
+	$cmt = swift_clean($_POST['swiftbank_cmt']);
 	$sfname = $_SESSION['swiftbank_fname'];
 	$slname = $_SESSION['swiftbank_lname'];
 	$transby = "$sfname ' '$slname";

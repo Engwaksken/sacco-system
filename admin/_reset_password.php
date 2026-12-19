@@ -1,6 +1,7 @@
 <?php
 session_start();
 require_once('dbconnect.php');
+include_once(__DIR__.'/swift_helpers.php');
 //system settings...
 	$swiftbank_sysset=mysqli_query($swiftbank_con, "SELECT * FROM settings");
 	if($swiftbank_sysset){
@@ -17,14 +18,14 @@ require_once('dbconnect.php');
 	//eneter email to reset password
 if(isset($_POST['swiftbank_resetpas']))
 	{
-	$id = filter_var($_POST['id'], FILTER_SANITIZE_STRING);
-	$email=filter_var($_POST['swiftbank_email'], FILTER_SANITIZE_STRING);
+	$id = swift_clean($_POST['id']);
+	$email=swift_clean($_POST['swiftbank_email']);
 	$swiftbank_ret= mysqli_query($swiftbank_con,"SELECT * FROM employees WHERE email='$email'");
 	$swiftbank_num=mysqli_fetch_array($swiftbank_ret);
 if($swiftbank_num>0)
 	{
 	$swiftbank_pin = mt_rand();
-	$email=filter_var($_POST['swiftbank_email'], FILTER_SANITIZE_STRING);
+	$email=swift_clean($_POST['swiftbank_email']);
 	$passky=$swiftbank_pin;
 	$swiftbank_msg=mysqli_query($swiftbank_con,"INSERT INTO  passreset(email,passky) VALUES('$email','$passky')");
 if($swiftbank_msg){
@@ -49,9 +50,9 @@ if($swiftbank_msg){
 //confirm PIN sent to user's email
 if(isset($_POST['swiftbank_confirm1']))
 {
-	$passky = filter_var($_POST['swiftbank_passky'], FILTER_SANITIZE_STRING);
-	$password = filter_var($_POST['swiftbank_password'], FILTER_SANITIZE_STRING);
-	$password2 = filter_var($_POST['swiftbank_password2'], FILTER_SANITIZE_STRING);
+	$passky = swift_clean($_POST['swiftbank_passky']);
+	$password = swift_clean($_POST['swiftbank_password']);
+	$password2 = swift_clean($_POST['swiftbank_password2']);
 	if($password!=$password2) //checking whether passwords match
 	{
 		$swiftbank_failure = 'Passwords did not match';

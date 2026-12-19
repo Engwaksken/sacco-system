@@ -8,9 +8,9 @@ $user_accno= $_SESSION['login'];////////////////////////////////////////////////
 $swiftbank_resultb=mysqli_query($swiftbank_con, "SELECT * FROM users WHERE accno=$user_accno");
 if($swiftbank_resultb){//fetching user info...
 		$swiftbank_row = $swiftbank_resultb->fetch_array();
-		$swiftbank_bnk = htmlspecialchars($swiftbank_row['bnk'], FILTER_SANITIZE_STRING);
-		$swiftbank_bnkno = htmlspecialchars($swiftbank_row['bnkno'], FILTER_SANITIZE_STRING);
-		$swiftbank_accname = htmlspecialchars($swiftbank_row['accname'], FILTER_SANITIZE_STRING);
+		$swiftbank_bnk = htmlspecialchars($swiftbank_row['bnk'], ENT_QUOTES, 'UTF-8');
+		$swiftbank_bnkno = htmlspecialchars($swiftbank_row['bnkno'], ENT_QUOTES, 'UTF-8');
+		$swiftbank_accname = htmlspecialchars($swiftbank_row['accname'], ENT_QUOTES, 'UTF-8');
 }
 ///////////////////////withdraw money...
 if(isset($_POST['swiftbank_withdraw']))

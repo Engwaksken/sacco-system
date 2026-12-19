@@ -2,9 +2,9 @@
 include ('header.php');
 date_default_timezone_set('Africa/Nairobi');
 if(isset($_POST['swiftbank_savesett'])){
-	$id = filter_var($_POST['swiftbank_id'], FILTER_SANITIZE_STRING);
-	$susername = filter_var($_POST['swiftbank_susername'], FILTER_SANITIZE_STRING);
-	$sapi = filter_var($_POST['swiftbank_sapi'], FILTER_SANITIZE_STRING);
+	$id = swift_clean($_POST['swiftbank_id']);
+	$susername = swift_clean($_POST['swiftbank_susername']);
+	$sapi = swift_clean($_POST['swiftbank_sapi']);
 	$swiftbank_smsg = mysqli_query($swiftbank_con,"UPDATE settings SET susername='$susername', sapi='$sapi' WHERE id='$id'");
 	if($swiftbank_smsg)
 	{

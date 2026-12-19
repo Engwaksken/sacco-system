@@ -28,13 +28,13 @@ if($swiftbank_msgresult){
 	}
 	if(isset($_POST['swiftbank_send'])){;
 		$id = $_POST['id'];
-		$sender = filter_var($_POST['swiftbank_sender'], FILTER_SANITIZE_STRING);
-		$user = filter_var($_POST['swiftbank_user'], FILTER_SANITIZE_STRING);
-		$file = filter_var($_POST['swiftbank_file'], FILTER_SANITIZE_STRING);
-		$recipient = filter_var($_POST['swiftbank_recipient'], FILTER_SANITIZE_STRING);
-		$subject = filter_var($_POST['swiftbank_subject'], FILTER_SANITIZE_STRING);
-		$emailbody = filter_var($_POST['swiftbank_emailbody'], FILTER_SANITIZE_STRING);
-		$posting_date = filter_var($_POST['swiftbank_posting_date'], FILTER_SANITIZE_STRING);
+		$sender = swift_clean($_POST['swiftbank_sender']);
+		$user = swift_clean($_POST['swiftbank_user']);
+		$file = swift_clean($_POST['swiftbank_file']);
+		$recipient = swift_clean($_POST['swiftbank_recipient']);
+		$subject = swift_clean($_POST['swiftbank_subject']);
+		$emailbody = swift_clean($_POST['swiftbank_emailbody']);
+		$posting_date = swift_clean($_POST['swiftbank_posting_date']);
 		$swiftbank_msg = mysqli_query($swiftbank_con,"INSERT INTO messages(sender,user,file,recipient,cc,subject,emailbody,posting_date) values('$sender','$user','$file','$recipient','$cc','$subject','$emailbody','$posting_date')");
 		if($swiftbank_msg)
 		{

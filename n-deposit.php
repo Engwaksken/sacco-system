@@ -8,7 +8,7 @@ include ('sidebar.php');
 $swiftbank_transcode = mt_rand();
 $rand = substr(uniqid('', true), -5);
 if(isset($_POST['swiftbank_paynow'])){
-	$depositRequest=filter_var($_POST['swiftbank_depositRequest'], FILTER_SANITIZE_STRING);
+	$depositRequest=swift_clean($_POST['swiftbank_depositRequest']);
 	$method=$_POST['swiftbank_method'];
 	if($method=='Bank Transfer'){
 	$swiftbank_conf_ = true;
@@ -18,18 +18,18 @@ if(isset($_POST['swiftbank_paynow'])){
 	$fn = $_SESSION['name'];
 	$ln = $_SESSION['name2'];
 	$user = "$fn ' '$ln";
-	$depositRequest=filter_var($_POST['swiftbank_depositRequest'], FILTER_SANITIZE_STRING);
+	$depositRequest=swift_clean($_POST['swiftbank_depositRequest']);
 	$method='PayStack';
 	$type='Deposit (Card)';
 	$pending='Failed';
 	$file=$_SESSION['userphoto'];
-	$user_id=filter_var($_POST['swiftbank_user_id'], FILTER_SANITIZE_STRING);
+	$user_id=swift_clean($_POST['swiftbank_user_id']);
 	$email=$_SESSION['login'] ;
-	$savingsInterest=filter_var($_POST['swiftbank_savingsInterest'], FILTER_SANITIZE_STRING);
+	$savingsInterest=swift_clean($_POST['swiftbank_savingsInterest']);
 	$a=date('Y-m-d');
 	$interestr=$_POST['depositRequest']*$savingsInterest/100;
 	$cum_int = $inttoday;
-	$savingspkgtype=filter_var($_POST['swiftbank_accpkg'], FILTER_SANITIZE_STRING);
+	$savingspkgtype=swift_clean($_POST['swiftbank_accpkg']);
 	if($savingspkgtype!='1'){
 			$cum_int = '0';
 		} 
@@ -47,18 +47,18 @@ if(isset($_POST['swiftbank_paynow'])){
 	$fn = $_SESSION['name'];
 	$ln = $_SESSION['name2'];
 	$user = "$fn ' '$ln";
-	$depositRequest=filter_var($_POST['swiftbank_depositRequest'], FILTER_SANITIZE_STRING);
-	$method=filter_var($_POST['swiftbank_method'], FILTER_SANITIZE_STRING);
+	$depositRequest=swift_clean($_POST['swiftbank_depositRequest']);
+	$method=swift_clean($_POST['swiftbank_method']);
 	$type='Deposit';
 	$pending='Pending';
 	$file=$_SESSION['userphoto'];
-	$user_id=filter_var($_POST['swiftbank_user_id'], FILTER_SANITIZE_STRING);
+	$user_id=swift_clean($_POST['swiftbank_user_id']);
 	$email=$_SESSION['login'] ;
-	$savingsInterest=filter_var($_POST['swiftbank_savingsInterest'], FILTER_SANITIZE_STRING);
+	$savingsInterest=swift_clean($_POST['swiftbank_savingsInterest']);
 	$a=date('Y-m-d');
 	$interestr=(int)$_POST['depositRequest']*(int)$savingsInterest/100;
 	$cum_int = $inttoday;
-	$savingspkgtype=filter_var($_POST['swiftbank_accpkg'], FILTER_SANITIZE_STRING);
+	$savingspkgtype=swift_clean($_POST['swiftbank_accpkg']);
 	if($savingspkgtype!='1'){
 			$cum_int = '0';
 		} 
@@ -71,7 +71,7 @@ if(isset($_POST['swiftbank_paynow'])){
 		if($swiftbank_nums>0){
 		$swiftbank_transfee=$swiftbank_nums['transfee'];//transaction fee...
 		}
-		$id = filter_var($_POST['id'], FILTER_SANITIZE_STRING);
+		$id = swift_clean($_POST['id']);
 		$swift_note = 'Pending Deposit via Bank Transfer';
 		$status = '1';
 		$user = "$fn ' '$ln";

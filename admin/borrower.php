@@ -143,25 +143,25 @@ if($swiftbank_result){
 			//loan repayment...
 			if(isset($_POST['swiftbank_payloan']))
 			{
-			$method=filter_var($_POST['swiftbank_method'], FILTER_SANITIZE_STRING);
+			$method=swift_clean($_POST['swiftbank_method']);
 			if($method == 'Card (PayStack)'){
-				$id = filter_var($_POST['id'], FILTER_SANITIZE_STRING);
+				$id = swift_clean($_POST['id']);
 						$user_id = $swiftbank_user_id;
 						$payment_id = "CL$swiftbank_payment_id";
 						$loan_id = $swiftbank_id;
 						$application_id = $swiftbank_application_id;
-						$paymentRequest=filter_var($_POST['swiftbank_paymentRequest'], FILTER_SANITIZE_STRING);
+						$paymentRequest=swift_clean($_POST['swiftbank_paymentRequest']);
 						$borrower=$swiftbank_borrower;
 						$accofficer=$swiftbank_accofficer;
 						$totalPay=$swiftbank_totalPay;
-						$method=filter_var($_POST['swiftbank_method'], FILTER_SANITIZE_STRING);
+						$method=swift_clean($_POST['swiftbank_method']);
 						$unverified='Aborted';
 						$status='';
 						$monthlyPay=$swiftbank_monthlyPay;
 						$file=$file;
 						$email=$swiftbank_accno;
-						$posting_date = filter_var($_POST['swiftbank_posting_date'], FILTER_SANITIZE_STRING);
-						$comment = filter_var($_POST['swiftbank_comment'], FILTER_SANITIZE_STRING);
+						$posting_date = swift_clean($_POST['swiftbank_posting_date']);
+						$comment = swift_clean($_POST['swiftbank_comment']);
 						$loantype = $swiftbank_loantype;
 						$lbranch = $_SESSION['swiftbank_branch'];
 						$sefname = $_SESSION['swiftbank_fname'];
@@ -170,22 +170,22 @@ if($swiftbank_result){
 						$swiftbank_msg=mysqli_query($swiftbank_con,"INSERT INTO  payment(payment_id,user_id,loan_id,application_id,email,paymentRequest,borrower,accofficer,totalPay,method,unverified,status,monthlyPay,file,posting_date,comment,loantype,lbranch,transby) VALUES('$payment_id','$user_id','$loan_id','$application_id','$email','$paymentRequest','$borrower','$accofficer','$totalPay','$method','$unverified','$status','$monthlyPay','$file','$posting_date','$comment','$loantype','$lbranch','$transby')");
 						$swiftbank_cConf = true;
 			}else{
-						$id = filter_var($_POST['id'], FILTER_SANITIZE_STRING);
+						$id = swift_clean($_POST['id']);
 						$user_id = $swiftbank_user_id;
 						$payment_id = $swiftbank_payment_id;
 						$application_id = $swiftbank_application_id;
-						$paymentRequest=filter_var($_POST['swiftbank_paymentRequest'], FILTER_SANITIZE_STRING);
+						$paymentRequest=swift_clean($_POST['swiftbank_paymentRequest']);
 						$borrower=$swiftbank_borrower;
 						$accofficer=$swiftbank_accofficer;
 						$totalPay=$swiftbank_totalPay;
-						$method=filter_var($_POST['swiftbank_method'], FILTER_SANITIZE_STRING);
+						$method=swift_clean($_POST['swiftbank_method']);
 						$unverified='';
 						$status='Verified!';
 						$monthlyPay=$swiftbank_monthlyPay;
 						$file=$file;
 						$email=$swiftbank_accno;
-						$posting_date = filter_var($_POST['swiftbank_posting_date'], FILTER_SANITIZE_STRING);
-						$comment = filter_var($_POST['swiftbank_comment'], FILTER_SANITIZE_STRING);
+						$posting_date = swift_clean($_POST['swiftbank_posting_date']);
+						$comment = swift_clean($_POST['swiftbank_comment']);
 						$loantype = $swiftbank_loantype;
 						$lbranch = $_SESSION['swiftbank_branch'];
 						$sefname = $_SESSION['swiftbank_fname'];
@@ -195,7 +195,7 @@ if($swiftbank_result){
 						if($swiftbank_msg)
 						{///validating payment...
 							$application_id = $swiftbank_application_id;
-							$paymentRequest = filter_var($_POST['swiftbank_paymentRequest'], FILTER_SANITIZE_STRING);
+							$paymentRequest = swift_clean($_POST['swiftbank_paymentRequest']);
 							$swiftbank_msgl=mysqli_query($swiftbank_con,"UPDATE borrowers SET amountPaid = amountPaid+$paymentRequest, paymentRequest=$paymentRequest, paytimes=paytimes+1 WHERE application_id = '".$application_id."'");
 							
 						
@@ -220,8 +220,8 @@ if($swiftbank_result){
 			}}}
 		if(isset($_POST['swiftbank_ldoc']))
 		{	//uploading loan docs...
-						$id = filter_var($_POST['id'], FILTER_SANITIZE_STRING);
-						$doc_name=filter_var($_POST['swiftbank_docname'], FILTER_SANITIZE_STRING);
+						$id = swift_clean($_POST['id']);
+						$doc_name=swift_clean($_POST['swiftbank_docname']);
 						$borrower_id = $swiftbank_id;
 						$file = swift_save_upload('file', '../ldocs/', 'doc');
 						if(!$file){ swift_flash($file === null ? 'Please choose a file to upload.' : $GLOBALS['swift_upload_error'], 'danger'); swift_redirect(); }
@@ -234,8 +234,8 @@ if($swiftbank_result){
 			}
 		//the end... is come...
 		if(isset($_POST['swiftbank_cancel'])){//verify loan repayment.......
-						$swiftbank_application_id = filter_var($_POST['swiftbank_appid'], FILTER_SANITIZE_STRING);
-						$id = filter_var($_POST['swiftbank_payid'], FILTER_SANITIZE_STRING);
+						$swiftbank_application_id = swift_clean($_POST['swiftbank_appid']);
+						$id = swift_clean($_POST['swiftbank_payid']);
 						$status = '';
 						$unverified = 'Canceled';
 						$sefname = $_SESSION['swiftbank_fname'];
@@ -244,7 +244,7 @@ if($swiftbank_result){
 						$lbranch = $_SESSION['swiftbank_branch'];
 						$swiftbank_msg=mysqli_query($swiftbank_con,"UPDATE payment SET status='$status', unverified='$unverified', transby='$transby', lbranch='$lbranch' WHERE id='$id'");
 						if($swiftbank_msg){
-						$swiftbank_pay = filter_var($_POST['swiftbank_pay'], FILTER_SANITIZE_STRING);
+						$swiftbank_pay = swift_clean($_POST['swiftbank_pay']);
 						$swiftbank_ms=mysqli_query($swiftbank_con,"UPDATE borrowers SET amountPaid = amountPaid-$swiftbank_pay, paymentRequest=$swiftbank_pay WHERE application_id = '$swiftbank_application_id'");
 						////////////////////////////////////////////////////
 						$swiftbank_dog_ = true;
@@ -274,7 +274,7 @@ if($swiftbank_result){
 				}
 				if(isset($_POST['swiftbank_default_fine'])){
 						$id = $swiftbank_id;
-						$fine = filter_var($_POST['swiftbank_fine'], FILTER_SANITIZE_STRING);
+						$fine = swift_clean($_POST['swiftbank_fine']);
 						$swiftbank_fmsg = mysqli_query($swiftbank_con,"UPDATE borrowers SET fine = fine+$fine WHERE id='$id'");
 						if($swiftbank_fmsg)
 					{

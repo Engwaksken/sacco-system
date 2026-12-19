@@ -6,9 +6,9 @@ $swiftbank_dog_ ??= null;
 include ('sidebar.php');
 if(isset($_POST['swiftbank_ldoc']))
 {	//uploading loan docs...
-	$id = filter_var($_POST['id'], FILTER_SANITIZE_STRING);
-	$doc_name=filter_var($_POST['swiftbank_docname'], FILTER_SANITIZE_STRING);
-	$borrower_id = filter_var($_POST['swiftbank_id'], FILTER_SANITIZE_STRING);
+	$id = swift_clean($_POST['id']);
+	$doc_name=swift_clean($_POST['swiftbank_docname']);
+	$borrower_id = swift_clean($_POST['swiftbank_id']);
 	$file = swift_save_upload('file', 'ldocs/', 'doc');
 	if(!$file){ swift_flash($file === null ? 'Please choose a file to upload.' : $GLOBALS['swift_upload_error'], 'danger'); swift_redirect(); }
 	$swiftbank_ld=mysqli_query($swiftbank_con,"INSERT INTO loandoccs (doc_name,borrower_id,file) values ('$doc_name','$borrower_id','$file')");

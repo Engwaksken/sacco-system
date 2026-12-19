@@ -2,11 +2,11 @@
 include ('header.php');
 date_default_timezone_set('Africa/Lagos');
 if(isset($_POST['swiftbank_add_expense'])){
-	$id = filter_var($_POST['id'], FILTER_SANITIZE_STRING);
-	$category = filter_var($_POST['swiftbank_category'], FILTER_SANITIZE_STRING);
-	$description = filter_var($_POST['swiftbank_description'], FILTER_SANITIZE_STRING);
-	$amt = filter_var($_POST['swiftbank_amt'], FILTER_SANITIZE_STRING);
-	$expense_date = filter_var($_POST['swiftbank_expense_date'], FILTER_SANITIZE_STRING);
+	$id = swift_clean($_POST['id']);
+	$category = swift_clean($_POST['swiftbank_category']);
+	$description = swift_clean($_POST['swiftbank_description']);
+	$amt = swift_clean($_POST['swiftbank_amt']);
+	$expense_date = swift_clean($_POST['swiftbank_expense_date']);
 	$swiftbank_expresult = mysqli_query($swiftbank_con,"INSERT INTO expenses(category,description,amt,expense_date) VALUES('$category','$description','$amt','$expense_date')");
 	if($swiftbank_expresult){
 		$swiftbank_dog_ = true;
@@ -14,11 +14,11 @@ if(isset($_POST['swiftbank_add_expense'])){
 	}
 }
 if(isset($_POST['swiftbank_update_expense'])){
-	$id = filter_var($_POST['swiftbank_id'], FILTER_SANITIZE_STRING);
-	$category = filter_var($_POST['swiftbank_category'], FILTER_SANITIZE_STRING);
-	$description = filter_var($_POST['swiftbank_description'], FILTER_SANITIZE_STRING);
-	$amt = filter_var($_POST['swiftbank_amt'], FILTER_SANITIZE_STRING);
-	$expense_date = filter_var($_POST['swiftbank_expense_date'], FILTER_SANITIZE_STRING);
+	$id = swift_clean($_POST['swiftbank_id']);
+	$category = swift_clean($_POST['swiftbank_category']);
+	$description = swift_clean($_POST['swiftbank_description']);
+	$amt = swift_clean($_POST['swiftbank_amt']);
+	$expense_date = swift_clean($_POST['swiftbank_expense_date']);
 	$swiftbank_udateresult = mysqli_query($swiftbank_con,"UPDATE expenses SET category='$category', description='$description', amt='$amt', expense_date='$expense_date' WHERE id='$id'");
 	if($swiftbank_updateresult){
 		$swiftbank_dog_ = true;

@@ -27,15 +27,15 @@ if($swiftbank_edinfo){
 		if(isset($_POST['swiftbank_updatefdpt']))
 		{
 		$id = $swiftbank_fid;
-		$user=filter_var($_POST['swiftbank_fdptuser'], FILTER_SANITIZE_STRING);
-		$accno=filter_var($_POST['swiftbank_fdptaccno'], FILTER_SANITIZE_STRING);
-		$depositeAmount=filter_var($_POST['swiftbank_fdptdepositeAmount'], FILTER_SANITIZE_STRING);
-		$period=filter_var($_POST['swiftbank_fdptperiod'], FILTER_SANITIZE_STRING);
-		$preturn=filter_var($_POST['swiftbank_fdptreturn'], FILTER_SANITIZE_STRING);
+		$user=swift_clean($_POST['swiftbank_fdptuser']);
+		$accno=swift_clean($_POST['swiftbank_fdptaccno']);
+		$depositeAmount=swift_clean($_POST['swiftbank_fdptdepositeAmount']);
+		$period=swift_clean($_POST['swiftbank_fdptperiod']);
+		$preturn=swift_clean($_POST['swiftbank_fdptreturn']);
 		$interest=$depositeAmount*$preturn/100;
-		$comment=filter_var($_POST['swiftbank_fdptcomment'], FILTER_SANITIZE_STRING);
-		$posting_date=filter_var($_POST['swiftbank_posting_date'], FILTER_SANITIZE_STRING);
-		$file=filter_var($_POST['swiftbank_fdptfile'], FILTER_SANITIZE_STRING);
+		$comment=swift_clean($_POST['swiftbank_fdptcomment']);
+		$posting_date=swift_clean($_POST['swiftbank_posting_date']);
+		$file=swift_clean($_POST['swiftbank_fdptfile']);
 		$swiftbankup=mysqli_query($swiftbank_con,"UPDATE  fixedd SET user='$user', accno='$accno', depositeAmount='$depositeAmount', period='$period', preturn='$preturn', interest='$interest', comment='$comment', posting_date='$posting_date', file='$file' WHERE id='$id'");
 		if($swiftbankup)
 		{
