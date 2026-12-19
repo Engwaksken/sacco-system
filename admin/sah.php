@@ -99,6 +99,9 @@ $swiftbank_biopic = htmlspecialchars($swiftbank_biorow['file'] ?? '', ENT_QUOTES
 		$swiftbank_totalwith = $swiftbank_int['withdrawn'];
 		$swiftbank_depinterest = max(0, $swiftbank_accbalance)*$swiftbank_yearlyinte/100; //projected yearly interest
 	///////////////// savings interest ends ///////////////
+	// Latest (new) deposit and today's deposits on the primary account...
+		$swiftbank_lastdep = mysqli_fetch_assoc(mysqli_query($swiftbank_con,"SELECT depositeAmount, posting_date, type, transby FROM transactions WHERE email='$swiftbank_bioaccno' AND savingspkgtype<='1' AND depositeAmount>0 AND statuse='Completed' AND pending<>'Reversed' ORDER BY posting_date DESC, id DESC LIMIT 1"));
+		$swiftbank_todaydep = mysqli_fetch_row(mysqli_query($swiftbank_con,"SELECT SUM(depositeAmount), COUNT(*) FROM transactions WHERE email='$swiftbank_bioaccno' AND savingspkgtype<='1' AND depositeAmount>0 AND statuse='Completed' AND pending<>'Reversed' AND posting_date='".date('Y-m-d')."'"));
 	// Other admin settings ...
 		$swiftbank_admsettings= mysqli_query($swiftbank_con,"SELECT * FROM settings");
 		$swiftbank_admrow = mysqli_fetch_assoc($swiftbank_admsettings);
@@ -481,15 +484,36 @@ $swiftbank_biopic = htmlspecialchars($swiftbank_biorow['file'] ?? '', ENT_QUOTES
                 <div class="card-body">
                   <div class="row">
                     <div class="col-lg-6 mb-4">
-                      <div class="card bg-gradient-danger text-light">
+                      <div class="card bg-gradient-warning text-light">
                         <div class="card-body">
-                          Deposit : 
-                          <div class="text-white-50 small"><h2><?php echo $swiftbank_currency; ?><?php echo number_format($totdeposit); ?></h2></div>
-                         <!-- <div class="text-white-50 small"><h2><?php echo $swiftbank_currency; ?><?php echo number_format($totdeposit, 2, '.', ','); ?></h2></div>-->
+                          New Deposit :
+                          <?php if($swiftbank_lastdep): ?>
+                          <div class="text-white-50 small"><h2><?php echo $swiftbank_currency; ?><?php echo number_format((float)$swiftbank_lastdep['depositeAmount']); ?></h2></div>
+                          <div class="small">
+                            <?php echo $swiftbank_lastdep['posting_date'] == date('Y-m-d') ? '<span class="badge badge-light">Today</span>' : htmlspecialchars(date('jS M, Y', strtotime($swiftbank_lastdep['posting_date']))); ?>
+                            &middot; <?php echo htmlspecialchars($swiftbank_lastdep['type']); ?>
+                            <?php if(trim($swiftbank_lastdep['transby']) !== ''): ?>&middot; by <?php echo htmlspecialchars(str_replace("' '", ' ', $swiftbank_lastdep['transby'])); ?><?php endif; ?>
+                          </div>
+                          <?php if((int)$swiftbank_todaydep[1] > 1): ?>
+                          <div class="small">Today: <?php echo $swiftbank_currency; ?><?php echo number_format((float)$swiftbank_todaydep[0]); ?> in <?php echo (int)$swiftbank_todaydep[1]; ?> deposits</div>
+                          <?php endif; ?>
+                          <?php else: ?>
+                          <div class="text-white-50 small"><h2>-</h2></div>
+                          <div class="small">No deposits yet</div>
+                          <?php endif; ?>
                         </div>
                       </div>
                     </div>
                     <div class="col-lg-6 mb-4">
+                      <div class="card bg-gradient-danger text-light">
+                        <div class="card-body">
+                          Total Deposit :
+                          <div class="text-white-50 small"><h2><?php echo $swiftbank_currency; ?><?php echo number_format($totdeposit); ?></h2></div>
+                          <div class="small">All deposits to date</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-lg-4 mb-4">
                       <div class="card bg-gradient-success text-light">
                         <div class="card-body">
                           Withdrawal :
@@ -499,7 +523,7 @@ $swiftbank_biopic = htmlspecialchars($swiftbank_biorow['file'] ?? '', ENT_QUOTES
                       </div>
                     </div>
 					
-					<div class="col-lg-6 mb-4">
+					<div class="col-lg-4 mb-4">
                       <div class="card bg-gradient-primary text-light">
                         <div class="card-body">
                           Account Balance :
@@ -512,7 +536,7 @@ $swiftbank_biopic = htmlspecialchars($swiftbank_biorow['file'] ?? '', ENT_QUOTES
 						</div>
                       </div>
                     </div>
-                    <div class="col-lg-6 mb-4">
+                    <div class="col-lg-4 mb-4">
                       <div class="card bg-gradient-success text-white">
                         <div class="card-body">
                           Savings Interest :
