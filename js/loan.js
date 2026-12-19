@@ -48,11 +48,11 @@ function amort(balance, interestRate, terms)
         1+monthlyRate, -terms)));
 	    
 	//begin building the return string for the display of the amort table
-    var result = "Loan amount: UGX." + balance.toFixed(2) +  "<br />" + 
+    var result = "Loan amount: " + (window.SWIFT_CURRENCY||'') + balance.toFixed(2) +  "<br />" + 
         "Number of months: " + terms + "<br />" +
-        "Monthly payment: UGX." + payment.toFixed(2) + "<br />" +
+        "Monthly payment: " + (window.SWIFT_CURRENCY||'') + payment.toFixed(2) + "<br />" +
 		"<input hidden type='number' name='swiftbank_monthlyPay' value='" + payment.toFixed(2) + "'>" +
-        "Total payment: UGX." + (payment * terms).toFixed(2) + "<br /><br />" +
+        "Total payment: " + (window.SWIFT_CURRENCY||'') + (payment * terms).toFixed(2) + "<br /><br />" +
 		"<input hidden type='number' name='swiftbank_totalPay' value='" + (payment * terms).toFixed(2) + "'>";
         
     //add header row for table to return string
@@ -79,19 +79,19 @@ function amort(balance, interestRate, terms)
 		
 		
 		//code for displaying in loop balance
-		result += "<td> UGX." + balance.toFixed(2) + "</td>";
+		result += "<td> " + (window.SWIFT_CURRENCY||'') + balance.toFixed(2) + "</td>";
 		
 		//calc the in-loop interest amount and display
 		interest = balance * monthlyRate;
-		result += "<td> UGX." + interest.toFixed(2) + "</td>";
+		result += "<td> " + (window.SWIFT_CURRENCY||'') + interest.toFixed(2) + "</td>";
 		
 		//calc the in-loop monthly principal and display
 		monthlyPrincipal = payment - interest;
-		result += "<td> UGX." + monthlyPrincipal.toFixed(2) + "</td>";
+		result += "<td> " + (window.SWIFT_CURRENCY||'') + monthlyPrincipal.toFixed(2) + "</td>";
 		
 		//calc the in-loop monthly principal and display
 		totalPayment = payment + interest;
-		result += "<td> UGX." + payment.toFixed(2) + "</td>";
+		result += "<td> " + (window.SWIFT_CURRENCY||'') + payment.toFixed(2) + "</td>";
 		
 		//end the table row on each iteration of the loop	
 		result += "</tr>";

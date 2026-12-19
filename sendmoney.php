@@ -120,7 +120,7 @@ $swiftbank_transcode = mt_rand();
 				<input type="text" class="form-control" name="swiftbank_euser" placeholder="Account name" required>
                 </div>
 				<div class="input-group mb-3">
-				<div class="input-group-prepend"><span class="input-group-text">UGX</span></div>
+				<div class="input-group-prepend"><span class="input-group-text"><?php echo $swiftbank_syscurrency; ?></span></div>
 				<input type="number" class="form-control" name="swiftbank_depositRequest" placeholder="Transfer Amount" required>
 				<div class="input-group-append"><span class="input-group-text"></span></div>
 				</div>

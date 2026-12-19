@@ -73,6 +73,7 @@ if ($resultnotes && mysqli_num_rows($resultnotes) > 0) {
   <meta name="author" content="">
   <link href="../uploads/<?php echo $swiftbank_syslogo; ?>" rel="icon">
   <title>Rokhrate - Dashboard</title>
+  <script>var SWIFT_CURRENCY = <?php echo json_encode(html_entity_decode(isset($swiftbank_syscurrency) ? $swiftbank_syscurrency : '', ENT_QUOTES, 'UTF-8')); ?>;</script>
   <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
   <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css">
   <link href="css/ruang-admin.min.css" rel="stylesheet">

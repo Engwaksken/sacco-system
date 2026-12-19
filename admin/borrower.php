@@ -553,9 +553,9 @@ if($swiftbank_result>0){
 					{
 					foreach($swiftbank_lhistory as $swiftbank_lhistory)
 					{	?>
-					<!--	<a class="btn btn-info btn-block btn-sm" href="borrower?b=<?php echo $swiftbank_lhistory['id']; ?>">$<?php echo number_format($swiftbank_lhistory['loanRequest'], 2, '.', ','); ?> | <?php echo $swiftbank_lhistory['posting_date']; ?> </a>-->
+					<!--	<a class="btn btn-info btn-block btn-sm" href="borrower?b=<?php echo $swiftbank_lhistory['id']; ?>"><?php echo $swiftbank_syscurrency; ?><?php echo number_format($swiftbank_lhistory['loanRequest'], 2, '.', ','); ?> | <?php echo $swiftbank_lhistory['posting_date']; ?> </a>-->
 			
-				<a class="btn btn-info btn-block btn-sm" href="borrower?b=<?php echo $swiftbank_lhistory['id']; ?>">UGX.<?php echo number_format($swiftbank_lhistory['loanRequest']); ?> | <?php echo $swiftbank_lhistory['posting_date']; ?> </a>
+				<a class="btn btn-info btn-block btn-sm" href="borrower?b=<?php echo $swiftbank_lhistory['id']; ?>"><?php echo $swiftbank_syscurrency; ?><?php echo number_format($swiftbank_lhistory['loanRequest']); ?> | <?php echo $swiftbank_lhistory['posting_date']; ?> </a>
 				<?php $cnt=$cnt+1; }} ?>
 				</div>
               </div>

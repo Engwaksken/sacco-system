@@ -791,7 +791,7 @@ $swiftbank_biopic = htmlspecialchars($swiftbank_biorow['file'] ?? '', ENT_QUOTES
 									<form action='' method='post'>
 									<div class='input-group mb-3'>
 									<p class='form-control'>Acc/No: <strong><?php echo $swiftbank_ret['email'];?></strong></p>
-									<p class='form-control'>Amount: <strong>UGX.<?php echo $swiftbank_depositerequest; ?><?php echo $swiftbank_wthdrawalrequest; ?></strong></p>
+									<p class='form-control'>Amount: <strong><?php echo $swiftbank_syscurrency; ?><?php echo $swiftbank_depositerequest; ?><?php echo $swiftbank_wthdrawalrequest; ?></strong></p>
 									</div>
 									
 									<div class='input-group mb-3'>
@@ -882,7 +882,7 @@ $swiftbank_biopic = htmlspecialchars($swiftbank_biorow['file'] ?? '', ENT_QUOTES
 				<div class="card-header bg-secondary card-block align-items-center justify-content-between">
                   <h6 class="m-0 font-weight-bold text-white"><i class="fas fa-exclamation-triangle text-danger"></i> Confirm Transfer</h6>
                 </div><br>
-				<h2 class="text-center">You are about to transfer $<?php echo $_POST['swiftbank_depositRequest']; ?> to <?php echo $fn; ?> <?php echo $ln; ?>!</h2>
+				<h2 class="text-center">You are about to transfer <?php echo $swiftbank_syscurrency; ?><?php echo $_POST['swiftbank_depositRequest']; ?> to <?php echo $fn; ?> <?php echo $ln; ?>!</h2>
 				<form action="" method="post">
                 <div class="input-group mb-3">
 				<input hidden type="number" class="form-control" name="swiftbank_email" value="<?php echo $_POST['swiftbank_email']; ?>" required>
@@ -923,7 +923,7 @@ $swiftbank_biopic = htmlspecialchars($swiftbank_biorow['file'] ?? '', ENT_QUOTES
 				<div class="card-header bg-secondary card-block align-items-center justify-content-between">
                   <h6 class="m-0 font-weight-bold text-white"><i class="fas fa-exclamation-triangle text-danger"></i> Confirm Withrawal</h6>
                 </div><br>
-				<h2 class="text-center">Withdraw $<?php echo $_POST['swiftbank_withdrawalAmount']; ?>?</h2>
+				<h2 class="text-center">Withdraw <?php echo $swiftbank_syscurrency; ?><?php echo $_POST['swiftbank_withdrawalAmount']; ?>?</h2>
 				<form action="" method="post">
 				<input hidden type="number" step="any" class="form-control" value="<?php echo $swiftbank_inttoday; ?>" name="swiftbank_cum_int" >
 				<input hidden type="number" step="any" class="form-control lg" name="swiftbank_withdrawalAmount" value="<?php echo $_POST['swiftbank_withdrawalAmount']; ?>" placeholder="Amount" required>

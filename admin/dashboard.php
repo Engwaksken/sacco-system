@@ -622,7 +622,7 @@ include ('onfcod.php');
 									<form action='' method='post'>
 									<div class='input-group mb-3'>
 									<p class='form-control'>Account: <strong>".$swiftbank_email."</strong></p>
-									<p class='form-control'>Amount: <strong>UGX.".$swiftbank_depositRequest." ".$swiftbank_withdrawalRequest."</strong></p>
+									<p class='form-control'>Amount: <strong>".$swiftbank_syscurrency.$swiftbank_depositRequest." ".$swiftbank_withdrawalRequest."</strong></p>
 									</div>
 									<div class='input-group mb-3'>
 									<p class='form-control'>Account: <strong>".$swiftbank_savingstype."</strong></p>
