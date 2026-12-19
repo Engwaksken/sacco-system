@@ -1,5 +1,7 @@
 <?php
 include ('header.php');
+// defaults for values that are only set after an action (avoids PHP 8 warnings)
+$swiftbank_dog_ ??= null;
 include ('sidebar.php');
 date_default_timezone_set('Africa/Lagos');
 $adate=date('Y-m-d');

@@ -2,11 +2,13 @@
 include ('header.php');
 date_default_timezone_set('Africa/Lagos');
 if(isset($_GET['elpds'])){
-$swift_lpds= $_GET['elpds'];
+$swift_lpds= (int)$_GET['elpds'];
 $swiftbank_lpdsresult=mysqli_query($swiftbank_con, "SELECT * FROM loanpds WHERE id=$swift_lpds");
 }
-if($swiftbank_lpdsresult>0){
+if(empty($swiftbank_lpdsresult)) swift_not_found('This loan product');
+if($swiftbank_lpdsresult){
 		$swiftbank_lpdsrows = $swiftbank_lpdsresult->fetch_array();	
+		if(!$swiftbank_lpdsrows) swift_not_found('This loan product');
 		$swiftbank_lpds_id = htmlspecialchars($swiftbank_lpdsrows['id'], ENT_QUOTES, 'UTF-8');
 		$swiftbank_lpds_name = htmlspecialchars($swiftbank_lpdsrows['swiftbank_lpdsname'], ENT_QUOTES, 'UTF-8');
 		$swiftbank_lpds_description = htmlspecialchars($swiftbank_lpdsrows['swiftbank_sdescription'], ENT_QUOTES, 'UTF-8');

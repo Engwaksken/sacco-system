@@ -2,11 +2,13 @@
 include ('header.php');
 date_default_timezone_set('Africa/Lagos');
 if(isset($_GET['eb'])){
-$swift_branches= $_GET['eb'];
+$swift_branches= (int)$_GET['eb'];
 $swiftbank_expresult=mysqli_query($swiftbank_con, "SELECT * FROM brancches WHERE id=$swift_branches");
 }
-if($swiftbank_expresult>0){
+if(empty($swiftbank_expresult)) swift_not_found('This branch');
+if($swiftbank_expresult){
 		$swiftbank_exprows = $swiftbank_expresult->fetch_array();	
+		if(!$swiftbank_exprows) swift_not_found('This branch');
 		$swiftbank_id = htmlspecialchars($swiftbank_exprows['id'], ENT_QUOTES, 'UTF-8');
 		$swiftbank_branchname = htmlspecialchars($swiftbank_exprows['branchname'], ENT_QUOTES, 'UTF-8');
 		$swiftbank_branchcode = htmlspecialchars($swiftbank_exprows['branchcode'], ENT_QUOTES, 'UTF-8');
@@ -55,7 +57,7 @@ if($swiftbank_expresult>0){
 						foreach($swiftbank_ret as $swiftbank_ret)
 						{	?>
                         <option><?php echo $swiftbank_ret['fname']; ?> <?php echo $swiftbank_ret['lname']; ?></option>
-                        <?php $cnt=$cnt+1; }} ?>
+                        <?php $cnt=($cnt ?? 0)+1; }} ?>
                         </select>
                     </div>
 			  <br>

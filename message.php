@@ -6,12 +6,15 @@ $adate=date('Y-m-d');
 $swiftreply = false;
 //Gettining message path...
 if(isset($_GET['rm'])){
-$swift_msg = $_GET['rm'];
-$swiftbank_msgresult=mysqli_query($swiftbank_con, "SELECT * FROM messages WHERE id='$swift_msg'");
-mysqli_query($swiftbank_con,"UPDATE messages SET status='2' WHERE id=$swift_msg");//Updatng status as read...
+$swift_msg = (int)$_GET['rm'];
+$swift_me = swift_esc($_SESSION['login']); // customers may only open their own messages
+$swiftbank_msgresult=mysqli_query($swiftbank_con, "SELECT * FROM messages WHERE id='$swift_msg' AND recipient='$swift_me'");
+mysqli_query($swiftbank_con,"UPDATE messages SET status='2' WHERE id='$swift_msg' AND recipient='$swift_me'");//Updatng status as read...
 }
-if($swiftbank_msgresult>0){
+if(empty($swiftbank_msgresult)) swift_not_found('This message');
+if($swiftbank_msgresult){
 		$swiftbank_msgrows = $swiftbank_msgresult->fetch_array();	
+		if(!$swiftbank_msgrows) swift_not_found('This message');
 		$swiftbank_msg_id = htmlspecialchars($swiftbank_msgrows['id'], ENT_QUOTES, 'UTF-8');
 		$swiftbank_user_name = htmlspecialchars($swiftbank_msgrows['user'], ENT_QUOTES, 'UTF-8');
 		$swiftbank_msg_subject = htmlspecialchars($swiftbank_msgrows['subject'], ENT_QUOTES, 'UTF-8');

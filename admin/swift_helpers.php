@@ -19,6 +19,18 @@ function swift_flash($message, $type = 'success')
     $_SESSION['swift_flash'] = array('msg' => $message, 'type' => $type);
 }
 
+// Shows a "not found" message where a page's record is missing (wrong or old link), then stops.
+function swift_not_found($what)
+{
+    echo '<div class="container-fluid" id="container-wrapper"><div class="alert alert-warning mt-4" role="alert">'
+       . '<i class="fas fa-exclamation-triangle"></i> ' . htmlspecialchars($what, ENT_QUOTES, 'UTF-8')
+       . ' was not found. It may have been deleted, or the link may be wrong.</div>'
+       . '<a href="javascript:history.back()" class="btn btn-secondary btn-sm"><i class="fas fa-arrow-left"></i> Back</a></div>';
+    extract($GLOBALS, EXTR_SKIP); // the footer uses the page's variables (footer text, live updates)
+    include 'footer.php';
+    exit;
+}
+
 // Redirect after a successful POST so the page reloads with fresh data
 // and a browser refresh does not submit the form a second time.
 function swift_redirect($url = null)

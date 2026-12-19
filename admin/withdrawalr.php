@@ -1,5 +1,7 @@
 <?php
 include ('header.php');
+// defaults for values that are only set after an action (avoids PHP 8 warnings)
+$swiftbank_failed_ ??= null;
 date_default_timezone_set('Africa/Lagos');
 $swiftbank_transcode = mt_rand();
 //approve withdrawal...
@@ -259,7 +261,7 @@ if($swiftbank_useralert){
 	                                             </tr>
 												</form>
 	                                        </tbody>
-											<?php $cnt=$cnt+1; }} ?>
+											<?php $cnt=($cnt ?? 0)+1; }} ?>
                   </table>
                 </div>
               </div>

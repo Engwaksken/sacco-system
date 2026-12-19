@@ -10,14 +10,20 @@ check_login();
 	$accountno=$_SESSION['accno'];
 	$sender=$_SESSION['id'];
 	//user profile...
-	$swiftbank_userresult=mysqli_query($swiftbank_con, "SELECT * FROM users WHERE accno=$email");
-	if($swiftbank_userresult>0){
-	$swiftbank_userrow = $swiftbank_userresult->fetch_array();	
+	$swiftbank_userresult=mysqli_query($swiftbank_con, "SELECT * FROM users WHERE accno='".swift_esc($email)."'");
+	$swiftbank_userrow = $swiftbank_userresult ? $swiftbank_userresult->fetch_array() : null;
+	if(!$swiftbank_userrow){ // account removed while logged in
+		session_unset();
+		echo '<script>window.location="./";</script>';
+		exit;
+	}
+	if($swiftbank_userresult){
 	$id = $swiftbank_userrow['id'];
 	$swiftbank_userphoto = htmlspecialchars($swiftbank_userrow['file'], ENT_QUOTES, 'UTF-8');
 	$swiftbank_useraccofficer = htmlspecialchars($swiftbank_userrow['accofficer'], ENT_QUOTES, 'UTF-8');
 	$swiftbank_userveriphone = htmlspecialchars($swiftbank_userrow['veriphone'], ENT_QUOTES, 'UTF-8');
 	$swiftbank_usermob = htmlspecialchars($swiftbank_userrow['contact'], ENT_QUOTES, 'UTF-8');
+	$swiftbank_val = '';
 	if($swiftbank_usermob<='0'){
 		$swiftbank_val = 'void';
 	}
@@ -32,7 +38,7 @@ $swiftbank_cresultlc = mysqli_query($swiftbank_con,"SELECT COUNT(*) AS id FROM `
 	///////////////////////////////////////////
 	//system settings...
 	$swiftbank_sysset=mysqli_query($swiftbank_con, "SELECT * FROM settings");
-	if($swiftbank_sysset>0){
+	if($swiftbank_sysset){
 	$swiftbank_sysrow = $swiftbank_sysset->fetch_array();	
 	$id = $swiftbank_sysrow['id'];
 	$swiftbank_gform = htmlspecialchars($swiftbank_sysrow['gform'], ENT_QUOTES, 'UTF-8');
@@ -45,7 +51,7 @@ $swiftbank_cresultlc = mysqli_query($swiftbank_con,"SELECT COUNT(*) AS id FROM `
 	$swiftbank_syssapi = htmlspecialchars($swiftbank_sysrow['sapi'], ENT_QUOTES, 'UTF-8');
 	}
 	$swiftbank_sysgates=mysqli_query($swiftbank_con, "SELECT * FROM gatesways WHERE gway='Card (PayStack)'");
-	if($swiftbank_sysgates>0){
+	if($swiftbank_sysgates){
 	$swiftbank_gatesrow = $swiftbank_sysgates->fetch_array();	
 	$swiftbank_gatesid = $swiftbank_gatesrow['id'];
 	$swiftbank_gatesname = $swiftbank_gatesrow['gway'];
@@ -230,8 +236,8 @@ $swiftbank_cresultlc = mysqli_query($swiftbank_con,"SELECT COUNT(*) AS id FROM `
 				<h6 class="text-center">Please update your contact phone first. Thank you!</h6>
 				<?php else: ?>
 				 <form action="uprofile.php" method="post">
-					<input type="hidden" name="id" value="<?php echo $ret['id'];?>" class="form-control">
-					<input type="hidden" name="swiftbank_accno" value="<?php echo $ret['accno'];?>" class="form-control">
+					<input type="hidden" name="id" value="<?php echo htmlspecialchars((string)$swiftbank_userrow['id'], ENT_QUOTES, 'UTF-8');?>" class="form-control">
+					<input type="hidden" name="swiftbank_accno" value="<?php echo htmlspecialchars((string)$swiftbank_userrow['accno'], ENT_QUOTES, 'UTF-8');?>" class="form-control">
 					<input type="hidden" name="swiftbank_veriphone" value="<?php echo $swiftbank_usermob ;?>" class="form-control">
 					<h6 class="text-center">A verifiction code will be sent to '<?php echo $swiftbank_usermob;?>'. <br> <br>
 					<button type="submit" name="swiftbank_confveriphone" class="btn btn-info">Continue</button>

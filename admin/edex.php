@@ -2,11 +2,13 @@
 include ('header.php');
 date_default_timezone_set('Africa/Lagos');
 if(isset($_GET['ee'])){
-$swift_expenses= $_GET['ee'];
+$swift_expenses= (int)$_GET['ee'];
 $swiftbank_expresult=mysqli_query($swiftbank_con, "SELECT * FROM expenses WHERE id=$swift_expenses");
 }
-if($swiftbank_expresult>0){
+if(empty($swiftbank_expresult)) swift_not_found('This expense');
+if($swiftbank_expresult){
 		$swiftbank_exprows = $swiftbank_expresult->fetch_array();	
+		if(!$swiftbank_exprows) swift_not_found('This expense');
 		$swiftbank_exp_id = htmlspecialchars($swiftbank_exprows['id'], ENT_QUOTES, 'UTF-8');
 		$swiftbank_exp_category = htmlspecialchars($swiftbank_exprows['category'], ENT_QUOTES, 'UTF-8');
 		$swiftbank_exp_description = htmlspecialchars($swiftbank_exprows['description'], ENT_QUOTES, 'UTF-8');
@@ -17,7 +19,7 @@ if(isset($_GET['ei'])){
 $swift_itax= $_GET['ei'];
 $swiftbank_taxresult=mysqli_query($swiftbank_con, "SELECT * FROM expenses WHERE id=$swift_itax");
 }
-if($swiftbank_taxresult>0){
+if($swiftbank_taxresult){
 		$swiftbank_exprows = $swiftbank_taxresult->fetch_array();	
 		$swiftbank_exp_id = htmlspecialchars($swiftbank_exprows['id'], ENT_QUOTES, 'UTF-8');
 		$swiftbank_exp_category = htmlspecialchars($swiftbank_exprows['category'], ENT_QUOTES, 'UTF-8');

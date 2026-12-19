@@ -33,7 +33,7 @@ include ('sidebar.php');
 			<br><br>
             </div>
 
-		 <?php $cnt=$cnt+1; }} ?>
+		 <?php $cnt=($cnt ?? 0)+1; }} ?>
 		
       </div>
       <!-- /.container-fluid -->

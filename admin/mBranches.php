@@ -141,7 +141,7 @@ if($swiftbank_delrow){
 						foreach($swiftbank_ret as $swiftbank_ret)
 						{	?>
                         <option><?php echo $swiftbank_ret['fname']; ?> <?php echo $swiftbank_ret['lname']; ?></option>
-                        <?php $cnt=$cnt+1; }} ?>
+                        <?php $cnt=($cnt ?? 0)+1; }} ?>
                         </select>
                     </div>
                     <br>

@@ -14,6 +14,7 @@ $swiftbank_row = null;
 if(isset($_GET['nl'])){
     $userid = intval($_GET['nl']); // ensure it's an integer
     $swiftbank_result = mysqli_query($swiftbank_con, "SELECT * FROM users WHERE id=$userid") or die(mysqli_error($swiftbank_con));
+    if(mysqli_num_rows($swiftbank_result) == 0) swift_not_found('This customer');
     if(mysqli_num_rows($swiftbank_result) > 0){
         $swiftbank_row = mysqli_fetch_array($swiftbank_result);
         $id = htmlspecialchars($swiftbank_row['id'], ENT_QUOTES, 'UTF-8');
@@ -77,7 +78,7 @@ while($row = mysqli_fetch_assoc($swiftbank_ret)){
 					  <input type="number" value="<?php echo $swiftbank_ret['id']; ?>" name="swiftbank_lpdsid" hidden>
 					  <button type="submit" class="dropdown-item" name="swiftbank_lpdsinfo"><?php echo $swiftbank_ret['swiftbank_lpdsname']; ?></button>
 					  </form>
-					  <?php $cnt=$cnt+1; }} ?>
+					  <?php $cnt=($cnt ?? 0)+1; }} ?>
                     </div>
             </div>
 			</ol>

@@ -1,5 +1,8 @@
 <?php
 include ('header.php');
+// defaults for values that are only set after an action (avoids PHP 8 warnings)
+$swiftbank_response ??= null;
+$swiftbank_dog_ ??= null;
 include ('sidebar.php');
 if(isset($_POST['swiftbank_ldoc']))
 {	//uploading loan docs...
@@ -18,22 +21,24 @@ if(isset($_POST['swiftbank_ldoc']))
 	}
 ///////////////////////////////////////////////////////
 if(isset($_GET['reference'])){//validating payment...
-		$swiftbank_payref = $_GET['reference'];
+		$swiftbank_payref = swift_esc($_GET['reference']);
 		$swiftbank_payreference = "CL$swiftbank_payref";
-		$email = $_SESSION['login'];
+		$email = swift_esc($_SESSION['login']);
+		$swiftbank_conf_status = $swiftbank_conf_unverified = null;
+		$transby = ''; // was never set here, so it has always been saved blank
 		$unverified = '';
 		$status = 'Verified!';
 		$swiftbank_lpayquery = mysqli_query($swiftbank_con,"SELECT * FROM payment WHERE email='$email' AND payment_id='$swiftbank_payreference'");
 		$swiftbank_queryref=mysqli_fetch_array($swiftbank_lpayquery);
-		if($swiftbank_queryref>0){
+		if($swiftbank_queryref){
 		$swiftbank_conf_ref=$swiftbank_queryref['paymentRequest'];
 		$swiftbank_conf_status=$swiftbank_queryref['status'];
 		$swiftbank_conf_unverified=$swiftbank_queryref['unverified'];
 		$swiftbank_application_id = $swiftbank_queryref['application_id'];
 		}///////////////////////////////////////////////////////////
 		if($swiftbank_conf_status == '' AND $swiftbank_conf_unverified == 'Aborted'){
-		$swiftbank_finalpayresult = mysqli_query($swiftbank_con,"UPDATE payment SET status='$status', unverified='$unverified', transby='$transby' WHERE payment_id='$swiftbank_payref' AND email='$email'");
-		$swiftbank_ms=mysqli_query($swiftbank_con,"UPDATE borrowers SET amountPaid = amountPaid+$swiftbank_conf_ref, paymentRequest=$swiftbank_conf_ref WHERE application_id = '$swiftbank_application_id'");
+		$swiftbank_finalpayresult = mysqli_query($swiftbank_con,"UPDATE payment SET status='$status', unverified='$unverified', transby='$transby' WHERE payment_id='$swiftbank_payreference' AND email='$email'");
+		$swiftbank_ms=mysqli_query($swiftbank_con,"UPDATE borrowers SET amountPaid = amountPaid+".(float)$swiftbank_conf_ref.", paymentRequest=".(float)$swiftbank_conf_ref." WHERE application_id = '$swiftbank_application_id'");
 		if($swiftbank_finalpayresult){
 		$swiftbank_dog_ = true;
 		$swiftbank_alert_ = 'Payment successful';
@@ -172,7 +177,7 @@ if(isset($_GET['reference'])){//validating payment...
 					<tr class="border-0">
 					<td><a href="ldocs/<?php echo $swiftbank_retts['file'];?>" download><i class="fas fa-download"></i> <?php echo $swiftbank_retts['doc_name'];?></a></td>
 					</tr>
-					<?php $cnt=$cnt+1; }} ?>
+					<?php $cnt=($cnt ?? 0)+1; }} ?>
 				</table>
 				</div>
               </div>
@@ -181,7 +186,7 @@ if(isset($_GET['reference'])){//validating payment...
 		  <!---- end loan docs ---->
 					</td>
                   </tr>
-                <?php $cnt=$cnt+1; }}else{$swiftbank_response = 'You have no active loan yet';} ?> 
+                <?php $cnt=($cnt ?? 0)+1; }}else{$swiftbank_response = 'You have no active loan yet';} ?> 
                 </tbody>
               </table>
 			  <p class="text-center"><?php echo $swiftbank_response; ?></p>

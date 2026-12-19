@@ -1,5 +1,7 @@
 <?php
 include ('header.php');
+// defaults for values that are only set after an action (avoids PHP 8 warnings)
+$swiftbank_hidecompleted ??= null;
 date_default_timezone_set('Africa/Nairobi');
 ?>
         <!-- Container Fluid begins-->

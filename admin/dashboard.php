@@ -577,7 +577,7 @@ include ('onfcod.php');
                       <div class="small text-gray-500 message-time font-weight-bold"><?php echo $swiftbank_ret['user']; ?></div>
                     </a>
                   </div>
-                  <?php $cnt=$cnt+1; }} ?>
+                  <?php $cnt=($cnt ?? 0)+1; }} ?>
                   <div class="card-footer text-center bg-gradient-primary">
                     <a class="m-0 small text-white card-link" href="messages">View More <i
                         class="fas fa-chevron-right"></i></a>

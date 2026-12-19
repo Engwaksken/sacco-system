@@ -1,5 +1,7 @@
 <?php session_start();
 require_once('dbconnect.php');
+// defaults for values that are only set after an action (avoids PHP 8 warnings)
+$swiftbank_syslogo ??= null;
 date_default_timezone_set('Africa/Nairobi');
 require_once('AfricasTalkingGateway.php');
 //$swiftbank_numbers = substr(uniqid('', true), -8);

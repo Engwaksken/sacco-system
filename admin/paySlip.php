@@ -6,6 +6,9 @@
 */
 
 include ('header.php');
+// defaults for values that are only set after an action (avoids PHP 8 warnings)
+$swiftbank_accruedreturn ??= null;
+$swiftbank_guard ??= null;
 date_default_timezone_set('Africa/Lagos');
 if(isset($_POST['swiftbank_ps'])){
 	$swiftbank_guard = true;
@@ -107,7 +110,7 @@ if(isset($_POST['swiftbank_ps'])){
             
                 </div>
               </div>
-		 <?php $cnt=$cnt+1; }}} ?>
+		 <?php $cnt=($cnt ?? 0)+1; }}} ?>
 			  <?php else: ?>
 		<?php 
 		$efname = $_SESSION['swiftbank_fname'];
@@ -141,9 +144,9 @@ if(isset($_POST['swiftbank_ps'])){
 				  <div class="col-lg-6 mb-4">
                       <div class="card bg-gradient-light text-dark">
                         <div class="card-body">
-				<!--	<div class="text-light-50 small"><h1><?php echo $swiftbank_syscurrency; ?><?php echo number_format($$swiftbank_staffcom, 2, '.', ','); ?></h1></div>-->
+				<!--	<div class="text-light-50 small"><h1><?php echo $swiftbank_syscurrency; ?><?php echo number_format((float)$swiftbank_staffcom, 2, '.', ','); ?></h1></div>-->
                         
-						<div class="text-light-50 small"><h1><?php echo $swiftbank_syscurrency; ?><?php echo number_format($$swiftbank_staffcom); ?></h1></div>
+						<div class="text-light-50 small"><h1><?php echo $swiftbank_syscurrency; ?><?php echo number_format((float)$swiftbank_staffcom); ?></h1></div>
                           ___________________________<br>
 						  Commission :
                         </div>
@@ -188,7 +191,7 @@ if(isset($_POST['swiftbank_ps'])){
             
                 </div>
               </div>
-			  <?php $cnt=$cnt+1; }} ?>
+			  <?php $cnt=($cnt ?? 0)+1; }} ?>
 			  <?php endif; ?>
 			  <!-- Row -->
             <div class="row">

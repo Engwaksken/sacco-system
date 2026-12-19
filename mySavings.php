@@ -1,5 +1,7 @@
 <?php
 include ('header.php');
+// defaults for values that are only set after an action (avoids PHP 8 warnings)
+$swiftbank_dog_ ??= null;
 include ('sidebar.php');
 $swift_alert = false;
 $swiftbank_transcode = mt_rand();
@@ -88,7 +90,7 @@ if (isset($_POST['swiftbank_signupu'])) {
 						$sawiftbank_exps = (int)$sawiftbank_withsums+(int)$sawiftbank_transfsums+(int)$transactsum;
 						$sawiftbanks_accbalance = $sawiftbank_depsums-$sawiftbank_exps;
 						//****** max withdrawal ******///
-						$swift_max = (int)$sawiftbanks_accbalance-(int)$swiftbank_minbal;
+						$swift_max = (int)$sawiftbanks_accbalance-(int)$ledgersum;
 						/////Savings interest////////////////////////
 						//Getting total interest withdrawn so far...
 							$sawiftbanks_wit_int= mysqli_query($swiftbank_con,"SELECT SUM(with_int) AS totalsum FROM transactions WHERE email='$sawiftbank_useraccount' AND savingspkgtype='$sawiftbank_pkg'");
@@ -132,7 +134,7 @@ if (isset($_POST['swiftbank_signupu'])) {
 						}
 						  echo "<tr>";
 							echo "<td class='bg-gradient-light'>".$sawiftbank_pkg."</td>";
-							echo "<td><span class='float-right'>".$sawiftbank_syscurrency."".number_format((float)$totdeposit, 2, '.', ',')."</span></td>";
+							echo "<td><span class='float-right'>".$swiftbank_syscurrency."".number_format((float)$totdeposit, 2, '.', ',')."</span></td>";
 							echo "<td><span class='float-right'>".number_format((float)$sawiftbank_withsums, 2, '.', ',')."</span></td>";
 							echo "<td><span class='text-danger float-right'>".number_format((float)$sawiftbanks_accbalance, 2, '.', ',')."</span></td>";
 						  echo "</tr>";

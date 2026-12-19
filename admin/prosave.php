@@ -1,5 +1,8 @@
 <?php
 include ('header.php');
+// defaults for values that are only set after an action (avoids PHP 8 warnings)
+$swiftbank_dog_ ??= null;
+$swiftbank_confuser ??= null;
 date_default_timezone_set('Africa/Lagos');
 if (isset($_POST['swiftbank_searchuser'])) {
     $swiftbank_useraccno = $_POST['swiftbank_useraccno'];
@@ -93,7 +96,7 @@ if (isset($_POST['swiftbank_signupu'])) {
 					foreach($swiftbank_saveret as $swiftbank_saveret)
 					{	?>
 						<option><?php echo $swiftbank_saveret['packagen']; ?></option>
-					<?php $cnt=$cnt+1; }} ?>
+					<?php $cnt=($cnt ?? 0)+1; }} ?>
 					</select>
                         <a href="#" class="btn btn-success btn-space btn-block float-right ml-2" data-toggle="modal" data-target="#confSign" id="#modalLong"><i class="fas fa-arrow-right"></i> Continue</a>
 						

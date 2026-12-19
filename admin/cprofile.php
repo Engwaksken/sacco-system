@@ -1,12 +1,16 @@
 <?php
 include ('header.php');
+// defaults for values that are only set after an action (avoids PHP 8 warnings)
+$swift_respnse ??= null;
 date_default_timezone_set('Africa/Nairobi');
 if(isset($_GET['v'])){//getting user info...
 $user_account= $_GET['v'];
-$swiftbank_result=mysqli_query($swiftbank_con, "SELECT * FROM users WHERE accno=$user_account");
+$swiftbank_result=mysqli_query($swiftbank_con, "SELECT * FROM users WHERE accno='".swift_esc($user_account)."'");
 }
-//if($swiftbank_result>0){
+//if($swiftbank_result){
+		if(empty($swiftbank_result)) swift_not_found('This customer');
 		$swiftbank_row = $swiftbank_result->fetch_array();	
+		if(!$swiftbank_row) swift_not_found('This customer');
 		$swiftbank_id = htmlspecialchars($swiftbank_row['id'], FILTER_SANITIZE_STRING);
         $swiftbank_fname = htmlspecialchars($swiftbank_row['fname'], FILTER_SANITIZE_STRING);
 		$swiftbank_lname = htmlspecialchars($swiftbank_row['lname'], FILTER_SANITIZE_STRING);
@@ -518,7 +522,7 @@ function doPostRequest($url, $arr_params, $headers = array('Content-Type: applic
 						foreach($swiftbank_rets as $swiftbank_rets)
 						{	?> 
 						<option><?php echo $swiftbank_rets['fname']; ?> <?php echo $swiftbank_rets['lname']; ?></option>
-						<?php $cnt=$cnt+1; }} ?>
+						<?php $cnt=($cnt ?? 0)+1; }} ?>
 						</select>
 					</div></td>
 					</tr>
@@ -545,7 +549,7 @@ function doPostRequest($url, $arr_params, $headers = array('Content-Type: applic
 					<td>Bank Acc. No.</td><td><input type="text" name="swiftbank_bnkno" value="<?php echo $swiftbank_bnkno; ?>" class="form-control"></td>
 					</tr>
 					<tr class="border-0">
-					<td>Password</td><td><input type="password" name="password" value="<?php echo $password; ?>" class="form-control"></td>
+					<td>Password</td><td><input type="password" name="password" value="" class="form-control"></td>
 					</tr>
 					
 					<tr hidden class="border-0">
@@ -704,7 +708,7 @@ function doPostRequest($url, $arr_params, $headers = array('Content-Type: applic
 					<td><a href="../user/<?php echo $swiftbank_rettss['file'];?>" download><i class="fas fa-download"></i> <?php echo $swiftbank_rettss['docs_name'];?></a></td>
 					<td class='text-center'><a href="../user/<?php echo $swiftbank_rettss['file'];?>" target="_blank" class="btn btn-info btn-sm" data-toggle='tooltip' data-placement='top' title='Preview'><i class='fas fa-eye'></i></a></td>
 					</tr>
-					<?php $cnt=$cnt+1; }}else{$swift_respnse = 'No document has been submitted';} ?>
+					<?php $cnt=($cnt ?? 0)+1; }}else{$swift_respnse = 'No document has been submitted';} ?>
 					<p class='text-center'><?php echo $swift_respnse; ?></p>
 				</table>
 				</div>

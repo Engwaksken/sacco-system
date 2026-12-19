@@ -6,7 +6,7 @@ $swiftbank_confalert = false;
 $swiftbank_uprofile = false;
 $user_accno= $_SESSION['login'];
 $swiftbank_result=mysqli_query($swiftbank_con, "SELECT * FROM users WHERE accno=$user_accno");
-if($swiftbank_result>0){//fetching user info...
+if($swiftbank_result){//fetching user info...
 		$swiftbank_row = $swiftbank_result->fetch_array();	
 		$swiftbank_id = htmlspecialchars($swiftbank_row['id'], FILTER_SANITIZE_STRING);
         $swiftbank_fname = htmlspecialchars($swiftbank_row['fname'], FILTER_SANITIZE_STRING);
@@ -75,7 +75,7 @@ if(isset($_GET['ud'])){//fetching product info...
 $swift_loan= $_GET['ud'];
 $swiftbank_expresult=mysqli_query($swiftbank_con, "SELECT * FROM loanpds WHERE id=$swift_loan");
 }
-if($swiftbank_expresult>0){
+if($swiftbank_expresult){
 	$swiftbank_lprows = $swiftbank_expresult->fetch_array();	
 	$swiftbank_lp_id = htmlspecialchars($swiftbank_lprows['id'], ENT_QUOTES, 'UTF-8');
 	$swiftbank_lp_name = htmlspecialchars($swiftbank_lprows['swiftbank_lpdsname'], ENT_QUOTES, 'UTF-8');
@@ -156,9 +156,9 @@ else{
 	  <?php if($swiftbank_uprofile==false): ?>
         <form action="" method="post">
             <div class="input-group mb-3"> 
-				<input type="number" class="form-control" id="principal" name="swiftbank_loanRequest" value="<?php echo $_POST['swiftbank_loanRequest']; ?>" max="<?php echo $swiftbank_lp_limit; ?>" placeholder="Loan Amount" autofocus="autofocus" required><br>
+				<input type="number" class="form-control" id="principal" name="swiftbank_loanRequest" value="<?php echo htmlspecialchars($_POST['swiftbank_loanRequest'] ?? '', ENT_QUOTES, 'UTF-8'); ?>" max="<?php echo $swiftbank_lp_limit; ?>" placeholder="Loan Amount" autofocus="autofocus" required><br>
 				<input type="number" step="any" id="interest" class="form-control" name="swiftbank_loanInterest" value="<?php echo $swiftbank_lp_int; ?>" placeholder="Loan interest" hidden required>
-				<input type="text" class="form-control" id="terms" name="swiftbank_loanMonth" value="<?php echo $_POST['swiftbank_loanMonth']; ?>" placeholder="Monthly Term" required>
+				<input type="text" class="form-control" id="terms" name="swiftbank_loanMonth" value="<?php echo htmlspecialchars($_POST['swiftbank_loanMonth'] ?? '', ENT_QUOTES, 'UTF-8'); ?>" placeholder="Monthly Term" required>
                 </div>
 				<!-- output result here -->
 				<div class="table-responsive mb-3">
@@ -183,13 +183,13 @@ else{
 				
 				<div class="input-group mb-3">
 					<div class="input-group-prepend"><span class="input-group-text"></span></div>
-                    <textarea type="text" class="form-control" name="swiftbank_loanReason" placeholder="Why do you need this loan?" required><?php echo $_POST['swiftbank_loanReason']; ?></textarea>
+                    <textarea type="text" class="form-control" name="swiftbank_loanReason" placeholder="Why do you need this loan?" required><?php echo htmlspecialchars($_POST['swiftbank_loanReason'] ?? '', ENT_QUOTES, 'UTF-8'); ?></textarea>
 					<div class="input-group-append"><span class="input-group-text"></span></div>
                 </div>
 				
 				<div class="input-group mb-3">
                     <div class="input-group-prepend"><span class="input-group-text"></span></div>
-                    <input type="number" class="form-control" name="swiftbank_salary" value="<?php echo $_POST['swiftbank_salary']; ?>" placeholder="Your monthly income" required>
+                    <input type="number" class="form-control" name="swiftbank_salary" value="<?php echo htmlspecialchars($_POST['swiftbank_salary'] ?? '', ENT_QUOTES, 'UTF-8'); ?>" placeholder="Your monthly income" required>
 					<div class="input-group-append"><span class="input-group-text"></span></div>
 				</div>
 				

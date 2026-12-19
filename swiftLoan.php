@@ -1,14 +1,20 @@
 <?php
 include ('header.php');
+// defaults for values that are only set after an action (avoids PHP 8 warnings)
+$swiftbank_dog_ ??= null;
+$swiftbank_cardConf ??= null;
+$swiftbank_response ??= null;
 include ('sidebar.php');
 $swift_alert = false;
 $swiftbank_transcode = mt_rand();
 if(isset($_GET['pay'])){
 $swiftbank_pay = $_GET['pay'];
-$swiftbank_result=mysqli_query($swiftbank_con, "SELECT * FROM borrowers WHERE id=$swiftbank_pay");
+$swiftbank_result=mysqli_query($swiftbank_con, "SELECT * FROM borrowers WHERE id='".(int)$swiftbank_pay."' AND accno='".swift_esc($_SESSION['login'])."'");
 }
-if($swiftbank_result>0){//the borrower...
+if(empty($swiftbank_result)) swift_not_found('This loan');
+if($swiftbank_result){//the borrower...
 		$swiftbank_row = $swiftbank_result->fetch_array();	
+		if(!$swiftbank_row) swift_not_found('This loan');
 		$swiftbank_id = htmlspecialchars($swiftbank_row['id'], ENT_QUOTES, 'UTF-8');
         $swiftbank_application_id = htmlspecialchars($swiftbank_row['application_id'], ENT_QUOTES, 'UTF-8');
 		$swiftbank_borrower = htmlspecialchars($swiftbank_row['borrower'], ENT_QUOTES, 'UTF-8');
@@ -32,7 +38,7 @@ if(isset($_GET['pay_'])){//track payment history...
 		$swift_alert = true;
 		$swiftbank_resulting=mysqli_query($swiftbank_con, "SELECT * FROM borrowers WHERE application_id='$swiftbank_pay_'");
 		}
-		if($swiftbank_resulting>0){//Getting borrower info...
+		if($swiftbank_resulting){//Getting borrower info...
 		$swiftbank_rowing = $swiftbank_resulting->fetch_array();	
 		$swiftbank_totalPay = htmlspecialchars($swiftbank_rowing['totalPay'], ENT_QUOTES, 'UTF-8');
         $swiftbank_loantype = htmlspecialchars($swiftbank_rowing['loantype'], ENT_QUOTES, 'UTF-8');
@@ -154,7 +160,7 @@ if(isset($_GET['pay_'])){//track payment history...
 	    <td><span style="color:green;"><?php echo $ret['status'];?></span><span style="color:red;"><?php echo $ret['unverified'];?></span></td>
 	</tr>
 	</tbody>
-	<?php $cnt=$cnt+1; }}else{$swiftbank_response = 'No payment has been made yet';} ?>
+	<?php $cnt=($cnt ?? 0)+1; }}else{$swiftbank_response = 'No payment has been made yet';} ?>
 </table>
 <p class="text-center"><?php echo $swiftbank_response; ?></p>
 		</div>
@@ -176,7 +182,7 @@ if(isset($_GET['pay_'])){//track payment history...
 				foreach($swiftbank_gateret as $swiftbank_gateret)
 				{	?>
 				<option><?php echo $swiftbank_gateret['gway']; ?></option>
-				<?php $cnt=$cnt+1; }} ?>
+				<?php $cnt=($cnt ?? 0)+1; }} ?>
 			</select>
 			<input class='form-control mb-3' placeholder="Payment Reference" name='swiftbank_payment_id'>
              <div class="modal-footer bg-dark">

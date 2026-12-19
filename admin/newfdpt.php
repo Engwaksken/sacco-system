@@ -5,9 +5,11 @@ if(isset($_GET['fdpt'])){
 $swiftbank_transactions = (int)$_GET['fdpt'];
 $swiftbank_biodata= mysqli_query($swiftbank_con,"SELECT * FROM users WHERE id='$swiftbank_transactions'");
 }
-if($swiftbank_biodata>0){
+if(empty($swiftbank_biodata)) swift_not_found('This customer');
+if($swiftbank_biodata){
 		//getting bio data...
 		$swiftbank_biorow = mysqli_fetch_assoc($swiftbank_biodata); 
+		if(!$swiftbank_biorow) swift_not_found('This customer');
 		$swiftbank_bioid = htmlspecialchars($swiftbank_biorow['id'], ENT_QUOTES, 'UTF-8');
 		$swiftbank_biofname = htmlspecialchars($swiftbank_biorow['fname'], ENT_QUOTES, 'UTF-8');
 		$swiftbank_biolname = htmlspecialchars($swiftbank_biorow['lname'], ENT_QUOTES, 'UTF-8');

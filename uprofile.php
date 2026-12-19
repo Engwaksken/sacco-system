@@ -1,5 +1,7 @@
 <?php
 include ('header.php');
+// defaults for values that are only set after an action (avoids PHP 8 warnings)
+$swiftbank_dog_ ??= null;
 include ('sidebar.php');
 require_once('AfricasTalkingGateway.php');
 date_default_timezone_set('Africa/Nairobi');
@@ -293,7 +295,7 @@ if(isset($_POST['swiftbank_updocs']))
 							</tr>
 							
 							<tr class="border-0">
-							<td>Contact Phone:</td><td><?php echo $ret['contact'];?> <span class="text-success"><?php echo $swiftbak_verified; ?></span></td>
+							<td>Contact Phone:</td><td><?php echo $ret['contact'];?> <span class="text-success"><?php echo !empty($ret['veriphone']) ? '<i class="fas fa-check-circle"></i> Verified' : ''; ?></span></td>
 							</tr>
 							
 							<tr class="border-0">
@@ -329,7 +331,7 @@ if(isset($_POST['swiftbank_updocs']))
 							<td>Contact Address:</td><td><?php echo $ret['nokcontact'];?></td>
 							</tr>
 						</table>
-						<?php $cnt=$cnt+1; }} ?>
+						<?php $cnt=($cnt ?? 0)+1; }} ?>
 					</div>
           <!--Row-->
 
@@ -519,7 +521,7 @@ if(isset($_POST['swiftbank_updocs']))
 					<tr class="border-0">
 					<td><a href="user/<?php echo $swiftbank_retts['file'];?>" download><i class="fas fa-download"></i> <?php echo $swiftbank_retts['docs_name'];?></a></td>
 					</tr>
-					<?php $cnt=$cnt+1; }} ?>
+					<?php $cnt=($cnt ?? 0)+1; }} ?>
 				</table>
 				</div>
               </div>

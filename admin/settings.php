@@ -202,7 +202,7 @@ if(isset($_POST['swiftbank_gforms']))
                 </div>
               </div>
             </div>
-		<?php $cnt=$cnt+1; }} ?>
+		<?php $cnt=($cnt ?? 0)+1; }} ?>
           </div>
           <!--end system info-->
 		  

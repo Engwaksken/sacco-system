@@ -6,6 +6,10 @@
 */
 
 include ('header.php');
+// defaults for values that are only set after an action (avoids PHP 8 warnings)
+$swiftbank_twelvem ??= null;
+$swiftbank_sixm ??= null;
+$swiftbank_threem ??= null;
 date_default_timezone_set('Africa/Lagos');
 if($_SESSION['swiftbank_genrep']!='Yes'){
 	echo '<script>window.location="dashboard";</script>';

@@ -1,5 +1,7 @@
 <?php
 include ('header.php');
+// defaults for values that are only set after an action (avoids PHP 8 warnings)
+$swiftbank_thisday ??= null;
 date_default_timezone_set('Africa/Lagos');
 if($_SESSION['swiftbank_genrep']!='Yes'){
 	echo '<script>window.location="dashboard";</script>';
@@ -84,7 +86,7 @@ if($_SESSION['swiftbank_genrep']!='Yes'){
 						?>
 						</td>
 						</tr>
-					<?php $cnt=$cnt+1; }} ?>
+					<?php $cnt=($cnt ?? 0)+1; }} ?>
 					 </tbody>
                   </table>
 				  

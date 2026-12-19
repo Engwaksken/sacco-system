@@ -1,9 +1,12 @@
 <?php
 include ('header.php');
+// defaults for values that are only set after an action (avoids PHP 8 warnings)
+$swiftbank_limitation ??= null;
+$swiftbank_confm ??= null;
 include ('sidebar.php');
 $user_accno= $_SESSION['login'];//////////////////////////////////////////////////////////////
 $swiftbank_resultb=mysqli_query($swiftbank_con, "SELECT * FROM users WHERE accno=$user_accno");
-if($swiftbank_resultb>0){//fetching user info...
+if($swiftbank_resultb){//fetching user info...
 		$swiftbank_row = $swiftbank_resultb->fetch_array();
 		$swiftbank_bnk = htmlspecialchars($swiftbank_row['bnk'], FILTER_SANITIZE_STRING);
 		$swiftbank_bnkno = htmlspecialchars($swiftbank_row['bnkno'], FILTER_SANITIZE_STRING);

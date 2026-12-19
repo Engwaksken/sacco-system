@@ -1,10 +1,12 @@
 <?php
  session_start();
 require_once('dbconnect.php');
+// defaults for values that are only set after an action (avoids PHP 8 warnings)
+$swiftbank_failure ??= null;
 date_default_timezone_set('Africa/Nairobi');
 //system settings...
 	$swiftbank_sysset=mysqli_query($swiftbank_con, "SELECT * FROM settings");
-	if($swiftbank_sysset>0){
+	if($swiftbank_sysset){
 	$swiftbank_sysrow = $swiftbank_sysset->fetch_array();	
 	$swiftbank_syslogo = htmlspecialchars($swiftbank_sysrow['file'], ENT_QUOTES, 'UTF-8');
 	}

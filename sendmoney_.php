@@ -1,5 +1,7 @@
 <?php
 include ('header.php');
+// defaults for values that are only set after an action (avoids PHP 8 warnings)
+$swiftbank_limitation ??= null;
 include ('sidebar.php');
 $swiftbank_conf_ = false;
 	//Transfer money...
@@ -96,7 +98,7 @@ $swiftbank_conf_ = false;
 					foreach($swiftbank_ret as $swiftbank_ret)
 					{	?>
 					<option><?php echo $swiftbank_ret['bnk_name'];?></option>
-					<?php $cnt=$cnt+1; }} ?>
+					<?php $cnt=($cnt ?? 0)+1; }} ?>
 				</select>
 				<input type="text" class="form-control" name="swiftbank_swiftcode" placeholder="Swift Code" required>
             </div>
@@ -134,7 +136,7 @@ $swiftbank_conf_ = false;
 				foreach($ret as $ret)
 				{	?>
 				<input hidden type="number" class="form-control" name="swiftbank_depositRequest" value="<?php echo $_POST['swiftbank_depositRequest']; ?>" placeholder="Amount">
-				<?php $cnt=$cnt+1; }} ?>
+				<?php $cnt=($cnt ?? 0)+1; }} ?>
                 </div>
 				<input hidden type="text" class="form-control" name="swiftbank_bank" value="<?php echo $_POST['swiftbank_bank']; ?>" placeholder="">
 				<input hidden type="text" class="form-control" name="swiftbank_swiftcode" value="<?php echo $_POST['swiftbank_swiftcode']; ?>" placeholder="">

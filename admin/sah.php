@@ -53,6 +53,7 @@ if ($swiftbank_result && mysqli_num_rows($swiftbank_result) > 0) {
 // Getting bio data
 $swiftbank_biodata = mysqli_query($swiftbank_con, "SELECT * FROM users WHERE id='$swiftbank_transactions'");
 $swiftbank_biorow = mysqli_fetch_assoc($swiftbank_biodata) ?? [];
+if (!$swiftbank_biorow) swift_not_found('This customer');
 
 $swiftbank_bioid = htmlspecialchars($swiftbank_biorow['id'] ?? '', ENT_QUOTES, 'UTF-8');
 $swiftbank_biofname = htmlspecialchars($swiftbank_biorow['fname'] ?? '', ENT_QUOTES, 'UTF-8');
@@ -177,16 +178,18 @@ $swiftbank_biopic = htmlspecialchars($swiftbank_biorow['file'] ?? '', ENT_QUOTES
 		}
 		}
 		if(isset($_GET['reference'])){//confirming payment..
-		$swiftbank_ref = $_GET['reference'];
+		$swiftbank_ref = swift_esc($_GET['reference']);
 		$swiftbank_reference = "CDP$swiftbank_ref";
 		$pending = '';
 		$statuse = 'Completed';
 		$swiftbank_payquery = mysqli_query($swiftbank_con,"SELECT * FROM transactions WHERE transcode='$swiftbank_reference'");
 		$swiftbank_querynum=mysqli_fetch_array($swiftbank_payquery);
-		if($swiftbank_querynum>0){
+		if(!$swiftbank_querynum){
+			swift_flash('That card payment reference was not found, so nothing was changed.', 'warning');
+			swift_redirect('savings');
+		}
 		$swiftbank_conf_payrequest=$swiftbank_querynum['depositRequest'];
 		$swiftbank_conf_userid=$swiftbank_querynum['user_id'];
-		}
 		$swiftbank_finalresult = mysqli_query($swiftbank_con,"UPDATE transactions SET depositeAmount='$swiftbank_conf_payrequest', pending='$pending', statuse='$statuse' WHERE transcode='$swiftbank_reference'");
 		if($swiftbank_finalresult){
 		swift_flash("Card deposit confirmed");
@@ -811,7 +814,7 @@ $swiftbank_biopic = htmlspecialchars($swiftbank_biorow['file'] ?? '', ENT_QUOTES
 						</td>
                         <td><span class="badge badge-success"><?php echo $swiftbank_ret['statuse'];?></span><span class="badge badge-danger"><?php echo $swiftbank_ret['pending'];?></span></td>
                        </tr>
-                     <?php $cnt=$cnt+1; }} ?>
+                     <?php $cnt=($cnt ?? 0)+1; }} ?>
                     </tbody>
                   </table>
                 </div>
@@ -970,7 +973,7 @@ $swiftbank_biopic = htmlspecialchars($swiftbank_biorow['file'] ?? '', ENT_QUOTES
 				foreach($swiftbank_gateret as $swiftbank_gateret)
 				{	?>
 					<option><?php echo $swiftbank_gateret['gway']; ?></option>
-				<?php $cnt=$cnt+1; }} ?>
+				<?php $cnt=($cnt ?? 0)+1; }} ?>
 				</select>
 				<br>
 				<select class="form-control" name="swiftbank_accpkg" required>
@@ -985,7 +988,7 @@ $swiftbank_biopic = htmlspecialchars($swiftbank_biorow['file'] ?? '', ENT_QUOTES
 				foreach($swiftbank_saveret as $swiftbank_saveret)
 				{	?>
 					<option value='<?php echo $swiftbank_saveret['pkg']; ?>'><?php echo $swiftbank_saveret['pkg']; ?></option>
-				<?php $cnt=$cnt+1; }} ?>
+				<?php $cnt=($cnt ?? 0)+1; }} ?>
 				</select>
 				<br>
 				<input type="text" class="form-control lg" name="swiftbank_comment" placeholder="Comment (Optional)">

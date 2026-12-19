@@ -1,12 +1,16 @@
 <?php
 include ('header.php');
+// defaults for values that are only set after an action (avoids PHP 8 warnings)
+$swiftbank_dog_ ??= null;
 date_default_timezone_set('Africa/Lagos');
 if(isset($_GET['mp'])){
-$employee_swiftid= $_GET['mp'];
+$employee_swiftid= (int)$_GET['mp'];
 $swiftbank_staffresult=mysqli_query($swiftbank_con, "SELECT * FROM employees WHERE id=$employee_swiftid");
 }
-if($swiftbank_staffresult>0){
+if(empty($swiftbank_staffresult)) swift_not_found('This staff profile');
+if($swiftbank_staffresult){
 		$swiftbank_staffrow = $swiftbank_staffresult->fetch_array();	
+		if(!$swiftbank_staffrow) swift_not_found('This staff profile');
 		$swiftbank_staffid = htmlspecialchars($swiftbank_staffrow['id'], ENT_QUOTES, 'UTF-8');
 		$swiftbank_stafffname = htmlspecialchars($swiftbank_staffrow['fname'], ENT_QUOTES, 'UTF-8');
 		$swiftbank_stafflname = htmlspecialchars($swiftbank_staffrow['lname'], ENT_QUOTES, 'UTF-8');
@@ -37,6 +41,7 @@ if($swiftbank_staffresult>0){
 		$swiftbank_bDate = date('l jS F, Y', strtotime("$swiftbank_staffdob"));//date born...
 		$swiftbank_emDate = date('l jS F, Y', strtotime("$swiftbank_staffemp_date"));//date born...
 		
+		$swiftbank_dt = date('Y-m-d');
 		$swiftbank_fdate = date("Y-m-01", strtotime($swiftbank_dt));
 		$swiftbank_ldate = date("Y-m-t", strtotime($swiftbank_dt));
 	}
@@ -366,7 +371,7 @@ if($swiftbank_msg)
 						foreach($swiftbank_retb as $swiftbank_retb)
 						{	?>
                         <option><?php echo $swiftbank_retb['branchname']; ?></option>
-                        <?php $cnt=$cnt+1; }} ?>
+                        <?php $cnt=($cnt ?? 0)+1; }} ?>
                         </select>
                     </div>
 				</td>
@@ -582,7 +587,7 @@ if($swiftbank_msg)
 					<td></td><td><button class="btn btn-primary btn-space" name="swiftbank_update_roles" type="submit"><i class="icon s7-mail"></i> Update</button></td>
 					</tr>
 					
-				<?php $cnt=$cnt+1; }} ?>
+				<?php $cnt=($cnt ?? 0)+1; }} ?>
 				</table>
 				</form>
                 </div>

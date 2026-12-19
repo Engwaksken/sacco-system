@@ -1,5 +1,7 @@
 <?php
 include ('header.php');
+// defaults for values that are only set after an action (avoids PHP 8 warnings)
+$swiftbank_limitation ??= null;
 include ('sidebar.php');
 $swiftbank_transcode = mt_rand();
 	$swiftbank_conf_ = false;
@@ -156,7 +158,7 @@ $swiftbank_transcode = mt_rand();
 				foreach($ret as $ret)
 				{	?>
 				<input hidden type="number" class="form-control" name="swiftbank_depositRequest" value="<?php echo $_POST['swiftbank_depositRequest']; ?>" placeholder="Amount">
-				<?php $cnt=$cnt+1; }} ?>
+				<?php $cnt=($cnt ?? 0)+1; }} ?>
                 </div>
                 <input hidden type="text" name="swiftbank_method" value="Transfer" class="custom-control-input">
 				<!---cumulative interest --->

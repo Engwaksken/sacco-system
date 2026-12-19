@@ -1,5 +1,7 @@
 <?php
 include ('header.php');
+// defaults for values that are only set after an action (avoids PHP 8 warnings)
+$swiftbank_response ??= null;
 include ('sidebar.php');
 ?>
 
@@ -39,7 +41,7 @@ include ('sidebar.php');
 	    <td><a href="message?rm=<?php echo $ret['id']; ?>" class="btn btn-info btn-sm">Open</a></td>
 	</tr>
 	</tbody>
-	<?php $cnt=$cnt+1; }}else{$swiftbank_response = 'You have no messages yet';} ?>
+	<?php $cnt=($cnt ?? 0)+1; }}else{$swiftbank_response = 'You have no messages yet';} ?>
 </table>
 <p class="text-center"><?php echo $swiftbank_response; ?></p>
 		</div>

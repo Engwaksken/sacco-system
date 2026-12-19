@@ -1,5 +1,8 @@
 <?php
 include ('header.php');
+// defaults for values that are only set after an action (avoids PHP 8 warnings)
+$swiftbank_dog_ ??= null;
+$swiftbank_failed ??= null;
 include ('sidebar.php');
 $user_accno= $_SESSION['login'];
 //confirm PIN sent to user's email

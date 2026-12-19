@@ -1,5 +1,8 @@
 <?php
 include ('header.php');
+// defaults for values that are only set after an action (avoids PHP 8 warnings)
+$disabled ??= null;
+$swiftbank_dog_ ??= null;
 date_default_timezone_set('Africa/Nairobi');
 if(isset($_POST['swiftbank_alright'])){//verify loan repayment.......
 	$payment_id = filter_var($_POST['swiftbank_payment_id'], FILTER_SANITIZE_STRING);

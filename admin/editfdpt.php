@@ -2,12 +2,14 @@
 include ('header.php');
 date_default_timezone_set('Africa/Lagos');
 if(isset($_GET['edfdpt'])){
-$swiftbank_ed = $_GET['edfdpt'];
+$swiftbank_ed = (int)$_GET['edfdpt'];
 $swiftbank_edinfo= mysqli_query($swiftbank_con,"SELECT * FROM fixedd WHERE id='$swiftbank_ed'");
 }
-if($swiftbank_edinfo>0){
+if(empty($swiftbank_edinfo)) swift_not_found('This fixed deposit');
+if($swiftbank_edinfo){
 		//getting bio data...
 		$swiftbank_frow = mysqli_fetch_assoc($swiftbank_edinfo); 
+		if(!$swiftbank_frow) swift_not_found('This fixed deposit');
 		$swiftbank_fid = htmlspecialchars($swiftbank_frow['id'], ENT_QUOTES, 'UTF-8');
 		$swiftbank_fuser = htmlspecialchars($swiftbank_frow['user'], ENT_QUOTES, 'UTF-8');
 		$swiftbank_faccno = htmlspecialchars($swiftbank_frow['accno'], ENT_QUOTES, 'UTF-8');

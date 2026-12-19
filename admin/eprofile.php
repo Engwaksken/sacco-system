@@ -8,11 +8,13 @@
 include ('header.php');
 date_default_timezone_set('Africa/Lagos');
 if(isset($_GET['vs'])){
-$employee_swiftid= $_GET['vs'];
+$employee_swiftid= (int)$_GET['vs'];
 $swiftbank_staffresult=mysqli_query($swiftbank_con, "SELECT * FROM employees WHERE id=$employee_swiftid");
 }
-if($swiftbank_staffresult>0){//staff info begins...
+if(empty($swiftbank_staffresult)) swift_not_found('This staff member');
+if($swiftbank_staffresult){//staff info begins...
 		$swiftbank_staffrow = $swiftbank_staffresult->fetch_array();	
+		if(!$swiftbank_staffrow) swift_not_found('This staff member');
 		$swiftbank_staffid = htmlspecialchars($swiftbank_staffrow['id'], ENT_QUOTES, 'UTF-8');
 		$swiftbank_stafffname = htmlspecialchars($swiftbank_staffrow['fname'], ENT_QUOTES, 'UTF-8');
 		$swiftbank_stafflname = htmlspecialchars($swiftbank_staffrow['lname'], ENT_QUOTES, 'UTF-8');
@@ -330,14 +332,14 @@ if($swiftbank_msg)
 						foreach($swiftbank_retb as $swiftbank_retb)
 						{	?>
                         <option><?php echo $swiftbank_retb['branchname']; ?></option>
-                        <?php $cnt=$cnt+1; }} ?>
+                        <?php $cnt=($cnt ?? 0)+1; }} ?>
                         </select>
                     </div>
 				</td>
 				</tr>
 				
 				<tr class="border-0">
-				<td>Password</td><td><input type="password" name="swiftbank_password" value="<?php echo $swiftbank_staffpassword; ?>" class="form-control"></td>
+				<td>Password</td><td><input type="password" name="swiftbank_password" value="" class="form-control"></td>
 				</tr>
 					
 					<tr class="border-0">

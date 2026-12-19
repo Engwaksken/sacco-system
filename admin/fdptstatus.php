@@ -6,6 +6,8 @@
 */
 ?><?php
 include ('header.php');
+// defaults for values that are only set after an action (avoids PHP 8 warnings)
+$swiftbank_liquid ??= null;
 date_default_timezone_set('Africa/Lagos');
 if(isset($_POST['swift_liquor'])){
 	$swiftbank_liquid = true;

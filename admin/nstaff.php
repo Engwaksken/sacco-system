@@ -1,5 +1,7 @@
 <?php
 include ('header.php');
+// defaults for values that are only set after an action (avoids PHP 8 warnings)
+$swiftbank_lupdateddate ??= null;
 date_default_timezone_set('Africa/Lagos');
 $swiftbank_staff_idno = mt_rand();
 if(isset($_POST['swiftbank_addemp']))
@@ -108,7 +110,7 @@ if($swiftbank_msg)
 									foreach($swiftbank_ret as $swiftbank_ret)
 									{	?>
                                     <option><?php echo $swiftbank_ret['statename'];?></option>
-                                    <?php $cnt=$cnt+1; }} ?>
+                                    <?php $cnt=($cnt ?? 0)+1; }} ?>
                                 </select>
                                     </div>
 									
@@ -179,7 +181,7 @@ if($swiftbank_msg)
 									foreach($swiftbank_ret as $swiftbank_ret)
 									{	?>
 									<option><?php echo $swiftbank_ret['branchname']; ?></option>
-									<?php $cnt=$cnt+1; }} ?>
+									<?php $cnt=($cnt ?? 0)+1; }} ?>
 									</select>
 									</div>
 									</div>

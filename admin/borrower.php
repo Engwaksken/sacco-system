@@ -6,15 +6,20 @@
 */
 ?><?php
 include ('header.php');
+// defaults for values that are only set after an action (avoids PHP 8 warnings)
+$swiftbank_dog_ ??= null;
+$swiftbank_cConf ??= null;
 date_default_timezone_set('Africa/Nairobi');
 $swiftbank_payment_id = mt_rand();
 $swiftbank_today = date("Y-m-d");
 if(isset($_GET['b'])){
-$appl_id= $_GET['b'];
+$appl_id= (int)$_GET['b'];
 $swiftbank_result=mysqli_query($swiftbank_con, "SELECT * FROM borrowers WHERE id=$appl_id");
 }
-if($swiftbank_result>0){
+if(empty($swiftbank_result)) swift_not_found('This loan');
+if($swiftbank_result){
 					$swiftbank_row = $swiftbank_result->fetch_array();	
+		if(!$swiftbank_row) swift_not_found('This loan');
 					$swiftbank_id = $swiftbank_row['id'];
 					$swiftbank_application_id = htmlspecialchars($swiftbank_row['application_id'], ENT_QUOTES, 'UTF-8');
                     $swiftbank_fname = htmlspecialchars($swiftbank_row['fname'], ENT_QUOTES, 'UTF-8');
@@ -49,7 +54,7 @@ if($swiftbank_result>0){
 					$swiftbank_fine2 = (float)$swiftbank_row['loanInterest']/100;
 					$swiftbank_fine3 = 12;
 					$swiftbank_balance = (int)$swiftbank_row['totalPay']+(int)$swiftbank_row['fine']-(int)$swiftbank_row['amountPaid'];
-					$swiftbank_penalty = number_format((float)$fine0 * $swiftbank_fine2 /$swiftbank_fine3, 2, '.', '');
+					$swiftbank_penalty = number_format((float)$swiftbank_fine0 * $swiftbank_fine2 /$swiftbank_fine3, 2, '.', '');
 					$swiftbank_grandcomplete = (int)$swiftbank_row['totalPay']+(int)$swiftbank_row['fine'];
 					$swiftbank_buttondie = '';
 					$swiftbank_progress='In progress';
@@ -247,8 +252,7 @@ if($swiftbank_result>0){
 						}
 			}///////////////////////////////////////////////////////////////////////
 						if(isset($_GET['reference'])){//confirming payment..
-						$swiftbank_ref = $_GET['reference'];
-						$email = $_SESSION['login'];
+						$swiftbank_ref = swift_esc($_GET['reference']);
 						$unverified = '';
 						$status = 'Verified!';
 						$swiftbank_plquery = mysqli_query($swiftbank_con,"SELECT * FROM payment WHERE payment_id='$swiftbank_ref' AND unverified='Aborted' AND status=''");
@@ -506,7 +510,7 @@ if($swiftbank_result>0){
 								</div>
 							</div>
                       </tr>
-					  <?php $cnt=$cnt+1; }} ?>
+					  <?php $cnt=($cnt ?? 0)+1; }} ?>
                     </tbody>
                   </table>
 				  </div>
@@ -557,7 +561,7 @@ if($swiftbank_result>0){
 					<!--	<a class="btn btn-info btn-block btn-sm" href="borrower?b=<?php echo $swiftbank_lhistory['id']; ?>"><?php echo $swiftbank_syscurrency; ?><?php echo number_format((float)$swiftbank_lhistory['loanRequest'], 2, '.', ','); ?> | <?php echo $swiftbank_lhistory['posting_date']; ?> </a>-->
 			
 				<a class="btn btn-info btn-block btn-sm" href="borrower?b=<?php echo $swiftbank_lhistory['id']; ?>"><?php echo $swiftbank_syscurrency; ?><?php echo number_format((float)$swiftbank_lhistory['loanRequest']); ?> | <?php echo $swiftbank_lhistory['posting_date']; ?> </a>
-				<?php $cnt=$cnt+1; }} ?>
+				<?php $cnt=($cnt ?? 0)+1; }} ?>
 				</div>
               </div>
             </div>
@@ -597,7 +601,7 @@ if($swiftbank_result>0){
 					<tr class="border-0">
 					<td><a href="../ldocs/<?php echo $swiftbank_retts['file'];?>" download><i class="fas fa-download"></i> <?php echo $swiftbank_retts['doc_name'];?></a></td>
 					</tr>
-					<?php $cnt=$cnt+1; }} ?>
+					<?php $cnt=($cnt ?? 0)+1; }} ?>
 				</table>
 				</div>
               </div>
@@ -656,7 +660,7 @@ if($swiftbank_result>0){
 							foreach($swiftbank_gateret as $swiftbank_gateret)
 							{	?>
 								<option><?php echo $swiftbank_gateret['gway']; ?></option>
-							<?php $cnt=$cnt+1; }} ?>
+							<?php $cnt=($cnt ?? 0)+1; }} ?>
 							</select>
 							</td>
 							</tr>

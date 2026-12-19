@@ -3,7 +3,7 @@ session_start();
 require_once('dbconnect.php');
 //system settings...
 	$swiftbank_sysset=mysqli_query($swiftbank_con, "SELECT * FROM settings");
-	if($swiftbank_sysset>0){
+	if($swiftbank_sysset){
 	$swiftbank_sysrow = $swiftbank_sysset->fetch_array();
 	$swiftbank_syslogo = htmlspecialchars($swiftbank_sysrow['file'], ENT_QUOTES, 'UTF-8');
 	}

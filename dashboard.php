@@ -301,7 +301,7 @@ include ('sidebar.php');
 				<?php endif; ?>
 				</td>
 	            </tr>
-				<?php $cnt=$cnt+1; }} ?>
+				<?php $cnt=($cnt ?? 0)+1; }} ?>
 	           </tbody>
               </table>
             </div>
