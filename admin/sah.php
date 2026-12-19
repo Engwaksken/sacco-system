@@ -484,36 +484,26 @@ $swiftbank_biopic = htmlspecialchars($swiftbank_biorow['file'] ?? '', ENT_QUOTES
                 <div class="card-body">
                   <div class="row">
                     <div class="col-lg-6 mb-4">
-                      <div class="card bg-gradient-warning text-light">
+                      <div class="card bg-gradient-danger text-light">
                         <div class="card-body">
                           New Deposit :
                           <?php if($swiftbank_lastdep): ?>
-                          <div class="text-white-50 small"><h2><?php echo $swiftbank_currency; ?><?php echo number_format((float)$swiftbank_lastdep['depositeAmount']); ?></h2></div>
-                          <div class="small">
+                          <h3 class="mb-1"><?php echo $swiftbank_currency; ?><?php echo number_format((float)$swiftbank_lastdep['depositeAmount']); ?></h3>
+                          <div class="small text-white-50">
                             <?php echo $swiftbank_lastdep['posting_date'] == date('Y-m-d') ? '<span class="badge badge-light">Today</span>' : htmlspecialchars(date('jS M, Y', strtotime($swiftbank_lastdep['posting_date']))); ?>
                             &middot; <?php echo htmlspecialchars($swiftbank_lastdep['type']); ?>
                             <?php if(trim($swiftbank_lastdep['transby']) !== ''): ?>&middot; by <?php echo htmlspecialchars(str_replace("' '", ' ', $swiftbank_lastdep['transby'])); ?><?php endif; ?>
+                            <?php if((int)$swiftbank_todaydep[1] > 1): ?><br>Today: <?php echo $swiftbank_currency; ?><?php echo number_format((float)$swiftbank_todaydep[0]); ?> in <?php echo (int)$swiftbank_todaydep[1]; ?> deposits<?php endif; ?>
                           </div>
-                          <?php if((int)$swiftbank_todaydep[1] > 1): ?>
-                          <div class="small">Today: <?php echo $swiftbank_currency; ?><?php echo number_format((float)$swiftbank_todaydep[0]); ?> in <?php echo (int)$swiftbank_todaydep[1]; ?> deposits</div>
-                          <?php endif; ?>
                           <?php else: ?>
-                          <div class="text-white-50 small"><h2>-</h2></div>
-                          <div class="small">No deposits yet</div>
+                          <h3 class="mb-1">-</h3>
+                          <div class="small text-white-50">No deposits yet</div>
                           <?php endif; ?>
+                          <div class="small mt-2 pt-2" style="border-top:1px solid rgba(255,255,255,.3);">Total Deposit: <strong><?php echo $swiftbank_currency; ?><?php echo number_format($totdeposit); ?></strong></div>
                         </div>
                       </div>
                     </div>
                     <div class="col-lg-6 mb-4">
-                      <div class="card bg-gradient-danger text-light">
-                        <div class="card-body">
-                          Total Deposit :
-                          <div class="text-white-50 small"><h2><?php echo $swiftbank_currency; ?><?php echo number_format($totdeposit); ?></h2></div>
-                          <div class="small">All deposits to date</div>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="col-lg-4 mb-4">
                       <div class="card bg-gradient-success text-light">
                         <div class="card-body">
                           Withdrawal :
@@ -523,7 +513,7 @@ $swiftbank_biopic = htmlspecialchars($swiftbank_biorow['file'] ?? '', ENT_QUOTES
                       </div>
                     </div>
 					
-					<div class="col-lg-4 mb-4">
+					<div class="col-lg-6 mb-4">
                       <div class="card bg-gradient-primary text-light">
                         <div class="card-body">
                           Account Balance :
@@ -536,7 +526,7 @@ $swiftbank_biopic = htmlspecialchars($swiftbank_biorow['file'] ?? '', ENT_QUOTES
 						</div>
                       </div>
                     </div>
-                    <div class="col-lg-4 mb-4">
+                    <div class="col-lg-6 mb-4">
                       <div class="card bg-gradient-success text-white">
                         <div class="card-body">
                           Savings Interest :
