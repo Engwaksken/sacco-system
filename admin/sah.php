@@ -99,10 +99,13 @@ $swiftbank_biopic = htmlspecialchars($swiftbank_biorow['file'] ?? '', ENT_QUOTES
 		$swiftbank_totalwith = $swiftbank_int['withdrawn'];
 		$swiftbank_depinterest = max(0, $swiftbank_accbalance)*$swiftbank_yearlyinte/100; //projected yearly interest
 	///////////////// savings interest ends ///////////////
-	// Latest (new) deposit and today's deposits on the primary account...
-		$swiftbank_lastdep = mysqli_fetch_assoc(mysqli_query($swiftbank_con,"SELECT depositeAmount, posting_date FROM transactions WHERE email='$swiftbank_bioaccno' AND savingspkgtype<='1' AND depositeAmount>0 AND statuse='Completed' AND pending<>'Reversed' ORDER BY posting_date DESC, id DESC LIMIT 1"));
-	// Latest (new) withdrawal: completed withdrawals and money sent, same as the Withdrawal total...
-		$swiftbank_lastwit = mysqli_fetch_assoc(mysqli_query($swiftbank_con,"SELECT posting_date, CASE WHEN sent>0 THEN sent ELSE withdrawalAmount END AS amt FROM transactions WHERE ((user_id='$swiftbank_bioid' AND savingspkgtype<='1' AND statuse='Completed' AND withdrawalAmount>0) OR (email='$swiftbank_bioaccno' AND sent>0)) ORDER BY posting_date DESC, id DESC LIMIT 1"));
+	// Latest (new) deposit on the primary account: real money in only.
+	// Transfers from other customers and old FD liquidations still count in Total Deposit and the balance.
+		$swiftbank_lastdep = mysqli_fetch_assoc(mysqli_query($swiftbank_con,"SELECT depositeAmount, posting_date FROM transactions WHERE email='$swiftbank_bioaccno' AND savingspkgtype<='1' AND depositeAmount>0 AND statuse='Completed' AND pending<>'Reversed' AND type NOT LIKE 'Transfer from%' AND type<>'FD Liquidation' ORDER BY posting_date DESC, id DESC LIMIT 1"));
+	// Latest (new) withdrawal: money that actually left the SACCO -
+	// completed cash withdrawals, and bank transfers that staff marked Successful.
+	// Transfers to other customers still count in Total Withdrawal and the balance.
+		$swiftbank_lastwit = mysqli_fetch_assoc(mysqli_query($swiftbank_con,"SELECT posting_date, CASE WHEN sent>0 THEN sent ELSE withdrawalAmount END AS amt FROM transactions WHERE (user_id='$swiftbank_bioid' AND savingspkgtype<='1' AND statuse='Completed' AND withdrawalAmount>0) OR (email='$swiftbank_bioaccno' AND tid<>'' AND sent>0 AND statuse='Successful') ORDER BY posting_date DESC, id DESC LIMIT 1"));
 	// Other admin settings ...
 		$swiftbank_admsettings= mysqli_query($swiftbank_con,"SELECT * FROM settings");
 		$swiftbank_admrow = mysqli_fetch_assoc($swiftbank_admsettings);
